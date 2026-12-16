@@ -124,6 +124,12 @@
 .option-explanations li.is-correct strong {
   color: var(--green);
 }
+.question-nav button.active.answered {
+  color: #fff;
+}
+[data-theme='dark'] .question-nav button.active {
+  color: #171d30;
+}
 .option-explanations p {
   font-size: 0.88rem;
   margin: 7px 0 0;

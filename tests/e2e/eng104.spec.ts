@@ -41,6 +41,10 @@ test('review hints, immediate feedback, all option explanations and mistake pers
   await expect(page.locator('.option-explanations li')).toHaveCount(4);
   await expect(page.locator('.option-explanations')).toContainText('Advise là động từ');
   await expect(page.locator('.option.correct')).toContainText('advice');
+  await expect(page.locator('.question-nav button.active.answered')).toHaveCSS(
+    'color',
+    'rgb(255, 255, 255)',
+  );
   await page.getByRole('button', { name: 'Câu tiếp theo' }).click();
   await expect(page.locator('.hint-content')).toHaveCount(0);
   await expect(page.locator('.answer-feedback')).toHaveCount(0);
