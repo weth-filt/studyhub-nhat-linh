@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { Check, Copy, Info, CheckCircle2, XCircle } from 'lucide-react';
+import { Info, CheckCircle2, XCircle } from 'lucide-react';
 import type { GrammarSection, GrammarTable } from './types';
+import { FormulaList } from './FormulaList';
+import type { RecallProps } from './FormulaList';
 export function TheoryTable({ table }: { table: GrammarTable }) {
   return (
     <div
@@ -46,51 +47,30 @@ function ExampleText({ text, focus }: { text: string; focus?: string }) {
 }
 export function SectionContent({
   section,
-  mode,
-}: {
+  chapterId,
+  ...memory
+}: RecallProps & {
   section: GrammarSection;
-  mode: 'detailed' | 'quick';
+  chapterId: string;
 }) {
-  const [copied, setCopied] = useState('');
-  const [error, setError] = useState('');
-  const copy = async (formula: string) => {
-    try {
-      await navigator.clipboard.writeText(formula);
-      setCopied(formula);
-      setError('');
-    } catch {
-      setError('Không thể sao chép tự động. Bạn có thể chọn và sao chép công thức trực tiếp.');
-    }
-  };
   return (
     <div className="theory-section-content">
-      {mode === 'detailed' && (
+      {
         <>
           <h4>Khái niệm</h4>
           <p>{section.definition}</p>
         </>
-      )}
+      }
       <h4>Công thức & cấu trúc</h4>
-      <div className="theory-formulas">
-        {section.formulas.map((formula) => (
-          <div key={formula}>
-            <code>{formula}</code>
-            <button
-              className="icon-btn"
-              aria-label={`Sao chép công thức ${formula}`}
-              onClick={() => copy(formula)}
-            >
-              {copied === formula ? <Check size={16} /> : <Copy size={16} />}
-            </button>
-          </div>
-        ))}
-      </div>
-      {error && <p role="status">{error}</p>}
-      {copied && (
-        <span role="status" className="sr-only">
-          Đã sao chép công thức.
-        </span>
-      )}
+      <FormulaList
+        entries={section.formulas.map((text, index) => ({
+          id: `${chapterId}/${section.id}/formula-${index}`,
+          sectionId: section.id,
+          label: section.titleVi,
+          text,
+        }))}
+        {...memory}
+      />
       <h4>Cách sử dụng</h4>
       <ul>
         {section.usage.map((text) => (
@@ -113,7 +93,7 @@ export function SectionContent({
           }}
         />
       )}
-      {mode === 'detailed' && (
+      {
         <>
           <h4>Ví dụ có bản dịch</h4>
           <div className="theory-examples">
@@ -128,7 +108,7 @@ export function SectionContent({
             ))}
           </div>
         </>
-      )}
+      }
       <div className="theory-exceptions">
         <h4>
           <Info size={16} />
@@ -140,7 +120,7 @@ export function SectionContent({
           ))}
         </ul>
       </div>
-      {mode === 'detailed' && (
+      {
         <>
           <h4>Lỗi thường gặp</h4>
           {section.mistakes.map((mistake, i) => (
@@ -161,7 +141,7 @@ export function SectionContent({
             </div>
           ))}
         </>
-      )}
+      }
     </div>
   );
 }

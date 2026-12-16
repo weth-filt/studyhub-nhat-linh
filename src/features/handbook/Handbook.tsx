@@ -12,9 +12,12 @@ import {
 } from 'lucide-react';
 import type { HandbookPreferences } from '../../core';
 import { handbookChapters, handbookScope, handbookSymbols, handbookReferences } from './data';
-import { normalizeTheory, searchHandbook, sectionKey } from './search';
+import { normalizeTheory, searchReview, sectionKey } from './search';
 import { SectionContent, TheoryTable } from './SectionContent';
 import type { GrammarChapter } from './types';
+import { QuickContent } from './QuickContent';
+import { QuickGuides } from './QuickGuides';
+import { chapterFormulas, reviewGroups } from './quick';
 
 export interface HandbookProps {
   preferences: HandbookPreferences;
@@ -37,12 +40,23 @@ export default function Handbook({
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const [target, setTarget] = useState('');
+  const [targetTerm, setTargetTerm] = useState('');
+  const [unrememberedOnly, setUnrememberedOnly] = useState(false);
   const scroll = useRef<HTMLDivElement>(null);
   const lastTop = useRef(p.scrollTop);
   const scrollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const persist = useRef(patch);
   persist.current = patch;
-  const results = useMemo(() => searchHandbook(handbookChapters, query, filter), [query, filter]);
+  const results = useMemo(() => searchReview(handbookChapters, query, filter), [query, filter]);
+  const mode = p.mode === 'quick' ? 'cram' : p.mode;
+  const memory = {
+    recall: p.recall || {},
+    unrememberedOnly,
+    onRecall: (id: string, remembered: boolean) =>
+      patch({ recall: { ...p.recall, [id]: remembered } }),
+  };
+  const allFormulas = handbookChapters.flatMap((c) => chapterFormulas(c));
+  const rememberedCount = allFormulas.filter((f) => p.recall?.[f.id]).length;
   const chapters = handbookChapters.filter((c) =>
     wideChapter
       ? c.id === (filter === 'all' ? wideChapter : filter)
@@ -64,9 +78,21 @@ export default function Handbook({
   useEffect(() => {
     if (!target) return;
     const id = requestAnimationFrame(() => {
-      const el = document.getElementById(`${scope}-${target}`);
+      let el = document.getElementById(`${scope}-${target}`);
       const box = scroll.current;
       if (el && box) {
+        if (el instanceof HTMLDetailsElement) el.open = true;
+        if (targetTerm) {
+          const tokens = normalizeTheory(targetTerm).split(/\s+/).filter(Boolean);
+          const match = Array.from(
+            el.querySelectorAll<HTMLElement>(
+              '.formula-entry, .tense-cheat tr, .quick-table, .quick-tip, .quick-trap, .quick-example, p, li',
+            ),
+          ).find((node) =>
+            tokens.every((token) => normalizeTheory(node.textContent || '').includes(token)),
+          );
+          if (match) el = match;
+        }
         box.scrollTo({
           top:
             box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 12,
@@ -74,24 +100,32 @@ export default function Handbook({
             ? 'auto'
             : 'smooth',
         });
-        el.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true });
+        const focus = el.querySelector<HTMLElement>('button, summary');
+        if (focus) focus.focus({ preventScroll: true });
+        else {
+          el.tabIndex = -1;
+          el.focus({ preventScroll: true });
+        }
       }
       setTarget('');
     });
     return () => cancelAnimationFrame(id);
   }, [target, p.openChapters, p.openSections, scope]);
   const recent = (id: string) => [id, ...p.recent.filter((v) => v !== id)].slice(0, 8);
-  const jump = (chapter: string, section?: string) => {
+  const jump = (chapter: string, section?: string, nextMode?: 'cram' | 'detailed', term = '') => {
     if (wideChapter && wideChapter !== chapter) onExpand(chapter);
     setQuery('');
     setFilter('all');
-    const key = section ? sectionKey(chapter, section) : undefined;
+    setUnrememberedOnly(false);
+    const key = section && section !== 'quick-review' ? sectionKey(chapter, section) : undefined;
     patch({
+      ...(nextMode ? { mode: nextMode } : {}),
       openChapters: Array.from(new Set([...p.openChapters, chapter])),
       openSections: key ? Array.from(new Set([...p.openSections, key])) : p.openSections,
       recent: recent(chapter),
     });
-    setTarget(key || chapter);
+    setTargetTerm(term);
+    setTarget(section === 'quick-review' ? `${chapter}/quick-review` : key || chapter);
   };
   const toggleChapter = (id: string) => {
     const open = p.openChapters.includes(id);
@@ -99,6 +133,10 @@ export default function Handbook({
       openChapters: open ? p.openChapters.filter((v) => v !== id) : [...p.openChapters, id],
       recent: open ? p.recent : recent(id),
     });
+    if (!open) {
+      setTargetTerm('');
+      setTarget(id);
+    }
   };
   const expandChapter = (id: string) => {
     patch({
@@ -117,7 +155,7 @@ export default function Handbook({
     });
   };
   function renderChapter(c: GrammarChapter) {
-    const open = !!wideChapter || p.openChapters.includes(c.id);
+    const open = p.openChapters.includes(c.id);
     return (
       <section className="handbook-chapter" key={c.id} id={`${scope}-${c.id}`}>
         <div className="handbook-chapter-heading">
@@ -129,11 +167,17 @@ export default function Handbook({
             <ChevronDown size={17} className={open ? 'rotated' : ''} />
             <span>
               <strong>
-                {String(handbookChapters.findIndex((v) => v.id === c.id) + 1).padStart(2, '0')}.{' '}
-                {c.titleVi}
+                {mode === 'detailed' &&
+                  `${String(handbookChapters.findIndex((v) => v.id === c.id) + 1).padStart(2, '0')}. `}
+                {mode !== 'detailed' && c.id === 'verb-patterns'
+                  ? 'To V, V-ing và V nguyên mẫu'
+                  : c.titleVi}
               </strong>
               <small>
-                {c.titleEn} · {c.sections.length} mục
+                {c.titleEn} ·{' '}
+                {mode === 'detailed'
+                  ? `${c.sections.length} mục`
+                  : `${chapterFormulas(c, mode === 'cram').length} công thức`}
               </small>
             </span>
           </button>
@@ -147,83 +191,96 @@ export default function Handbook({
         </div>
         {open && (
           <div className="handbook-sections">
-            {c.sections.map((section) => {
-              const key = sectionKey(c.id, section.id);
-              const opened = p.openSections.includes(key);
-              return (
-                <section className="handbook-section" key={key} id={`${scope}-${key}`}>
-                  <button
-                    className="section-toggle"
-                    aria-expanded={opened}
-                    onClick={() => toggleSection(c.id, section.id)}
-                  >
-                    <ChevronDown size={15} className={opened ? 'rotated' : ''} />
-                    <span>
-                      {section.titleVi}
-                      <small>{section.titleEn}</small>
-                    </span>
-                    {p.completed.includes(key) && <Check size={15} />}
-                  </button>
-                  {opened && (
-                    <>
-                      <div className="section-actions">
-                        <button
-                          className="text-link"
-                          aria-pressed={p.bookmarks.includes(key)}
-                          onClick={() =>
-                            patch({
-                              bookmarks: p.bookmarks.includes(key)
-                                ? p.bookmarks.filter((v) => v !== key)
-                                : [...p.bookmarks, key],
-                            })
-                          }
-                        >
-                          <Bookmark size={15} />
-                          {p.bookmarks.includes(key) ? 'Đã lưu kiến thức' : 'Lưu kiến thức'}
-                        </button>
-                        <button
-                          className="text-link"
-                          aria-pressed={p.completed.includes(key)}
-                          onClick={() =>
-                            patch({
-                              completed: p.completed.includes(key)
-                                ? p.completed.filter((v) => v !== key)
-                                : [...p.completed, key],
-                            })
-                          }
-                        >
-                          <Check size={15} />
-                          {p.completed.includes(key) ? 'Đã học' : 'Đánh dấu đã học'}
-                        </button>
-                      </div>
-                      <SectionContent section={section} mode={p.mode} />
-                    </>
-                  )}
-                </section>
-              );
-            })}
-            <details className="chapter-summary">
-              <summary>Bảng tổng kết chương</summary>
-              <TheoryTable table={c.summary} />
-            </details>
+            {mode !== 'detailed' ? (
+              <div id={`${scope}-${c.id}/quick-review`}>
+                <QuickContent
+                  chapter={c}
+                  mode={mode}
+                  {...memory}
+                  onDetailed={() => jump(c.id, c.sections[0].id, 'detailed')}
+                />
+              </div>
+            ) : (
+              <>
+                {c.sections.map((section) => {
+                  const key = sectionKey(c.id, section.id);
+                  const opened = p.openSections.includes(key);
+                  return (
+                    <section className="handbook-section" key={key} id={`${scope}-${key}`}>
+                      <button
+                        className="section-toggle"
+                        aria-expanded={opened}
+                        onClick={() => toggleSection(c.id, section.id)}
+                      >
+                        <ChevronDown size={15} className={opened ? 'rotated' : ''} />
+                        <span>
+                          {section.titleVi}
+                          <small>{section.titleEn}</small>
+                        </span>
+                        {p.completed.includes(key) && <Check size={15} />}
+                      </button>
+                      {opened && (
+                        <>
+                          <div className="section-actions">
+                            <button
+                              className="text-link"
+                              aria-pressed={p.bookmarks.includes(key)}
+                              onClick={() =>
+                                patch({
+                                  bookmarks: p.bookmarks.includes(key)
+                                    ? p.bookmarks.filter((v) => v !== key)
+                                    : [...p.bookmarks, key],
+                                })
+                              }
+                            >
+                              <Bookmark size={15} />
+                              {p.bookmarks.includes(key) ? 'Đã lưu kiến thức' : 'Lưu kiến thức'}
+                            </button>
+                            <button
+                              className="text-link"
+                              aria-pressed={p.completed.includes(key)}
+                              onClick={() =>
+                                patch({
+                                  completed: p.completed.includes(key)
+                                    ? p.completed.filter((v) => v !== key)
+                                    : [...p.completed, key],
+                                })
+                              }
+                            >
+                              <Check size={15} />
+                              {p.completed.includes(key) ? 'Đã học' : 'Đánh dấu đã học'}
+                            </button>
+                          </div>
+                          <SectionContent section={section} chapterId={c.id} {...memory} />
+                        </>
+                      )}
+                    </section>
+                  );
+                })}
+                <details className="chapter-summary">
+                  <summary>Bảng tổng kết chương</summary>
+                  <TheoryTable table={c.summary} />
+                </details>
+              </>
+            )}
           </div>
         )}
       </section>
     );
   }
   return (
-    <div className="handbook" aria-label="Sổ tay ngữ pháp">
+    <div className={`handbook handbook-${mode}`} aria-label="Sổ tay ôn thi cấp tốc">
       <div className="handbook-fixed">
         <div className="handbook-title">
           <BookOpen size={21} />
           <div>
-            <h2>Sổ tay ngữ pháp</h2>
-            <small>ENG 104 · Basic English Grammar</small>
+            <h2>Sổ tay ôn thi cấp tốc</h2>
+            <small>ENG 104 · Grammar Quick Review</small>
           </div>
           {onCollapse && (
             <button
               className="icon-btn"
-              aria-label="Thu gọn sổ tay ngữ pháp"
+              aria-label="Thu gọn sổ tay ôn thi cấp tốc"
               onClick={() => {
                 lastTop.current = scroll.current?.scrollTop || 0;
                 patch({ scrollTop: lastTop.current });
@@ -237,40 +294,33 @@ export default function Handbook({
         <label className="handbook-search">
           <Search size={17} />
           <input
-            aria-label="Tìm toàn bộ sổ tay ngữ pháp"
+            aria-label="Tìm toàn bộ sổ tay ôn thi"
             placeholder="Từ khóa, công thức, ví dụ…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
         <div className="handbook-filters">
-          <select
-            aria-label="Lọc chương ngữ pháp"
-            value={filter}
-            onChange={(e) => {
-              if (wideChapter && e.target.value !== 'all') {
-                setFilter('all');
-                expandChapter(e.target.value);
-              } else setFilter(e.target.value);
-            }}
-          >
-            <option value="all">Toàn bộ 25 chương</option>
-            {handbookChapters.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.titleVi}
-              </option>
-            ))}
-          </select>
           <div className="handbook-mode" role="group" aria-label="Chế độ đọc">
-            <button
-              aria-pressed={p.mode === 'detailed'}
-              onClick={() => patch({ mode: 'detailed' })}
-            >
-              Chi tiết
-            </button>
-            <button aria-pressed={p.mode === 'quick'} onClick={() => patch({ mode: 'quick' })}>
-              Tra cứu nhanh
-            </button>
+            {(
+              [
+                ['cram', 'Ôn cấp tốc'],
+                ['formulas', 'Bảng công thức'],
+                ['detailed', 'Lý thuyết đầy đủ'],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                aria-pressed={mode === value}
+                onClick={() => {
+                  patch({ mode: value });
+                  setTargetTerm('');
+                  setTarget(p.recent[0] || '');
+                }}
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </div>
       </div>
@@ -288,6 +338,39 @@ export default function Handbook({
           );
         }}
       >
+        <div className="handbook-review-options">
+          <label className="recall-filter">
+            <input
+              type="checkbox"
+              checked={unrememberedOnly}
+              onChange={(e) => setUnrememberedOnly(e.target.checked)}
+            />
+            Chỉ công thức chưa nhớ
+          </label>
+          <small>
+            {rememberedCount}/{allFormulas.length} công thức đã nhớ
+          </small>
+          <details className="handbook-chapter-filter">
+            <summary>Lọc chuyên đề{filter !== 'all' ? ' · đang bật' : ''}</summary>
+            <select
+              aria-label="Lọc chương ngữ pháp"
+              value={filter}
+              onChange={(e) => {
+                if (wideChapter && e.target.value !== 'all') {
+                  setFilter('all');
+                  expandChapter(e.target.value);
+                } else setFilter(e.target.value);
+              }}
+            >
+              <option value="all">Toàn bộ 25 chương</option>
+              {handbookChapters.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.titleVi}
+                </option>
+              ))}
+            </select>
+          </details>
+        </div>
         {query.trim() ? (
           <div className="theory-search-results">
             <p>{results.length} mục phù hợp</p>
@@ -296,12 +379,24 @@ export default function Handbook({
                 <button
                   key={result.key}
                   className="theory-search-result"
-                  onClick={() => jump(result.chapter.id, result.section.id)}
+                  onClick={() => {
+                    if (result.chapter)
+                      jump(
+                        result.chapter.id,
+                        result.section?.id || 'quick-review',
+                        result.kind === 'quick' ? 'cram' : 'detailed',
+                        query,
+                      );
+                    else {
+                      setTargetTerm(query);
+                      setQuery('');
+                      setFilter('all');
+                      setTarget(result.key);
+                    }
+                  }}
                 >
-                  <strong>{result.section.titleVi}</strong>
-                  <small>
-                    {result.chapter.titleVi} · {result.section.titleEn}
-                  </small>
+                  <strong>{result.title}</strong>
+                  <small>{result.subtitle}</small>
                   <p>
                     <Match text={result.snippet} query={query} />
                   </p>
@@ -313,6 +408,7 @@ export default function Handbook({
           </div>
         ) : (
           <>
+            <QuickGuides scope={scope} />
             {!wideChapter && (
               <div className="handbook-reading-lists">
                 {!!p.bookmarks.length && (
@@ -326,7 +422,7 @@ export default function Handbook({
                       const chapter = handbookChapters.find((c) => c.id === chapterId);
                       const section = chapter?.sections.find((s) => s.id === sectionId);
                       return section ? (
-                        <button key={key} onClick={() => jump(chapterId, sectionId)}>
+                        <button key={key} onClick={() => jump(chapterId, sectionId, 'detailed')}>
                           {section.titleVi}
                         </button>
                       ) : null;
@@ -358,7 +454,28 @@ export default function Handbook({
               </summary>
               <TheoryTable table={{ headers: ['Ký hiệu', 'Ý nghĩa'], rows: handbookSymbols }} />
             </details>
-            {chapters.map(renderChapter)}
+            {mode === 'detailed' || wideChapter || filter !== 'all'
+              ? chapters.map(renderChapter)
+              : reviewGroups.map((group) => (
+                  <section
+                    className="quick-review-group"
+                    key={group.id}
+                    aria-label={`Nhóm ${group.id} – ${group.title}`}
+                  >
+                    <h3>
+                      <span>{group.id}</span>
+                      {group.title}
+                    </h3>
+                    {group.chapters
+                      .map((id) => chapters.find((c) => c.id === id))
+                      .filter((c): c is GrammarChapter => !!c)
+                      .map(renderChapter)}
+                  </section>
+                ))}
+            <p className="handbook-scope">
+              Thứ tự ưu tiên là gợi ý học tập, không dự đoán tỷ lệ xuất hiện trong đề thi. Dấu hiệu
+              cần được kiểm tra cùng ngữ cảnh.
+            </p>
             <p className="handbook-scope">{handbookScope}</p>
             <details className="handbook-sources">
               <summary>Nguồn tham khảo đối chiếu</summary>

@@ -69,3 +69,65 @@ export function validateHandbook(chapters) {
     }
   return stats;
 }
+
+export function validateQuickReview(
+  chapters,
+  reviews,
+  groups,
+  tenseCues,
+  recognitionRows,
+  priorityTraps,
+) {
+  assert.equal(reviews.length, 25);
+  assert.equal(new Set(reviews.map((q) => q.chapterId)).size, 25);
+  const ordered = groups.flatMap((g) => g.chapters);
+  assert.equal(ordered.length, 25);
+  assert.equal(new Set(ordered).size, 25);
+  const stats = {
+    chapters: 25,
+    highlightedFormulas: 0,
+    tips: 0,
+    traps: 0,
+    comparisonTables: 0,
+    tableRows: 0,
+  };
+  for (const c of chapters) {
+    assert.ok(ordered.includes(c.id), `${c.id} missing group`);
+    const q = reviews.find((q) => q.chapterId === c.id);
+    assert.ok(
+      q && q.focus && q.tips.length >= 2 && q.traps.length >= 2 && q.tables.length >= 1,
+      `${c.id} incomplete quick review`,
+    );
+    assert.ok(q.exampleRefs.length >= 2, `${c.id} quick examples`);
+    for (const [id, indices] of Object.entries(q.picks)) {
+      const s = c.sections.find((s) => s.id === id);
+      assert.ok(s && indices.length > 0, `${c.id}/${id} missing formula source`);
+      for (const index of indices)
+        assert.ok(s.formulas[index], `${c.id}/${id}/${index} invalid reference`);
+      assert.equal(new Set(indices).size, indices.length);
+      stats.highlightedFormulas += indices.length;
+    }
+    for (const [id, index] of q.exampleRefs)
+      assert.ok(c.sections.find((s) => s.id === id)?.examples[index], `${c.id} missing example`);
+    for (const table of q.tables) {
+      assert.ok(table.title && table.rows.length);
+      for (const row of table.rows) {
+        assert.equal(row.length, table.headers.length);
+        assert.ok(row.every((v) => typeof v === 'string' && v.trim()));
+      }
+      stats.comparisonTables++;
+      stats.tableRows += table.rows.length;
+    }
+    assert.ok(!/TODO|TBD|lorem ipsum|đang biên soạn|sẽ bổ sung/i.test(JSON.stringify(q)));
+    stats.tips += q.tips.length;
+    stats.traps += q.traps.length;
+  }
+  assert.equal(Object.keys(tenseCues).length, 12);
+  for (const [id, cue] of Object.entries(tenseCues)) {
+    assert.ok(chapters.find((c) => c.id === 'tenses').sections.some((s) => s.id === id));
+    assert.ok(cue.use && cue.signal && cue.trap, `${id} quick cues`);
+  }
+  assert.equal(recognitionRows.length, 14);
+  assert.equal(priorityTraps.length, 12);
+  return stats;
+}

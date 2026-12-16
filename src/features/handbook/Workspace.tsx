@@ -9,11 +9,12 @@ import {
   X,
 } from 'lucide-react';
 import { useStore } from '../../store';
-import { initialHandbook } from '../../core';
+import { upgradeHandbook } from '../../core';
 import type { HandbookPreferences } from '../../core';
 import Handbook from './Handbook';
 import { handbookChapters } from './data';
 import './workspace.css';
+import './quick-review.css';
 
 function useMedia(query: string) {
   const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
@@ -35,9 +36,7 @@ export default function HandbookWorkspace({
   progressLabel: string;
 }) {
   const { state, update } = useStore();
-  const [p, setPreferences] = useState<HandbookPreferences>(
-    () => state.handbook ?? initialHandbook,
-  );
+  const [p, setPreferences] = useState<HandbookPreferences>(() => upgradeHandbook(state.handbook));
   const current = useRef(p);
   const patch = useCallback(
     (changes: Partial<HandbookPreferences>) => {
@@ -114,7 +113,7 @@ export default function HandbookWorkspace({
           onClick={() => setModal('handbook')}
         >
           <BookOpen size={18} />
-          <span>Sổ tay lý thuyết</span>
+          <span>Sổ tay ôn thi cấp tốc</span>
         </button>
         <span className="workspace-progress">{progressLabel}</span>
         <button
@@ -130,8 +129,8 @@ export default function HandbookWorkspace({
           <aside className="workspace-handbook" aria-label="Thư viện lý thuyết độc lập">
             <button
               className="handbook-rail icon-btn"
-              aria-label="Mở sổ tay ngữ pháp"
-              title="Sổ tay ngữ pháp · Alt+G"
+              aria-label="Mở sổ tay ôn thi cấp tốc"
+              title="Sổ tay ôn thi cấp tốc · Alt+G"
               onClick={() => patch({ collapsed: false })}
             >
               <PanelLeftOpen size={22} />
@@ -192,7 +191,7 @@ export default function HandbookWorkspace({
               ? 'Danh sách câu hỏi'
               : modal === 'reading'
                 ? `Đọc mở rộng · ${handbookChapters.find((c) => c.id === readingChapter)?.titleVi}`
-                : 'Sổ tay lý thuyết'}
+                : 'Sổ tay ôn thi cấp tốc'}
           </h2>
           <button className="icon-btn" aria-label="Đóng bảng đang đọc" onClick={close}>
             <X size={21} />

@@ -35,7 +35,13 @@ try {
   assert.equal(await page.locator('.option-explanations li').count(), 4);
   assert.equal(await page.locator('.workspace-handbook .handbook-chapter').count(), 25);
   const book = page.locator('.workspace-handbook');
-  await book.getByRole('textbox', { name: 'Tìm toàn bộ sổ tay ngữ pháp' }).fill('cau dieu kien');
+  assert.equal(
+    await book
+      .getByRole('button', { name: 'Ôn cấp tốc', exact: true })
+      .getAttribute('aria-pressed'),
+    'true',
+  );
+  await book.getByRole('textbox', { name: 'Tìm toàn bộ sổ tay ôn thi' }).fill('cau dieu kien');
   await book
     .locator('.theory-search-result')
     .filter({ hasText: 'Conditional Sentences' })
@@ -45,6 +51,38 @@ try {
   assert.equal(await chapter.getAttribute('aria-expanded'), 'true');
   await page.getByRole('button', { name: 'Câu tiếp theo' }).click();
   assert.equal(await chapter.getAttribute('aria-expanded'), 'true');
+  const records = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('studyhub.state')).records,
+  );
+  await book.getByRole('button', { name: 'Bảng công thức', exact: true }).click();
+  const formula = book.locator('[id="inline-conditionals"] .formula-entry').first();
+  const formulaId = await formula.getAttribute('data-formula-id');
+  await formula.getByRole('button', { name: /^Chưa nhớ:/ }).click();
+  assert.equal(
+    await formula.getByRole('button', { name: /^Đã nhớ:/ }).getAttribute('aria-pressed'),
+    'true',
+  );
+  await book.getByRole('checkbox', { name: 'Chỉ công thức chưa nhớ', exact: true }).check();
+  assert.equal(await book.locator(`[data-formula-id="${formulaId}"]`).count(), 0);
+  await page.reload();
+  await book.getByRole('button', { name: 'Bảng công thức', exact: true }).waitFor();
+  assert.equal(
+    await book
+      .getByRole('button', { name: 'Bảng công thức', exact: true })
+      .getAttribute('aria-pressed'),
+    'true',
+  );
+  assert.equal(
+    await book
+      .locator(`[data-formula-id="${formulaId}"]`)
+      .getByRole('button', { name: /^Đã nhớ:/ })
+      .getAttribute('aria-pressed'),
+    'true',
+  );
+  assert.deepEqual(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('studyhub.state')).records),
+    records,
+  );
   await page.goto(url + '#/exams?subject=eng104');
   assert.equal(
     await page.getByRole('combobox', { name: 'Môn học', exact: true }).inputValue(),
@@ -64,7 +102,8 @@ try {
       materialLinks: links,
       pageErrors: errors,
       eng104: 'theory, hints, explanations and exam isolation verified',
-      handbook: '25 chapters, independent lookup and retained chapter verified',
+      handbook:
+        '25 chapters; cram default, formula recall/filter/reload, independent lookup and retained chapter verified',
     }),
   );
 } finally {

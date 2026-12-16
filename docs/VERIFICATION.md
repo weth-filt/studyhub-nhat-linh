@@ -1,5 +1,17 @@
 # Kết quả kiểm tra
 
+## Sổ tay ôn thi cấp tốc
+
+- Giữ nguyên dữ liệu 25 chương chi tiết (94 mục, 295 dòng công thức, 194 ví dụ), ngân hàng 389 câu/344 mục từ, đáp án, gợi ý và giải thích. Đối chiếu Git xác nhận không sửa các file học liệu gốc và ba module dữ liệu lý thuyết chi tiết.
+- Lớp ôn nhanh có đủ 25 chương, 183 công thức trọng tâm tham chiếu dữ liệu gốc, 75 mẹo, 55 lưu ý về bẫy, 34 bảng/172 hàng; bảng 12 thì ghép riêng từ công thức/ví dụ gốc và nhận diện đã biên soạn. Có 6 bước làm bài, 14 dấu hiệu kèm giới hạn áp dụng, 18 lỗi trọng tâm có sửa/lý do. Validate tham chiếu, bảng, coverage ba nhóm và 12 thì đạt.
+- Unit test **18/18 đạt**: chất lượng dữ liệu, công thức dùng cùng nguồn/khóa duy nhất, tìm ôn nhanh và chi tiết, nâng cấp trên bản sao backup cũ, giữ records/bookmark/chương/mục/scroll/đã học, round-trip backup mới và giữ lựa chọn mode/recall.
+- Lượt Playwright đầy đủ **58/58 đạt**. Kiểm tra mặc định cấp tốc, ba chế độ, 25 chương/ba nhóm trực tiếp, mẹo và bẫy, tìm bảng/từ khóa/full theory, copy clipboard, recall theo từng công thức ở nhiều chế độ, lọc chưa nhớ, reload giữ recall/mode, records không đổi, đọc mở rộng, filter/empty/error, sidebar collapse và độc lập với câu hỏi. Các luồng môn cũ và thi đều qua kiểm tra hồi quy.
+- Sau tinh chỉnh cuộn sidebar đến chương vừa mở, giữ chương khi đổi chế độ và tăng cỡ chữ bảng mobile, chạy lại toàn bộ sổ tay: **25/25 đạt**. Đã xem ảnh desktop light, mobile dark và 320px light; ảnh đại diện tại `docs/screenshots/quick-review-desktop.png`, `quick-review-mobile-dark.png`.
+- Responsive ở 320/375/390/430/768/1024/1280/1440/1920px, light/dark. Mỗi cỡ kiểm tra cấp tốc, công thức và đầy đủ, không tràn ngang trang/khung sổ tay, không pageerror. Header công cụ mobile dưới 200px; giữ native drawer/focus/khóa cuộn/câu/đáp án/hint/scroll khi đóng mở. Có reduced motion.
+- Validate, lint, typecheck và production build đạt; chunk sổ tay khoảng 205 kB JS (gzip 68 kB). Cảnh báo bundle lớn của ứng dụng/ngân hàng và annotation Zod vẫn còn, không chặn build. Không đo Lighthouse hay thử điện thoại vật lý. Mốc tra cứu 5–15 giây là mục tiêu thiết kế, chưa đo bằng thử nghiệm người học.
+
+Hướng dẫn và danh sách file: `docs/GRAMMAR_HANDBOOK.md`. Trạng thái nhớ công thức lưu trên trình duyệt, không đồng bộ tài khoản. Nội dung là ôn tập bổ trợ, thứ tự A/B/C không dự đoán tỷ lệ đề thi; chưa có giảng viên duyệt độc lập.
+
 ## Sổ tay ngữ pháp và workspace ba cột
 
 - Validate thực tế: 389 câu, 344 mục từ; sổ tay 25 chương, 94 mục, 295 dòng công thức/quy tắc, 194 ví dụ có bản dịch, 46 bảng (gồm 25 tổng kết) và 94 lỗi có sửa/giải thích. Kiểm tra nội dung bắt buộc, ID duy nhất, highlight khớp ví dụ, bảng đủ cột, tổng kết khớp công thức, định nghĩa không trùng, không placeholder và đủ ba dạng của 12 thì.

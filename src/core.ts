@@ -50,26 +50,39 @@ const result = exam.extend({ finished: z.number() });
 export const handbookSchema = z.object({
   collapsed: z.boolean(),
   navigatorCollapsed: z.boolean(),
-  mode: z.enum(['detailed', 'quick']),
+  mode: z.enum(['detailed', 'quick', 'cram', 'formulas']),
   openChapters: z.array(z.string()),
   openSections: z.array(z.string()),
   bookmarks: z.array(z.string()),
   recent: z.array(z.string()),
   completed: z.array(z.string()),
   scrollTop: z.number().nonnegative(),
+  quickReviewVersion: z.literal(1).optional(),
+  recall: z.record(z.string(), z.boolean()).optional(),
 });
 export type HandbookPreferences = z.infer<typeof handbookSchema>;
 export const initialHandbook: HandbookPreferences = {
   collapsed: false,
   navigatorCollapsed: false,
-  mode: 'detailed',
+  mode: 'cram',
   openChapters: [],
   openSections: [],
   bookmarks: [],
   recent: [],
   completed: [],
   scrollTop: 0,
+  quickReviewVersion: 1,
+  recall: {},
 };
+export function upgradeHandbook(value?: HandbookPreferences): HandbookPreferences {
+  return {
+    ...initialHandbook,
+    ...value,
+    mode: !value?.quickReviewVersion || value.mode === 'quick' ? 'cram' : value.mode,
+    quickReviewVersion: 1,
+    recall: { ...value?.recall },
+  };
+}
 export const stateSchema = z.object({
   version: z.literal(1),
   records: z.record(z.string(), record),

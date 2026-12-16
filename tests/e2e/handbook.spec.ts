@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const path = '/#/subjects/eng104/review?unit=1';
-const searchLabel = 'Tìm toàn bộ sổ tay ngữ pháp';
+const searchLabel = 'Tìm toàn bộ sổ tay ôn thi';
 
 test('three columns, independent theory, reading preferences and collapse restoration', async ({
   page,
@@ -25,6 +25,7 @@ test('three columns, independent theory, reading preferences and collapse restor
     .click();
   const chapter = left.locator('[id="inline-conditionals"]');
   await expect(chapter.locator('.chapter-toggle')).toHaveAttribute('aria-expanded', 'true');
+  await chapter.getByRole('button', { name: 'Xem lý thuyết đầy đủ', exact: true }).click();
   const section = chapter
     .locator('.handbook-section')
     .filter({ has: page.locator('.theory-section-content') })
@@ -37,10 +38,10 @@ test('three columns, independent theory, reading preferences and collapse restor
     .first()
     .click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(formula);
-  await left.getByRole('button', { name: 'Tra cứu nhanh', exact: true }).click();
-  await expect(section.locator('.theory-examples')).toHaveCount(0);
-  await expect(section.locator('.theory-formulas')).toBeVisible();
-  await left.getByRole('button', { name: 'Chi tiết', exact: true }).click();
+  await left.getByRole('button', { name: 'Bảng công thức', exact: true }).click();
+  await expect(chapter.locator('.theory-examples')).toHaveCount(0);
+  await expect(chapter.locator('.theory-formulas')).toBeVisible();
+  await left.getByRole('button', { name: 'Lý thuyết đầy đủ', exact: true }).click();
   await expect(section.locator('.theory-examples')).toHaveCount(1);
   const initialQuestion = await page.locator('.question-text').textContent();
   await chapter.locator('.chapter-summary summary').click();
@@ -60,9 +61,9 @@ test('three columns, independent theory, reading preferences and collapse restor
     section.getByRole('button', { name: 'Đã lưu kiến thức', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true');
   expect(await left.locator('.handbook-scroll').evaluate((el) => el.scrollTop)).toBeCloseTo(top, 0);
-  await left.getByRole('button', { name: 'Thu gọn sổ tay ngữ pháp' }).click();
+  await left.getByRole('button', { name: 'Thu gọn sổ tay ôn thi cấp tốc' }).click();
   await expect(left.locator('.handbook')).toBeHidden();
-  await left.getByRole('button', { name: 'Mở sổ tay ngữ pháp' }).click();
+  await left.getByRole('button', { name: 'Mở sổ tay ôn thi cấp tốc' }).click();
   expect(await left.locator('.handbook-scroll').evaluate((el) => el.scrollTop)).toBeCloseTo(top, 0);
   await right.getByRole('button', { name: 'Thu gọn danh sách câu hỏi' }).click();
   await expect(right.locator('.question-nav')).toBeHidden();
@@ -86,7 +87,7 @@ test('mobile drawers and full screen reading preserve question, hint, answer, fo
   await page.locator('.option').first().click();
   const question = await page.locator('.question-text').textContent();
   const chosen = await page.locator('.option.chosen').textContent();
-  const trigger = page.getByRole('button', { name: 'Sổ tay lý thuyết', exact: true });
+  const trigger = page.getByRole('button', { name: 'Sổ tay ôn thi cấp tốc', exact: true });
   await trigger.scrollIntoViewIfNeeded();
   const top = await page.evaluate(() => scrollY);
   await trigger.click();
@@ -145,6 +146,7 @@ test('wide reader searches other chapters, filters and handles empty results', a
     dialog.locator('[id="wide-tenses/present-simple"] .theory-section-content'),
   ).toBeVisible();
   await expect(dialog.locator('.workspace-modal-heading')).toContainText('Các thì');
+  await dialog.locator('.handbook-chapter-filter summary').click();
   await dialog.getByRole('combobox', { name: 'Lọc chương ngữ pháp' }).selectOption('modals');
   await expect(dialog.locator('.workspace-modal-heading')).toContainText('Động từ khuyết thiếu');
   await dialog.getByRole('textbox', { name: searchLabel }).fill('xyz-no-such-knowledge');
@@ -175,8 +177,21 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920])
       page.on('pageerror', (error) => errors.push(error.message));
       await page.goto(path);
       if (width < 1280)
-        await page.getByRole('button', { name: 'Sổ tay lý thuyết', exact: true }).click();
+        await page.getByRole('button', { name: 'Sổ tay ôn thi cấp tốc', exact: true }).click();
       const book = width < 1280 ? page.getByRole('dialog') : page.locator('.workspace-handbook');
+      await expect(book.getByRole('button', { name: 'Ôn cấp tốc', exact: true })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      await book.locator('.chapter-toggle').first().click();
+      await expect(book.locator('.quick-review-content.cram')).toBeVisible();
+      await page.screenshot({
+        path: `test-results/quick-review-${width}-${theme}.png`,
+        animations: 'disabled',
+      });
+      await book.getByRole('button', { name: 'Bảng công thức', exact: true }).click();
+      await expect(book.locator('.quick-review-content.formulas')).toBeVisible();
+      await expect(book.locator('.quick-review-content.formulas .quick-traps')).toHaveCount(0);
       await book.getByRole('textbox', { name: searchLabel }).fill('present simple');
       await book
         .locator('.theory-search-result')
@@ -195,3 +210,121 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920])
       });
       expect(errors).toEqual([]);
     });
+
+test('cram defaults, grouped chapters and practical guides retain the independent quiz', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(path);
+  const book = page.locator('.workspace-handbook');
+  await expect(book.locator('.handbook-title')).toContainText('ENG 104 · Grammar Quick Review');
+  await expect(book.locator('.handbook-chapter')).toHaveCount(25);
+  await expect(book.locator('.quick-review-group')).toHaveCount(3);
+  await expect(book.locator('.chapter-toggle').first()).toContainText('To V, V-ing');
+  await expect(book.getByRole('combobox', { name: 'Lọc chương ngữ pháp' })).toBeHidden();
+  await book.locator('[id="inline-guide-recognition"] summary').click();
+  await expect(book.locator('[id="inline-guide-recognition"] ol li')).toHaveCount(6);
+  await expect(book.locator('[id="inline-guide-recognition"] tbody tr')).toHaveCount(14);
+  await book.locator('[id="inline-guide-traps"] summary').click();
+  await expect(book.locator('[id="inline-guide-traps"] tbody tr')).toHaveCount(18);
+  await book.getByRole('textbox', { name: searchLabel }).fill('decide');
+  await book
+    .locator('.theory-search-result')
+    .filter({ hasText: 'Ôn cấp tốc · Gerunds' })
+    .first()
+    .click();
+  await expect(book.locator('[id="inline-verb-patterns"]')).toContainText(
+    'Try restarting the app.',
+  );
+  await expect(page.locator('.question-text')).toHaveText('She gave me some ___.');
+  await book.getByRole('textbox', { name: searchLabel }).fill('advice');
+  await book.locator('.theory-search-result').filter({ hasText: 'Ôn cấp tốc · Nouns' }).click();
+  const chapter = book.locator('[id="inline-nouns"]');
+  await expect(chapter).toContainText('paper');
+  await page.getByRole('button', { name: 'Câu tiếp theo' }).click();
+  await expect(chapter.locator('.chapter-toggle')).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('recall is per canonical formula, survives reload and filters without changing learning progress', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(path);
+  await page.locator('.option').first().click();
+  const before = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('studyhub.state')!).records,
+  );
+  const book = page.locator('.workspace-handbook');
+  await book.locator('[id="inline-nouns"] .chapter-toggle').click();
+  const formula = book.locator('[data-formula-id="nouns/countability/formula-0"]');
+  const text = await formula.locator('code').textContent();
+  await formula.getByRole('button', { name: /^Chưa nhớ:/ }).click();
+  await expect(formula.getByRole('button', { name: /^Đã nhớ:/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await book.getByRole('checkbox', { name: 'Chỉ công thức chưa nhớ', exact: true }).check();
+  await expect(formula).toHaveCount(0);
+  await book.getByRole('button', { name: 'Bảng công thức', exact: true }).click();
+  await expect(formula).toHaveCount(0);
+  await book.getByRole('checkbox', { name: 'Chỉ công thức chưa nhớ', exact: true }).uncheck();
+  await expect(formula.locator('code')).toHaveText(text!);
+  await expect(formula.getByRole('button', { name: /^Đã nhớ:/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.reload();
+  await expect(book.getByRole('button', { name: 'Bảng công thức', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(formula.getByRole('button', { name: /^Đã nhớ:/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await formula.getByRole('button', { name: /^Đã nhớ:/ }).click();
+  await expect(formula.getByRole('button', { name: /^Chưa nhớ:/ })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('studyhub.state')!).records),
+  ).toEqual(before);
+});
+
+test('mobile tools stay compact and full theory is retained after upgrading a legacy backup', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto(path);
+  await page.locator('.option').first().click();
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('studyhub.state') || '{}');
+    if (s.handbook) {
+      delete s.handbook.quickReviewVersion;
+      s.handbook.mode = 'quick';
+    }
+    localStorage.setItem('studyhub.state', JSON.stringify(s));
+  });
+  await page.reload();
+  await page.getByRole('button', { name: 'Sổ tay ôn thi cấp tốc', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('button', { name: 'Ôn cấp tốc', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  const height = await dialog
+    .locator('.handbook-fixed')
+    .evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(height).toBeLessThan(200);
+  await dialog.getByRole('button', { name: 'Lý thuyết đầy đủ', exact: true }).click();
+  await expect(dialog.locator('.handbook-chapter')).toHaveCount(25);
+  await dialog.getByRole('textbox', { name: searchLabel }).fill('present simple');
+  await dialog
+    .locator('.theory-search-result')
+    .filter({ has: page.getByText('Hiện tại đơn', { exact: true }) })
+    .first()
+    .click();
+  await expect(dialog.locator('.theory-section-content')).toContainText('Khái niệm');
+  await expect(dialog.locator('.theory-section-content .theory-examples')).toHaveCount(1);
+});

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import ts from 'typescript';
-import { validateHandbook } from './handbook-quality.mjs';
+import { validateHandbook, validateQuickReview } from './handbook-quality.mjs';
 
 const base = new URL('../src/features/handbook/', import.meta.url);
 const encode = (code) => `data:text/javascript;base64,${Buffer.from(code).toString('base64')}`;
@@ -16,3 +16,30 @@ for (const name of ['foundations', 'verbs', 'clauses']) {
   chapters.push(...data[name]);
 }
 console.log('Handbook quality:', JSON.stringify(validateHandbook(chapters)));
+const quickTypes = encode(compile('quick/types.ts'));
+const quickModules = {};
+const reviews = [];
+for (const [file, name] of [
+  ['foundations', 'quickFoundations'],
+  ['verbs', 'quickVerbs'],
+  ['clauses', 'quickClauses'],
+]) {
+  const code = compile(`quick/${file}.ts`).replace(
+    /from ['"]\.\/types['"]/g,
+    `from '${quickTypes}'`,
+  );
+  quickModules[file] = encode(code);
+  const data = await import(quickModules[file]);
+  reviews.push(...data[name]);
+}
+let index = compile('quick/index.ts');
+for (const [name, url] of Object.entries(quickModules))
+  index = index.replaceAll(`'./${name}'`, `'${url}'`).replaceAll(`"./${name}"`, `'${url}'`);
+const { reviewGroups, tenseCues } = await import(encode(index));
+const { recognitionRows, priorityTraps } = await import(encode(compile('quick/strategy.ts')));
+console.log(
+  'Quick review quality:',
+  JSON.stringify(
+    validateQuickReview(chapters, reviews, reviewGroups, tenseCues, recognitionRows, priorityTraps),
+  ),
+);
