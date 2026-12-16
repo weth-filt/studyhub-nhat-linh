@@ -12,6 +12,8 @@
 
 Phạm vi biên soạn và nguồn đối chiếu nằm trong `docs/GRAMMAR_HANDBOOK.md`. Đây là sổ tay bổ trợ, chưa được giảng viên ENG 104 duyệt độc lập; không khẳng định toàn bộ là chương trình chính thức. Kiểm tra tự động không chứng minh mọi quy tắc ngôn ngữ đều đúng. Trạng thái đọc dùng localStorage hiện có, chưa đồng bộ thiết bị.
 
+Đã triển khai commit `a03a38f` qua [GitHub Actions 49815291700](https://github.com/weth-filt/studyhub-nhat-linh/actions/runs/49815291700), build và deploy đều thành công. Chạy `scripts/verify-deployment.mjs` trên site công khai: HTTP 200, đúng lời chào, đủ 3 liên kết môn nội bộ, 25 chương sổ tay, tìm và mở điều kiện độc lập với câu danh từ, giữ chương sau chuyển câu, gợi ý/giải thích trong đề cương hoạt động; trong bài thi không hiện sổ tay/gợi ý/lời giải; không pageerror. Điều chỉnh nút cảm ứng cuối cùng đã được build lại và chạy lại 4 kiểm tra 320/390px light/dark: 4/4 đạt.
+
 ## Bổ sung môn ENG 104
 
 - Đã nhập 14 chuyên đề, 72 câu từ `sources/eng104.html`. Đối chiếu bằng AST toàn bộ nội dung câu, tập lựa chọn, đáp án và lời giải gốc; SHA256 nguồn lưu trong `src/data/eng104.json`.
