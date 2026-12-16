@@ -1,5 +1,11 @@
 # StudyHub — Không gian học tập của Nhật Linh
 
+Website: https://weth-filt.github.io/studyhub-nhat-linh/
+
+Repository: https://github.com/weth-filt/studyhub-nhat-linh
+
+Hai website GitHub Pages cũ đã được tắt theo yêu cầu; repository và học liệu gốc được giữ nguyên. Liên kết tài liệu trong website mới mở nội dung tích hợp.
+
 Ứng dụng React + TypeScript strict + Vite, giao diện tiếng Việt, top navigation, sáng/tối và lưu học tập trên trình duyệt. Dashboard chào **Xin chào Huỳnh Ngọc Nhật Linh!**
 
 ## Chạy trên Windows
@@ -44,6 +50,6 @@ Nguồn HSK: https://github.com/weth-filt/hsk1-de-cuong-cuoi-ky (snapshot tree `
 
 Chỉ chấm tự động câu trắc nghiệm có đáp án gốc rõ ràng. Bài tự luận và sắp xếp từ được giữ trong phần kiến thức để tự ôn, chưa có chấm tự luận. Chưa có PDF nhị phân gốc để tải; nội dung chuyên đề có trong môn HSK. Không iframe, không chỉnh website cũ. Phát âm dùng giọng trình duyệt, không phải bản thu gốc.
 
-Dữ liệu học tập thuộc trình duyệt và origin hiện tại; xuất bản sao tại Cài đặt để chuyển thiết bị. Chưa có đăng nhập, server hay đồng bộ. Pomodoro không giữ phiên khi tải lại. Font Google có fallback hệ thống khi offline. Không push hay deploy tự động từ phiên làm việc này.
+Dữ liệu học tập thuộc trình duyệt và origin hiện tại; xuất bản sao tại Cài đặt để chuyển thiết bị. Chưa có đăng nhập, server hay đồng bộ. Pomodoro không giữ phiên khi tải lại. Font Google có fallback hệ thống khi offline. Workflow triển khai chạy thủ công trong GitHub Actions.
 
 Hướng dẫn kiến trúc, dữ liệu, thêm môn và deploy nằm trong `docs/`.

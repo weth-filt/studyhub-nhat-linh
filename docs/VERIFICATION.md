@@ -13,4 +13,12 @@
 - `npm.cmd run build`: đạt. Main JS 1,121.70 kB (gzip 232.58 kB), phần học liệu tải khi mở 801.65 kB (gzip 117.42 kB), CSS 34.43 kB (gzip 7.94 kB). Vite có cảnh báo chunk trên 500 kB; cần tách ngân hàng theo môn khi mở rộng. Không có điểm Lighthouse hay benchmark thực tế để báo cáo.
 - Lần cài dependency cuối báo 0 vulnerabilities sau nâng Vitest; không tuyên bố thay cho đánh giá bảo mật toàn diện.
 
-Build còn cảnh báo annotation PURE từ Zod bị Rollup loại bỏ; không chặn build. Chưa deploy và chưa kiểm tra trên thiết bị di động vật lý. Phát âm TTS phụ thuộc giọng có sẵn trên trình duyệt/hệ điều hành.
+Build còn cảnh báo annotation PURE từ Zod bị Rollup loại bỏ; không chặn build. Chưa kiểm tra trên thiết bị di động vật lý. Phát âm TTS phụ thuộc giọng có sẵn trên trình duyệt/hệ điều hành.
+
+## Triển khai GitHub Pages
+
+- Workflow https://github.com/weth-filt/studyhub-nhat-linh/actions/runs/49735935161 hoàn tất thành công cả build và deploy. Các bước validate, lint, typecheck, unit test và build chạy thành công trên GitHub.
+- Chromium mở https://weth-filt.github.io/studyhub-nhat-linh/ nhận HTTP 200, xác nhận đúng lời chào và không có pageerror.
+- Hai nút trong thư viện tài liệu đã kiểm tra: đều mở route nội bộ của site mới.
+- Đã tắt Pages của hai repository `hsk1-de-cuong-cuoi-ky` và `on-tap-trac-nghiem`; API xác nhận `has_pages:false`. Cả hai repository vẫn tồn tại.
+- Có thể kiểm tra lại site bằng `node scripts/verify-deployment.mjs https://weth-filt.github.io/studyhub-nhat-linh/`.
