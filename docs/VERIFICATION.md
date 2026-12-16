@@ -12,6 +12,8 @@
 
 Phạm vi dữ liệu: file nguồn là học liệu tự biên soạn, không phải đề thi chính thức. Giải thích phương án sai được bổ sung trong `eng104-explanations.json`, không thay câu/đáp án gốc. Không có cơ chế di chuyển tiến độ từ trang HTML độc lập sang website mới; tiến độ StudyHub hiện tại được giữ nguyên.
 
+Đã triển khai thành công qua [GitHub Actions 49760502985](https://github.com/weth-filt/studyhub-nhat-linh/actions/runs/49760502985). Script kiểm tra trực tiếp website công khai nhận HTTP 200, xác nhận đủ 3 liên kết môn nội bộ, 14 chuyên đề ENG 104, gợi ý/giải thích hoạt động trong đề cương, không lộ gợi ý hay lời giải khi thi và không có pageerror.
+
 ## Các kiểm tra nền tảng trước đó
 
 Đã chạy thực tế trên Windows, Node 22.19.0:
