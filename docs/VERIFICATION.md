@@ -12,6 +12,8 @@
 
 Hướng dẫn và danh sách file: `docs/GRAMMAR_HANDBOOK.md`. Trạng thái nhớ công thức lưu trên trình duyệt, không đồng bộ tài khoản. Nội dung là ôn tập bổ trợ, thứ tự A/B/C không dự đoán tỷ lệ đề thi; chưa có giảng viên duyệt độc lập.
 
+Đã triển khai commit `eb8be74` qua [GitHub Actions 49826189937](https://github.com/weth-filt/studyhub-nhat-linh/actions/runs/49826189937), build/deploy thành công. Script `verify-deployment.mjs` trên website công khai trả HTTP 200; xác nhận đủ 25 chương, cấp tốc mặc định, tìm điều kiện độc lập với câu danh từ và giữ chương khi chuyển câu, ghi nhớ/lọc/reload công thức giữ nguyên records, đủ 3 liên kết môn nội bộ, không có sổ tay/gợi ý/lời giải trong lúc thi và không pageerror.
+
 ## Sổ tay ngữ pháp và workspace ba cột
 
 - Validate thực tế: 389 câu, 344 mục từ; sổ tay 25 chương, 94 mục, 295 dòng công thức/quy tắc, 194 ví dụ có bản dịch, 46 bảng (gồm 25 tổng kết) và 94 lỗi có sửa/giải thích. Kiểm tra nội dung bắt buộc, ID duy nhất, highlight khớp ví dụ, bảng đủ cột, tổng kết khớp công thức, định nghĩa không trùng, không placeholder và đủ ba dạng của 12 thì.
