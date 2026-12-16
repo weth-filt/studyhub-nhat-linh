@@ -33,6 +33,18 @@ try {
   assert((await page.locator('.hint-content').innerText()).includes('không'));
   await page.locator('.option').first().click();
   assert.equal(await page.locator('.option-explanations li').count(), 4);
+  assert.equal(await page.locator('.workspace-handbook .handbook-chapter').count(), 25);
+  const book = page.locator('.workspace-handbook');
+  await book.getByRole('textbox', { name: 'Tìm toàn bộ sổ tay ngữ pháp' }).fill('cau dieu kien');
+  await book
+    .locator('.theory-search-result')
+    .filter({ hasText: 'Conditional Sentences' })
+    .first()
+    .click();
+  const chapter = book.locator('[id="inline-conditionals"] .chapter-toggle');
+  assert.equal(await chapter.getAttribute('aria-expanded'), 'true');
+  await page.getByRole('button', { name: 'Câu tiếp theo' }).click();
+  assert.equal(await chapter.getAttribute('aria-expanded'), 'true');
   await page.goto(url + '#/exams?subject=eng104');
   assert.equal(
     await page.getByRole('combobox', { name: 'Môn học', exact: true }).inputValue(),
@@ -41,7 +53,7 @@ try {
   await page.getByRole('button', { name: 'Bắt đầu kiểm tra', exact: true }).click();
   await page.locator('.option').first().click();
   assert.equal(
-    await page.locator('.question-hint, .answer-feedback, .option-explanations').count(),
+    await page.locator('.question-hint, .answer-feedback, .option-explanations, .handbook').count(),
     0,
   );
   assert.deepEqual(errors, []);
@@ -52,6 +64,7 @@ try {
       materialLinks: links,
       pageErrors: errors,
       eng104: 'theory, hints, explanations and exam isolation verified',
+      handbook: '25 chapters, independent lookup and retained chapter verified',
     }),
   );
 } finally {

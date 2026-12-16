@@ -47,6 +47,29 @@ const exam = z.object({
   shuffleAnswers: z.boolean().optional(),
 });
 const result = exam.extend({ finished: z.number() });
+export const handbookSchema = z.object({
+  collapsed: z.boolean(),
+  navigatorCollapsed: z.boolean(),
+  mode: z.enum(['detailed', 'quick']),
+  openChapters: z.array(z.string()),
+  openSections: z.array(z.string()),
+  bookmarks: z.array(z.string()),
+  recent: z.array(z.string()),
+  completed: z.array(z.string()),
+  scrollTop: z.number().nonnegative(),
+});
+export type HandbookPreferences = z.infer<typeof handbookSchema>;
+export const initialHandbook: HandbookPreferences = {
+  collapsed: false,
+  navigatorCollapsed: false,
+  mode: 'detailed',
+  openChapters: [],
+  openSections: [],
+  bookmarks: [],
+  recent: [],
+  completed: [],
+  scrollTop: 0,
+};
 export const stateSchema = z.object({
   version: z.literal(1),
   records: z.record(z.string(), record),
@@ -67,6 +90,7 @@ export const stateSchema = z.object({
   notes: z.string(),
   examDate: z.string(),
   goal: z.number().int().min(1).max(500),
+  handbook: handbookSchema.optional(),
 });
 export type StudyState = z.infer<typeof stateSchema>;
 export type Exam = z.infer<typeof exam>;

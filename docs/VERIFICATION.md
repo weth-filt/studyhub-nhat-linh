@@ -1,5 +1,17 @@
 # Kết quả kiểm tra
 
+## Sổ tay ngữ pháp và workspace ba cột
+
+- Validate thực tế: 389 câu, 344 mục từ; sổ tay 25 chương, 94 mục, 295 dòng công thức/quy tắc, 194 ví dụ có bản dịch, 46 bảng (gồm 25 tổng kết) và 94 lỗi có sửa/giải thích. Kiểm tra nội dung bắt buộc, ID duy nhất, highlight khớp ví dụ, bảng đủ cột, tổng kết khớp công thức, định nghĩa không trùng, không placeholder và đủ ba dạng của 12 thì.
+- `npm.cmd run lint`, `npm.cmd run typecheck`, `git diff --check`: đạt. Vitest: 15/15 đạt, bao gồm tương thích backup cũ và mới, tìm toàn nội dung và đối chiếu ngân hàng với nguồn. Không sửa ngân hàng câu hỏi/đáp án.
+- Playwright lượt đầy đủ: **53/53 đạt**. Sau đó thêm 2 kịch bản và bổ sung bàn phím/đóng bảng khi chọn câu, chạy lại toàn bộ sổ tay: **22/22 đạt**. Tổng 55 kịch bản riêng biệt đã chạy qua (33 cũ, 22 sổ tay).
+- Đã kiểm tra grid ba cột, thu/mở hai cột, lý thuyết điều kiện khi làm câu danh từ, chuyển câu giữ chương/mục/vị trí cuộn, lưu kiến thức/đã học/reload, copy clipboard thật, tra nhanh/chi tiết, tìm trong khung đọc rộng và chuyển sang chương khác, bộ lọc, kết quả rỗng. Phím mũi tên khi focus bảng không đổi câu hỏi.
+- Mobile: hai bảng trượt tách biệt, chỉ một dialog; đọc toàn màn hình, Escape quay về, focus trap và trả focus, khóa cuộn và khôi phục window scroll, giữ câu/đáp án/hint/feedback. Chọn số câu đóng bảng và chuyển câu. Mô phỏng tải chunk lỗi: thông báo khôi phục và vẫn trả lời/chấm được. Luồng thi cũ kiểm tra không hiện gợi ý/giải thích trước nộp.
+- Responsive Chromium: **320, 375, 390, 430, 768, 1024, 1280, 1440, 1920px**, mỗi cỡ cả light/dark, không tràn ngang trang/khung sổ tay và không pageerror. Kiểm tra reduced motion. Đã xem trực tiếp ảnh desktop light, mobile dark và 320px light; ảnh đại diện tại `docs/screenshots/handbook-desktop.png`, `handbook-mobile-dark.png`.
+- Production build đạt; sổ tay được lazy load riêng, khoảng 154 kB JS (gzip 51 kB). Cảnh báo chunk lớn của ứng dụng/ngân hàng và annotation Zod vẫn còn, không chặn build. Chưa có đo Lighthouse hoặc kiểm tra điện thoại vật lý.
+
+Phạm vi biên soạn và nguồn đối chiếu nằm trong `docs/GRAMMAR_HANDBOOK.md`. Đây là sổ tay bổ trợ, chưa được giảng viên ENG 104 duyệt độc lập; không khẳng định toàn bộ là chương trình chính thức. Kiểm tra tự động không chứng minh mọi quy tắc ngôn ngữ đều đúng. Trạng thái đọc dùng localStorage hiện có, chưa đồng bộ thiết bị.
+
 ## Bổ sung môn ENG 104
 
 - Đã nhập 14 chuyên đề, 72 câu từ `sources/eng104.html`. Đối chiếu bằng AST toàn bộ nội dung câu, tập lựa chọn, đáp án và lời giải gốc; SHA256 nguồn lưu trong `src/data/eng104.json`.

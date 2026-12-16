@@ -133,7 +133,11 @@ export default function App() {
           {error}
         </div>
       )}
-      <main className="container" id="main" tabIndex={-1}>
+      <main
+        className={`container ${/^\/subjects\/eng104\/(review|mistakes|bookmarks)$/.test(location.pathname) ? 'grammar-review-container' : ''}`}
+        id="main"
+        tabIndex={-1}
+      >
         <div className="route-content" key={location.pathname}>
           <Routes>
             <Route path="/" element={<Dashboard />} />

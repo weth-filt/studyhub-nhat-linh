@@ -15,3 +15,7 @@ Import: `node scripts/import-sources.mjs`, sau đó `npm.cmd run validate`. Scri
 Storage key `studyhub.state`, schema `version:1`: records (attempts/correct/wrong/last/answer/subject), bookmarks, known, results, active exam, last, plans, notes, examDate, goal. Key theme riêng `studyhub.theme`. Nhập JSON kiểm tra schema Zod trước thay dữ liệu. Bản sai schema không ghi đè dữ liệu hiện tại. Khi không đọc được bản lưu, không tự ghi đè bản cũ. Có thông báo quota hoặc trình duyệt chặn storage.
 
 Chưa có migration từ tiến độ hai website cũ vì chúng dùng schema và ID riêng. Không tự gán dữ liệu học cũ sang ID mới khi chưa có map kiểm chứng. Version tương lai cần migration rõ ràng, hiện version ngoài 1 bị từ chối.
+
+Sổ tay bổ trợ thêm trường **tùy chọn** `handbook` vào version 1: `collapsed`, `navigatorCollapsed`, `mode`, `openChapters`, `openSections`, `bookmarks`, `recent`, `completed`, `scrollTop`. Đây là phần mở rộng tương thích ngược: bản sao cũ không có trường này vẫn parse như trước, mặc định chỉ tạo khi dùng sổ tay. Không migration/ghi lại records, IDs câu hỏi hoặc đáp án. Test round-trip cả bản cũ và bản có sổ tay cùng records. Bookmark kiến thức dùng khóa `chapterId/sectionId`, riêng với bookmark câu hỏi cấp root.
+
+Dữ liệu sổ tay nằm trong `src/features/handbook/data/`, không đưa vào ngân hàng thi và không yêu cầu `theoryId` trên câu hỏi. 25 chương là phạm vi bổ trợ tự biên soạn, khác 14 chuyên đề gốc của môn ENG 104.

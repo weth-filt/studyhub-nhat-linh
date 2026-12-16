@@ -51,6 +51,7 @@ Tích hợp từ file người dùng cung cấp `sources/eng104.html`, gồm 14 
 - Mở môn học: `#/subjects/eng104`.
 - Lý thuyết & cấu trúc: `#/subjects/eng104?tab=content`.
 - Đề cương có gợi ý và giải thích ngay sau khi chọn: `#/subjects/eng104/review`.
+- Sổ tay ngữ pháp bổ trợ ngay trong đề cương: 25 chương, 94 mục, 295 công thức, 194 ví dụ Anh–Việt. Desktop có ba cột; điện thoại có hai bảng trượt riêng cho lý thuyết và danh sách câu. Chương đọc độc lập với câu hỏi, có tìm không dấu, tra nhanh/chi tiết, đọc mở rộng, lưu kiến thức, đánh dấu đã học, sao chép công thức và khôi phục vị trí đọc. `Alt+G` mở/thu sổ tay. Xem `docs/GRAMMAR_HANDBOOK.md`.
 - Kiểm tra dùng engine StudyHub, không hiện gợi ý hay lời giải trước khi nộp: `#/exams?subject=eng104`.
 
 Học liệu tự biên soạn trong file nguồn, không phải đề thi chính thức. Không nhúng iframe hay chạy giao diện web gốc. Hai môn cũ giữ nguyên ID/dữ liệu, tiến độ hiện tại không cần migration.

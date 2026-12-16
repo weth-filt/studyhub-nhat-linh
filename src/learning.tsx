@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   Bookmark,
@@ -16,6 +17,33 @@ import type { Question } from './data';
 import { useStore } from './store';
 import { Empty, Heading, Progress } from './ui';
 import { sample, shuffle } from './core';
+import ReviewBoundary from './features/handbook/ReviewBoundary';
+const HandbookWorkspace = lazy(() => import('./features/handbook/Workspace'));
+function ReviewLayout({
+  enabled,
+  progressLabel,
+  children,
+}: {
+  enabled: boolean;
+  progressLabel: string;
+  children: ReactNode;
+}) {
+  return enabled ? (
+    <ReviewBoundary fallback={children}>
+      <Suspense
+        fallback={
+          <div className="panel" role="status">
+            Đang tải không gian ôn tập và sổ tay ngữ pháp…
+          </div>
+        }
+      >
+        <HandbookWorkspace progressLabel={progressLabel}>{children}</HandbookWorkspace>
+      </Suspense>
+    </ReviewBoundary>
+  ) : (
+    <div className="learning-layout">{children}</div>
+  );
+}
 const matchingVocabulary = vocabulary.filter(
   (v, i, all) =>
     all.findIndex((item) => item.front === v.front) === i &&
@@ -198,7 +226,8 @@ export function Review({ mode = 'review' }: { mode?: 'review' | 'mistakes' | 'bo
     const key = (e: KeyboardEvent) => {
       if (
         e.target instanceof HTMLElement &&
-        ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName)
+        (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName) ||
+          e.target.closest('.handbook, .workspace-modal'))
       )
         return;
       if (e.key === 'ArrowRight') {
@@ -313,7 +342,10 @@ export function Review({ mode = 'review' }: { mode?: 'review' | 'mistakes' | 'bo
         </button>
       </div>
       {q ? (
-        <div className="learning-layout">
+        <ReviewLayout
+          enabled={s.id === 'eng104'}
+          progressLabel={`Câu ${index + 1} / ${list.length}`}
+        >
           <section>
             <div className="learning-counter">
               <span>
@@ -369,11 +401,18 @@ export function Review({ mode = 'review' }: { mode?: 'review' | 'mistakes' | 'bo
           </section>
           <aside className="panel question-nav">
             <h3>Danh sách câu hỏi</h3>
+            {s.id === 'eng104' && (
+              <p className="question-navigator-progress">
+                {list.filter((item) => state.records[item.id]).length}/{list.length} câu đã luyện
+              </p>
+            )}
             <div>
               {list.map((item, i) => (
                 <button
                   aria-label={`Câu ${i + 1}`}
-                  className={`${i === index ? 'active' : ''} ${state.records[item.id] ? 'answered' : ''}`}
+                  className={`${i === index ? 'active' : ''} ${state.records[item.id] ? 'answered' : ''} ${s.id === 'eng104' && state.records[item.id] ? (state.records[item.id].answer === item.answer ? 'nav-correct' : 'nav-incorrect') : ''} ${state.bookmarks.includes(item.id) ? 'nav-bookmarked' : ''}`}
+                  aria-current={i === index ? 'step' : undefined}
+                  title={`Câu ${i + 1} · ${state.records[item.id] ? (state.records[item.id].answer === item.answer ? 'Đã trả lời đúng' : 'Cần ôn lại') : 'Chưa làm'}${state.bookmarks.includes(item.id) ? ' · Đã đánh dấu' : ''}`}
                   key={item.id}
                   onClick={() =>
                     setParams((p) => {
@@ -386,8 +425,27 @@ export function Review({ mode = 'review' }: { mode?: 'review' | 'mistakes' | 'bo
                 </button>
               ))}
             </div>
+            {s.id === 'eng104' && (
+              <ul className="question-nav-legend">
+                <li>
+                  <span className="legend-dot correct" />
+                  Đã trả lời đúng
+                </li>
+                <li>
+                  <span className="legend-dot incorrect" />
+                  Cần ôn lại
+                </li>
+                <li>
+                  <span className="legend-dot" />
+                  Chưa làm
+                </li>
+                <li>
+                  <span>★</span>Đã đánh dấu
+                </li>
+              </ul>
+            )}
           </aside>
-        </div>
+        </ReviewLayout>
       ) : (
         <Empty
           title={
