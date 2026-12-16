@@ -6,7 +6,7 @@ Repository: https://github.com/weth-filt/studyhub-nhat-linh
 
 Hai website GitHub Pages cũ đã được tắt theo yêu cầu; repository và học liệu gốc được giữ nguyên. Liên kết tài liệu trong website mới mở nội dung tích hợp.
 
-Ứng dụng React + TypeScript strict + Vite, giao diện tiếng Việt, top navigation, sáng/tối và lưu học tập trên trình duyệt. Dashboard chào **Xin chào Huỳnh Ngọc Nhật Linh!**
+Ứng dụng React + TypeScript strict + Vite, giao diện tiếng Việt, top navigation, sáng/tối và lưu học tập trên trình duyệt. Dashboard chào **Xin chào Huỳnh Ngọc Nhật Linh!** Hiện có 3 môn, 389 câu trắc nghiệm và 344 mục từ HSK.
 
 ## Chạy trên Windows
 
@@ -33,7 +33,7 @@ npm.cmd run test:e2e
 
 - Dashboard cá nhân, mục tiêu ngày, tiếp tục bài gần nhất, hoạt động và tiến độ thực.
 - Môn học, danh sách bài, kiến thức gốc (ngữ pháp, hội thoại, luyện viết).
-- Ôn tập 317 câu hỏi: lọc bài, tìm kiếm, xáo trộn, phản hồi đáp án, lời giải nếu nguồn có; sổ sai và bookmark độc lập.
+- Ôn tập 389 câu hỏi: lọc bài, tìm kiếm, xáo trộn, phản hồi đáp án, lời giải nếu nguồn có; sổ sai và bookmark độc lập.
 - Kiểm tra theo môn/bài, preset, giới hạn số câu, ưu tiên câu sai, đồng hồ theo deadline, khôi phục khi reload, tự nộp hết giờ, kết quả và làm lại cùng đề.
 - 344 thẻ từ vựng HSK: lật, phát âm TTS, đã thuộc/cần ôn, lọc bài và thẻ chưa thuộc.
 - Ghép cặp Hán–Việt và thử thách 10 câu dùng ngân hàng có thật.
@@ -43,6 +43,17 @@ npm.cmd run test:e2e
 - Responsive, semantic HTML, focus-visible, native dialog, hỗ trợ giảm chuyển động.
 
 ## Dữ liệu nguồn
+
+### ENG 104 — Basic English Grammar
+
+Tích hợp từ file người dùng cung cấp `sources/eng104.html`, gồm 14 chuyên đề và 72 câu. Nhập lại bằng `npm.cmd run import:eng104`; script chỉ đọc literal bằng TypeScript AST, không chạy JavaScript trong HTML. Câu hỏi, đáp án, lý thuyết, ví dụ và gợi ý giữ theo nguồn. Giải thích phương án sai bổ sung nằm ở `src/data/eng104-explanations.json`.
+
+- Mở môn học: `#/subjects/eng104`.
+- Lý thuyết & cấu trúc: `#/subjects/eng104?tab=content`.
+- Đề cương có gợi ý và giải thích ngay sau khi chọn: `#/subjects/eng104/review`.
+- Kiểm tra dùng engine StudyHub, không hiện gợi ý hay lời giải trước khi nộp: `#/exams?subject=eng104`.
+
+Học liệu tự biên soạn trong file nguồn, không phải đề thi chính thức. Không nhúng iframe hay chạy giao diện web gốc. Hai môn cũ giữ nguyên ID/dữ liệu, tiến độ hiện tại không cần migration.
 
 `sources/` giữ dữ liệu gốc công khai từ hai repository của người dùng; `scripts/import-sources.mjs` chuyển về `src/data/content.json` với ID ổn định, không đổi đáp án. Xem `docs/DATA_SCHEMA.md`.
 

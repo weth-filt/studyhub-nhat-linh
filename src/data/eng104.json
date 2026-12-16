@@ -1,0 +1,1994 @@
+{
+  "title": "Basic English Grammar",
+  "code": "ENG 104",
+  "notice": "Học liệu tự biên soạn theo các dạng bài trong ảnh giáo trình; không phải đề thi chính thức.",
+  "sourceSha256": "54e51ca5f350c295a86973650a9372c760642526d51db2b2eda980547b31d71d",
+  "topics": [
+    {
+      "id": "1",
+      "title": "Danh từ",
+      "theory": "Danh từ không đếm được không dùng a/an hoặc thêm -s. Danh từ số nhiều bất quy tắc: child → children, tooth → teeth, goose → geese.",
+      "example": "a piece of advice; two children",
+      "hint": "Xác định danh từ đếm được hay không.",
+      "questionCount": 6
+    },
+    {
+      "id": "2",
+      "title": "Mạo từ",
+      "theory": "A/an dùng với danh từ số ít chưa xác định; chọn theo âm đầu. The dùng khi xác định, duy nhất hoặc so sánh nhất. Không dùng mạo từ khi nói chung về danh từ số nhiều hoặc không đếm được.",
+      "example": "an hour; a university; the best student",
+      "hint": "Xét âm đầu và mức độ xác định.",
+      "questionCount": 5
+    },
+    {
+      "id": "3",
+      "title": "Đại từ",
+      "theory": "Đại từ chủ ngữ: I, he, she, we, they. Tân ngữ: me, him, her, us, them. Tính từ sở hữu đứng trước danh từ; đại từ sở hữu đứng độc lập. Phản thân dùng khi chủ thể và đối tượng trùng nhau.",
+      "example": "my book / mine; she hurt herself",
+      "hint": "Xét vị trí và chức năng của từ.",
+      "questionCount": 5
+    },
+    {
+      "id": "4",
+      "title": "Lượng từ",
+      "theory": "Many/few/a few + danh từ đếm được số nhiều. Much/little/a little + danh từ không đếm được. A few/a little mang nghĩa còn một ít; few/little nhấn mạnh thiếu.",
+      "example": "many books; a little milk",
+      "hint": "Kiểm tra loại danh từ và sắc thái.",
+      "questionCount": 5
+    },
+    {
+      "id": "5",
+      "title": "Tính từ và trạng từ",
+      "theory": "Tính từ bổ nghĩa danh từ hoặc đứng sau linking verb. Trạng từ bổ nghĩa động từ, tính từ hoặc trạng từ khác. -ed chỉ cảm xúc; -ing chỉ tính chất gây cảm xúc.",
+      "example": "She looks happy; she speaks quietly",
+      "hint": "Xét từ cần được bổ nghĩa.",
+      "questionCount": 5
+    },
+    {
+      "id": "6",
+      "title": "So sánh",
+      "theory": "Tính từ ngắn: -er/-est; từ dài: more/most. Good/well → better → best; bad → worse → worst. So sánh kép: the + comparative, the + comparative.",
+      "example": "much cheaper than; the more, the better",
+      "hint": "Xác định dạng so sánh và loại từ.",
+      "questionCount": 5
+    },
+    {
+      "id": "7",
+      "title": "Các thì",
+      "theory": "Hiện tại đơn: V(s/es); hiện tại tiếp diễn: am/is/are + V-ing; quá khứ đơn: V2; hoàn thành: have/has/had + V3; tương lai hoàn thành: will have + V3.",
+      "example": "By the time he arrives, I will have finished.",
+      "hint": "Tìm mốc thời gian và thứ tự hành động.",
+      "questionCount": 7
+    },
+    {
+      "id": "8",
+      "title": "Dạng động từ",
+      "theory": "Avoid, enjoy, mind, finish + V-ing; decide, hope, want + to V. Advise + O + to V. Sau giới từ dùng V-ing. Bị động: be + V3.",
+      "example": "avoid walking; advise him to study",
+      "hint": "Nhận diện động từ hoặc giới từ đứng trước chỗ trống.",
+      "questionCount": 6
+    },
+    {
+      "id": "9",
+      "title": "Cụm động từ",
+      "theory": "Phrasal verbs kết hợp động từ và tiểu từ. Hang up: cúp máy; let down: làm thất vọng; throw out: vứt bỏ; fall for: mắc lừa; turn down: từ chối; find out: tìm ra.",
+      "example": "turn down an offer; watch out for scams",
+      "hint": "Dựa vào nghĩa của cả cụm trong ngữ cảnh.",
+      "questionCount": 5
+    },
+    {
+      "id": "10",
+      "title": "Giới từ",
+      "theory": "At + giờ; on + ngày; in + tháng, năm, mùa. Since + mốc; for + khoảng thời gian; during + sự kiện. Responsible for, interested in, good at.",
+      "example": "at sunrise; in spring; on Monday",
+      "hint": "Xét mốc thời gian hoặc cụm cố định.",
+      "questionCount": 5
+    },
+    {
+      "id": "11",
+      "title": "Liên từ",
+      "theory": "Although + mệnh đề chỉ nhượng bộ; because + mệnh đề chỉ nguyên nhân; because of + danh từ/V-ing. Both...and; either...or; neither...nor; not only...but also.",
+      "example": "Although it rained, we went out.",
+      "hint": "Xác định quan hệ ý nghĩa và cấu trúc sau chỗ trống.",
+      "questionCount": 5
+    },
+    {
+      "id": "12",
+      "title": "Mệnh đề quan hệ",
+      "theory": "Who chỉ người làm chủ ngữ; whom chỉ người làm tân ngữ; whose chỉ sở hữu; which chỉ vật; where chỉ nơi chốn; when chỉ thời gian; why chỉ lý do.",
+      "example": "the girl whose brother studies here",
+      "hint": "Xác định danh từ đứng trước và vai trò trong mệnh đề.",
+      "questionCount": 5
+    },
+    {
+      "id": "13",
+      "title": "Cấu trúc câu",
+      "theory": "Too + adj + to V; adj + enough + to V; so + adj/adv + that; such + (a/an) + adj + noun + that.",
+      "example": "too hot to drink; old enough to drive",
+      "hint": "Xét vị trí tính từ, danh từ và động từ.",
+      "questionCount": 4
+    },
+    {
+      "id": "14",
+      "title": "Tìm lỗi sai",
+      "theory": "Kiểm tra hòa hợp chủ vị, dạng từ, danh từ không đếm được, đại từ và cấu trúc song song.",
+      "example": "Each student has a book.",
+      "hint": "Tìm thành phần không phù hợp với quy tắc.",
+      "questionCount": 4
+    }
+  ],
+  "questions": [
+    {
+      "id": "eng104-0-0",
+      "subject": "eng104",
+      "unit": "1",
+      "category": "Danh từ",
+      "text": "She gave me some ___.",
+      "options": [
+        "advice",
+        "advices",
+        "an advice",
+        "advise"
+      ],
+      "answer": 0,
+      "explanation": "Advice là danh từ không đếm được.",
+      "optionExplanations": [
+        "Advice là danh từ không đếm được.",
+        "Advice không đếm được nên không thêm -s.",
+        "Không dùng a/an trực tiếp với advice; có thể dùng a piece of advice.",
+        "Advise là động từ, trong khi sau some ở câu này cần danh từ advice."
+      ],
+      "hint": "Xác định danh từ đếm được hay không.",
+      "theory": "Danh từ không đếm được không dùng a/an hoặc thêm -s. Danh từ số nhiều bất quy tắc: child → children, tooth → teeth, goose → geese.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-0-1",
+      "subject": "eng104",
+      "unit": "1",
+      "category": "Danh từ",
+      "text": "We bought two ___.",
+      "options": [
+        "watchs",
+        "watch",
+        "watchies",
+        "watches"
+      ],
+      "answer": 3,
+      "explanation": "Danh từ tận cùng -ch thêm -es.",
+      "optionExplanations": [
+        "Watch tận cùng -ch nên thêm -es, không chỉ thêm -s.",
+        "Two yêu cầu danh từ số nhiều; watch là dạng số ít.",
+        "Watch không theo quy tắc đổi -y thành -ies; dạng đúng là watches.",
+        "Danh từ tận cùng -ch thêm -es."
+      ],
+      "hint": "Xác định danh từ đếm được hay không.",
+      "theory": "Danh từ không đếm được không dùng a/an hoặc thêm -s. Danh từ số nhiều bất quy tắc: child → children, tooth → teeth, goose → geese.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-0-2",
+      "subject": "eng104",
+      "unit": "1",
+      "category": "Danh từ",
+      "text": "A flock of ___ flew south.",
+      "options": [
+        "goose",
+        "geeses",
+        "geese",
+        "gooses"
+      ],
+      "answer": 2,
+      "explanation": "Goose có số nhiều bất quy tắc là geese.",
+      "optionExplanations": [
+        "A flock of ở đây chỉ một đàn ngỗng, cần geese số nhiều.",
+        "Geese đã là dạng số nhiều, không thêm -s.",
+        "Goose có số nhiều bất quy tắc là geese.",
+        "Goose có số nhiều bất quy tắc geese, không phải gooses."
+      ],
+      "hint": "Xác định danh từ đếm được hay không.",
+      "theory": "Danh từ không đếm được không dùng a/an hoặc thêm -s. Danh từ số nhiều bất quy tắc: child → children, tooth → teeth, goose → geese.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-0-3",
+      "subject": "eng104",
+      "unit": "1",
+      "category": "Danh từ",
+      "text": "The dentist checked my ___.",
+      "options": [
+        "toothies",
+        "teeth",
+        "tooths",
+        "toothes"
+      ],
+      "answer": 1,
+      "explanation": "Tooth → teeth.",
+      "optionExplanations": [
+        "Tooth không có dạng số nhiều toothies; dạng đúng là teeth.",
+        "Tooth → teeth.",
+        "Tooth có số nhiều bất quy tắc teeth, không phải tooths.",
+        "Không tạo số nhiều của tooth bằng -es."
+      ],
+      "hint": "Xác định danh từ đếm được hay không.",
+      "theory": "Danh từ không đếm được không dùng a/an hoặc thêm -s. Danh từ số nhiều bất quy tắc: child → children, tooth → teeth, goose → geese.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-0-4",
+      "subject": "eng104",
+      "unit": "1",
+      "category": "Danh từ",
+      "text": "The room contains new ___.",
+      "options": [
+        "furniture",
+        "furnitures",
+        "a furniture",
+        "furnish"
+      ],
+      "answer": 0,
+      "explanation": "Furniture không đếm được.",
+      "optionExplanations": [
+        "Furniture không đếm được.",
+        "Furniture không đếm được nên không thêm -s.",
+        "Không dùng a trực tiếp với furniture; có thể dùng a piece of furniture.",
+        "Furnish là động từ; sau tính từ new cần danh từ furniture."
+      ],
+      "hint": "Xác định danh từ đếm được hay không.",
+      "theory": "Danh từ không đếm được không dùng a/an hoặc thêm -s. Danh từ số nhiều bất quy tắc: child → children, tooth → teeth, goose → geese.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-0-5",
+      "subject": "eng104",
+      "unit": "1",
+      "category": "Danh từ",
+      "text": "The two ___ arrived early.",
+      "options": [
+        "sister-in-laws",
+        "sisters-in-laws",
+        "sister-in-law",
+        "sisters-in-law"
+      ],
+      "answer": 3,
+      "explanation": "Danh từ ghép này biến đổi thành phần chính sister.",
+      "optionExplanations": [
+        "Thành phần chính sister phải đổi sang số nhiều, không thêm -s ở law.",
+        "Không biến đổi cả sister lẫn law; chỉ dùng sisters-in-law.",
+        "Two yêu cầu số nhiều; sister-in-law là dạng số ít.",
+        "Danh từ ghép này biến đổi thành phần chính sister."
+      ],
+      "hint": "Xác định danh từ đếm được hay không.",
+      "theory": "Danh từ không đếm được không dùng a/an hoặc thêm -s. Danh từ số nhiều bất quy tắc: child → children, tooth → teeth, goose → geese.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-1-0",
+      "subject": "eng104",
+      "unit": "2",
+      "category": "Mạo từ",
+      "text": "He is ___ honest man.",
+      "options": [
+        "a",
+        "the an",
+        "no article",
+        "an"
+      ],
+      "answer": 3,
+      "explanation": "Honest bắt đầu bằng âm nguyên âm vì h câm.",
+      "optionExplanations": [
+        "Honest có h câm, bắt đầu bằng âm nguyên âm nên dùng an.",
+        "Không dùng hai mạo từ the và an liên tiếp trước honest man.",
+        "Man là danh từ đếm được số ít; cụm này cần an trước honest.",
+        "Honest bắt đầu bằng âm nguyên âm vì h câm."
+      ],
+      "hint": "Xét âm đầu và mức độ xác định.",
+      "theory": "A/an dùng với danh từ số ít chưa xác định; chọn theo âm đầu. The dùng khi xác định, duy nhất hoặc so sánh nhất. Không dùng mạo từ khi nói chung về danh từ số nhiều hoặc không đếm được.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-1-1",
+      "subject": "eng104",
+      "unit": "2",
+      "category": "Mạo từ",
+      "text": "She studies at ___ university.",
+      "options": [
+        "some",
+        "many",
+        "a",
+        "an"
+      ],
+      "answer": 2,
+      "explanation": "University bắt đầu bằng âm /j/.",
+      "optionExplanations": [
+        "Some không phù hợp với danh từ đếm được số ít university trong cụm này.",
+        "Many phải đi với danh từ đếm được số nhiều; ở đây là university số ít.",
+        "University bắt đầu bằng âm /j/.",
+        "University bắt đầu bằng phụ âm /j/, nên dùng a thay vì an."
+      ],
+      "hint": "Xét âm đầu và mức độ xác định.",
+      "theory": "A/an dùng với danh từ số ít chưa xác định; chọn theo âm đầu. The dùng khi xác định, duy nhất hoặc so sánh nhất. Không dùng mạo từ khi nói chung về danh từ số nhiều hoặc không đếm được.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-1-2",
+      "subject": "eng104",
+      "unit": "2",
+      "category": "Mạo từ",
+      "text": "This is ___ tallest building in town.",
+      "options": [
+        "no article",
+        "the",
+        "a",
+        "an"
+      ],
+      "answer": 1,
+      "explanation": "So sánh nhất thường dùng the.",
+      "optionExplanations": [
+        "Cụm so sánh nhất xác định tòa nhà cao nhất trong thị trấn cần the.",
+        "So sánh nhất thường dùng the.",
+        "Tallest là so sánh nhất trong phạm vi in town, dùng the.",
+        "An không dùng trước tallest và cũng không phù hợp với cấu trúc so sánh nhất này."
+      ],
+      "hint": "Xét âm đầu và mức độ xác định.",
+      "theory": "A/an dùng với danh từ số ít chưa xác định; chọn theo âm đầu. The dùng khi xác định, duy nhất hoặc so sánh nhất. Không dùng mạo từ khi nói chung về danh từ số nhiều hoặc không đếm được.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-1-3",
+      "subject": "eng104",
+      "unit": "2",
+      "category": "Mạo từ",
+      "text": "I have visited ___ UK twice.",
+      "options": [
+        "the",
+        "a",
+        "an",
+        "no article"
+      ],
+      "answer": 0,
+      "explanation": "Tên United Kingdom dùng the.",
+      "optionExplanations": [
+        "Tên United Kingdom dùng the.",
+        "Tên quốc gia dạng United Kingdom dùng the, không dùng a.",
+        "Không dùng an trước tên United Kingdom.",
+        "UK là viết tắt của United Kingdom, tên này cần the."
+      ],
+      "hint": "Xét âm đầu và mức độ xác định.",
+      "theory": "A/an dùng với danh từ số ít chưa xác định; chọn theo âm đầu. The dùng khi xác định, duy nhất hoặc so sánh nhất. Không dùng mạo từ khi nói chung về danh từ số nhiều hoặc không đếm được.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-1-4",
+      "subject": "eng104",
+      "unit": "2",
+      "category": "Mạo từ",
+      "text": "___ water is essential for life.",
+      "options": [
+        "A",
+        "An",
+        "Many",
+        "No article"
+      ],
+      "answer": 3,
+      "explanation": "Water nói chung không dùng mạo từ.",
+      "optionExplanations": [
+        "Water không đếm được khi nói về nước nói chung, không dùng a.",
+        "Không dùng an với water trong nghĩa nước nói chung.",
+        "Many đi với danh từ đếm được số nhiều, không đi với water.",
+        "Water nói chung không dùng mạo từ."
+      ],
+      "hint": "Xét âm đầu và mức độ xác định.",
+      "theory": "A/an dùng với danh từ số ít chưa xác định; chọn theo âm đầu. The dùng khi xác định, duy nhất hoặc so sánh nhất. Không dùng mạo từ khi nói chung về danh từ số nhiều hoặc không đếm được.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-2-0",
+      "subject": "eng104",
+      "unit": "3",
+      "category": "Đại từ",
+      "text": "Please tell ___ the news.",
+      "options": [
+        "their",
+        "theirs",
+        "them",
+        "they"
+      ],
+      "answer": 2,
+      "explanation": "Sau tell cần đại từ tân ngữ.",
+      "optionExplanations": [
+        "Their là tính từ sở hữu và phải có danh từ theo sau.",
+        "Theirs là đại từ sở hữu, không diễn tả người nhận tin sau tell.",
+        "Sau tell cần đại từ tân ngữ.",
+        "They là đại từ chủ ngữ, không dùng làm tân ngữ sau tell."
+      ],
+      "hint": "Xét vị trí và chức năng của từ.",
+      "theory": "Đại từ chủ ngữ: I, he, she, we, they. Tân ngữ: me, him, her, us, them. Tính từ sở hữu đứng trước danh từ; đại từ sở hữu đứng độc lập. Phản thân dùng khi chủ thể và đối tượng trùng nhau.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-2-1",
+      "subject": "eng104",
+      "unit": "3",
+      "category": "Đại từ",
+      "text": "This bag belongs to Mary. It is ___.",
+      "options": [
+        "herself",
+        "hers",
+        "her",
+        "she"
+      ],
+      "answer": 1,
+      "explanation": "Hers là đại từ sở hữu đứng độc lập.",
+      "optionExplanations": [
+        "Herself là đại từ phản thân, không diễn tả quyền sở hữu chiếc túi.",
+        "Hers là đại từ sở hữu đứng độc lập.",
+        "Her là tính từ sở hữu trước danh từ hoặc đại từ tân ngữ; ở đây cần dạng sở hữu độc lập.",
+        "She là đại từ chủ ngữ, không thay cho cụm her bag."
+      ],
+      "hint": "Xét vị trí và chức năng của từ.",
+      "theory": "Đại từ chủ ngữ: I, he, she, we, they. Tân ngữ: me, him, her, us, them. Tính từ sở hữu đứng trước danh từ; đại từ sở hữu đứng độc lập. Phản thân dùng khi chủ thể và đối tượng trùng nhau.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-2-2",
+      "subject": "eng104",
+      "unit": "3",
+      "category": "Đại từ",
+      "text": "We cooked dinner by ___.",
+      "options": [
+        "ourselves",
+        "ourself",
+        "ours",
+        "us"
+      ],
+      "answer": 0,
+      "explanation": "By ourselves nghĩa là tự mình.",
+      "optionExplanations": [
+        "By ourselves nghĩa là tự mình.",
+        "We là chủ ngữ số nhiều nên dạng phản thân là ourselves, không phải ourself.",
+        "Ours là đại từ sở hữu, không dùng trong cụm by ourselves nghĩa là tự mình.",
+        "By us diễn tả do chúng tôi thực hiện; câu đang dùng cấu trúc by + phản thân để nhấn mạnh tự làm."
+      ],
+      "hint": "Xét vị trí và chức năng của từ.",
+      "theory": "Đại từ chủ ngữ: I, he, she, we, they. Tân ngữ: me, him, her, us, them. Tính từ sở hữu đứng trước danh từ; đại từ sở hữu đứng độc lập. Phản thân dùng khi chủ thể và đối tượng trùng nhau.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-2-3",
+      "subject": "eng104",
+      "unit": "3",
+      "category": "Đại từ",
+      "text": "You and ___ are invited.",
+      "options": [
+        "me",
+        "mine",
+        "myself",
+        "I"
+      ],
+      "answer": 3,
+      "explanation": "Chủ ngữ ghép dùng I.",
+      "optionExplanations": [
+        "Me là tân ngữ; vị trí You and ... trước are cần chủ ngữ I.",
+        "Mine là đại từ sở hữu, không phải đại từ chủ ngữ trong cấu trúc này.",
+        "Không dùng myself thay cho I trong chủ ngữ ghép You and I.",
+        "Chủ ngữ ghép dùng I."
+      ],
+      "hint": "Xét vị trí và chức năng của từ.",
+      "theory": "Đại từ chủ ngữ: I, he, she, we, they. Tân ngữ: me, him, her, us, them. Tính từ sở hữu đứng trước danh từ; đại từ sở hữu đứng độc lập. Phản thân dùng khi chủ thể và đối tượng trùng nhau.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-2-4",
+      "subject": "eng104",
+      "unit": "3",
+      "category": "Đại từ",
+      "text": "The company sells ___ products online.",
+      "options": [
+        "itself",
+        "theirs",
+        "its",
+        "it"
+      ],
+      "answer": 2,
+      "explanation": "Its là tính từ sở hữu.",
+      "optionExplanations": [
+        "Itself là đại từ phản thân, không dùng trước danh từ để chỉ sở hữu.",
+        "Theirs là đại từ sở hữu độc lập, không đứng trước products; công ty ở đây được thay bằng its.",
+        "Its là tính từ sở hữu.",
+        "It không bổ nghĩa sở hữu cho products; cần its."
+      ],
+      "hint": "Xét vị trí và chức năng của từ.",
+      "theory": "Đại từ chủ ngữ: I, he, she, we, they. Tân ngữ: me, him, her, us, them. Tính từ sở hữu đứng trước danh từ; đại từ sở hữu đứng độc lập. Phản thân dùng khi chủ thể và đối tượng trùng nhau.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-3-0",
+      "subject": "eng104",
+      "unit": "4",
+      "category": "Lượng từ",
+      "text": "There is very ___ time left.",
+      "options": [
+        "a few",
+        "little",
+        "few",
+        "many"
+      ],
+      "answer": 1,
+      "explanation": "Time không đếm được; little nhấn mạnh ít.",
+      "optionExplanations": [
+        "A few đi với danh từ đếm được số nhiều, không phải time.",
+        "Time không đếm được; little nhấn mạnh ít.",
+        "Few dùng với danh từ đếm được số nhiều, còn time ở đây không đếm được.",
+        "Many không đi với time trong nghĩa lượng thời gian."
+      ],
+      "hint": "Kiểm tra loại danh từ và sắc thái.",
+      "theory": "Many/few/a few + danh từ đếm được số nhiều. Much/little/a little + danh từ không đếm được. A few/a little mang nghĩa còn một ít; few/little nhấn mạnh thiếu.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-3-1",
+      "subject": "eng104",
+      "unit": "4",
+      "category": "Lượng từ",
+      "text": "I have ___ friends here, so I am not lonely.",
+      "options": [
+        "a few",
+        "much",
+        "little",
+        "a little"
+      ],
+      "answer": 0,
+      "explanation": "Friends đếm được số nhiều.",
+      "optionExplanations": [
+        "Friends đếm được số nhiều.",
+        "Much dùng với danh từ không đếm được; friends là số nhiều đếm được.",
+        "Little dùng với danh từ không đếm được và không phù hợp với friends.",
+        "A little dùng với danh từ không đếm được; friends cần a few."
+      ],
+      "hint": "Kiểm tra loại danh từ và sắc thái.",
+      "theory": "Many/few/a few + danh từ đếm được số nhiều. Much/little/a little + danh từ không đếm được. A few/a little mang nghĩa còn một ít; few/little nhấn mạnh thiếu.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-3-2",
+      "subject": "eng104",
+      "unit": "4",
+      "category": "Lượng từ",
+      "text": "How ___ information do you need?",
+      "options": [
+        "many",
+        "few",
+        "several",
+        "much"
+      ],
+      "answer": 3,
+      "explanation": "Information không đếm được.",
+      "optionExplanations": [
+        "Information không đếm được nên hỏi How much, không phải How many.",
+        "How few dùng với danh từ đếm được số nhiều, không dùng với information.",
+        "How several không tạo thành cấu trúc hỏi lượng phù hợp.",
+        "Information không đếm được."
+      ],
+      "hint": "Kiểm tra loại danh từ và sắc thái.",
+      "theory": "Many/few/a few + danh từ đếm được số nhiều. Much/little/a little + danh từ không đếm được. A few/a little mang nghĩa còn một ít; few/little nhấn mạnh thiếu.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-3-3",
+      "subject": "eng104",
+      "unit": "4",
+      "category": "Lượng từ",
+      "text": "___ student must register individually.",
+      "options": [
+        "Several",
+        "Both",
+        "Each",
+        "Many"
+      ],
+      "answer": 2,
+      "explanation": "Each đi với danh từ số ít.",
+      "optionExplanations": [
+        "Several cần danh từ số nhiều students.",
+        "Both diễn tả cả hai và cần danh từ số nhiều, không dùng trước student số ít.",
+        "Each đi với danh từ số ít.",
+        "Many cần danh từ số nhiều students, không phải student."
+      ],
+      "hint": "Kiểm tra loại danh từ và sắc thái.",
+      "theory": "Many/few/a few + danh từ đếm được số nhiều. Much/little/a little + danh từ không đếm được. A few/a little mang nghĩa còn một ít; few/little nhấn mạnh thiếu.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-3-4",
+      "subject": "eng104",
+      "unit": "4",
+      "category": "Lượng từ",
+      "text": "The number of students ___ increasing.",
+      "options": [
+        "have",
+        "is",
+        "are",
+        "were"
+      ],
+      "answer": 1,
+      "explanation": "Chủ ngữ chính là the number, số ít.",
+      "optionExplanations": [
+        "Have không tạo được cấu trúc have increasing; ở đây cần is increasing.",
+        "Chủ ngữ chính là the number, số ít.",
+        "The number of có chủ ngữ chính number số ít nên dùng is.",
+        "Were không hòa hợp với number số ít và không diễn tả hiện tại như câu này."
+      ],
+      "hint": "Kiểm tra loại danh từ và sắc thái.",
+      "theory": "Many/few/a few + danh từ đếm được số nhiều. Much/little/a little + danh từ không đếm được. A few/a little mang nghĩa còn một ít; few/little nhấn mạnh thiếu.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-4-0",
+      "subject": "eng104",
+      "unit": "5",
+      "category": "Tính từ và trạng từ",
+      "text": "She spoke very ___.",
+      "options": [
+        "quietly",
+        "quiet",
+        "quieter than",
+        "quietness"
+      ],
+      "answer": 0,
+      "explanation": "Trạng từ quietly bổ nghĩa spoke.",
+      "optionExplanations": [
+        "Trạng từ quietly bổ nghĩa spoke.",
+        "Quiet là tính từ; sau spoke cần trạng từ chỉ cách nói quietly.",
+        "Quieter than là cụm so sánh cần đối tượng theo sau, không phù hợp chỗ trống.",
+        "Quietness là danh từ, không dùng sau very để bổ nghĩa spoke."
+      ],
+      "hint": "Xét từ cần được bổ nghĩa.",
+      "theory": "Tính từ bổ nghĩa danh từ hoặc đứng sau linking verb. Trạng từ bổ nghĩa động từ, tính từ hoặc trạng từ khác. -ed chỉ cảm xúc; -ing chỉ tính chất gây cảm xúc.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-4-1",
+      "subject": "eng104",
+      "unit": "5",
+      "category": "Tính từ và trạng từ",
+      "text": "The soup smells ___.",
+      "options": [
+        "wellly",
+        "goodly",
+        "bestly",
+        "good"
+      ],
+      "answer": 3,
+      "explanation": "Smell là linking verb, theo sau là tính từ.",
+      "optionExplanations": [
+        "Wellly không phải dạng trạng từ đúng; smells ở đây là linking verb cần tính từ good.",
+        "Goodly không dùng với nghĩa ngon trong câu soup smells good.",
+        "Bestly không phải dạng từ chuẩn cho cấu trúc này.",
+        "Smell là linking verb, theo sau là tính từ."
+      ],
+      "hint": "Xét từ cần được bổ nghĩa.",
+      "theory": "Tính từ bổ nghĩa danh từ hoặc đứng sau linking verb. Trạng từ bổ nghĩa động từ, tính từ hoặc trạng từ khác. -ed chỉ cảm xúc; -ing chỉ tính chất gây cảm xúc.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-4-2",
+      "subject": "eng104",
+      "unit": "5",
+      "category": "Tính từ và trạng từ",
+      "text": "I was ___ by the film.",
+      "options": [
+        "bore",
+        "boringly",
+        "bored",
+        "boring"
+      ],
+      "answer": 2,
+      "explanation": "Bored mô tả cảm xúc người xem.",
+      "optionExplanations": [
+        "Bore là dạng động từ nguyên mẫu, không phù hợp sau was trong câu này.",
+        "Boringly là trạng từ, không diễn tả trạng thái cảm xúc sau was.",
+        "Bored mô tả cảm xúc người xem.",
+        "Boring diễn tả thứ gây buồn chán; người xem cảm thấy chán dùng bored."
+      ],
+      "hint": "Xét từ cần được bổ nghĩa.",
+      "theory": "Tính từ bổ nghĩa danh từ hoặc đứng sau linking verb. Trạng từ bổ nghĩa động từ, tính từ hoặc trạng từ khác. -ed chỉ cảm xúc; -ing chỉ tính chất gây cảm xúc.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-4-3",
+      "subject": "eng104",
+      "unit": "5",
+      "category": "Tính từ và trạng từ",
+      "text": "It was an ___ lecture.",
+      "options": [
+        "interestingly",
+        "interesting",
+        "interested",
+        "interest"
+      ],
+      "answer": 1,
+      "explanation": "Interesting mô tả bài giảng gây hứng thú.",
+      "optionExplanations": [
+        "Interestingly là trạng từ, không trực tiếp bổ nghĩa danh từ lecture.",
+        "Interesting mô tả bài giảng gây hứng thú.",
+        "Interested diễn tả cảm giác hứng thú của người, không phải tính chất gây hứng thú của lecture.",
+        "Interest là danh từ hoặc động từ; trước lecture ở đây cần tính từ."
+      ],
+      "hint": "Xét từ cần được bổ nghĩa.",
+      "theory": "Tính từ bổ nghĩa danh từ hoặc đứng sau linking verb. Trạng từ bổ nghĩa động từ, tính từ hoặc trạng từ khác. -ed chỉ cảm xúc; -ing chỉ tính chất gây cảm xúc.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-4-4",
+      "subject": "eng104",
+      "unit": "5",
+      "category": "Tính từ và trạng từ",
+      "text": "We bought a ___ table.",
+      "options": [
+        "large new wooden",
+        "wooden new large",
+        "new wooden large",
+        "wooden large new"
+      ],
+      "answer": 0,
+      "explanation": "Thứ tự kích thước → tuổi → chất liệu.",
+      "optionExplanations": [
+        "Thứ tự kích thước → tuổi → chất liệu.",
+        "Theo thứ tự tính từ ở câu này, kích thước large và độ mới new đứng trước chất liệu wooden.",
+        "Large chỉ kích thước nên đứng trước new chỉ độ mới.",
+        "Không đặt chất liệu wooden trước kích thước large và độ mới new trong cụm này."
+      ],
+      "hint": "Xét từ cần được bổ nghĩa.",
+      "theory": "Tính từ bổ nghĩa danh từ hoặc đứng sau linking verb. Trạng từ bổ nghĩa động từ, tính từ hoặc trạng từ khác. -ed chỉ cảm xúc; -ing chỉ tính chất gây cảm xúc.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-5-0",
+      "subject": "eng104",
+      "unit": "6",
+      "category": "So sánh",
+      "text": "This coat is ___ than mine.",
+      "options": [
+        "more cheaper",
+        "much cheap",
+        "cheapest",
+        "much cheaper"
+      ],
+      "answer": 3,
+      "explanation": "Much bổ nghĩa so sánh hơn cheaper.",
+      "optionExplanations": [
+        "Cheaper đã là so sánh hơn; không thêm more.",
+        "Sau much trong cấu trúc này cần dạng so sánh cheaper, không phải cheap.",
+        "Cheapest là so sánh nhất, không dùng trực tiếp với than mine.",
+        "Much bổ nghĩa so sánh hơn cheaper."
+      ],
+      "hint": "Xác định dạng so sánh và loại từ.",
+      "theory": "Tính từ ngắn: -er/-est; từ dài: more/most. Good/well → better → best; bad → worse → worst. So sánh kép: the + comparative, the + comparative.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-5-1",
+      "subject": "eng104",
+      "unit": "6",
+      "category": "So sánh",
+      "text": "He drives ___ his brother.",
+      "options": [
+        "carefullier than",
+        "most carefully",
+        "more carefully than",
+        "more careful than"
+      ],
+      "answer": 2,
+      "explanation": "Trạng từ dài dùng more ... than.",
+      "optionExplanations": [
+        "Carefully tạo so sánh bằng more carefully, không thêm -er.",
+        "Câu so sánh với his brother cần more carefully than, không phải most carefully.",
+        "Trạng từ dài dùng more ... than.",
+        "Drives cần trạng từ carefully, không phải tính từ careful."
+      ],
+      "hint": "Xác định dạng so sánh và loại từ.",
+      "theory": "Tính từ ngắn: -er/-est; từ dài: more/most. Good/well → better → best; bad → worse → worst. So sánh kép: the + comparative, the + comparative.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-5-2",
+      "subject": "eng104",
+      "unit": "6",
+      "category": "So sánh",
+      "text": "She is one of ___ students.",
+      "options": [
+        "a best",
+        "the best",
+        "the better",
+        "best of"
+      ],
+      "answer": 1,
+      "explanation": "One of the + so sánh nhất + danh từ số nhiều.",
+      "optionExplanations": [
+        "Cấu trúc so sánh nhất này dùng the best, không phải a best.",
+        "One of the + so sánh nhất + danh từ số nhiều.",
+        "One of the trong cấu trúc chọn người nổi bật trong nhóm dùng so sánh nhất best.",
+        "Best of không đứng trước students trong cấu trúc one of the best students."
+      ],
+      "hint": "Xác định dạng so sánh và loại từ.",
+      "theory": "Tính từ ngắn: -er/-est; từ dài: more/most. Good/well → better → best; bad → worse → worst. So sánh kép: the + comparative, the + comparative.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-5-3",
+      "subject": "eng104",
+      "unit": "6",
+      "category": "So sánh",
+      "text": "The weather is getting ___.",
+      "options": [
+        "colder and colder",
+        "more cold and cold",
+        "coldest and coldest",
+        "the colder"
+      ],
+      "answer": 0,
+      "explanation": "So sánh tăng tiến dùng comparative and comparative.",
+      "optionExplanations": [
+        "So sánh tăng tiến dùng comparative and comparative.",
+        "Cold là tính từ ngắn, dạng tăng tiến là colder and colder.",
+        "Coldest là so sánh nhất, không diễn tả tăng tiến bằng coldest and coldest.",
+        "The colder riêng lẻ cần cấu trúc so sánh kép; ở đây diễn tả ngày càng lạnh."
+      ],
+      "hint": "Xác định dạng so sánh và loại từ.",
+      "theory": "Tính từ ngắn: -er/-est; từ dài: more/most. Good/well → better → best; bad → worse → worst. So sánh kép: the + comparative, the + comparative.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-5-4",
+      "subject": "eng104",
+      "unit": "6",
+      "category": "So sánh",
+      "text": "The harder you study, ___ you become.",
+      "options": [
+        "better than",
+        "the best",
+        "more better",
+        "the better"
+      ],
+      "answer": 3,
+      "explanation": "So sánh kép the + comparative.",
+      "optionExplanations": [
+        "So sánh kép cần the better, không dùng better than ở vế này.",
+        "The best là so sánh nhất, không phải dạng so sánh hơn cần trong cấu trúc kép.",
+        "Better đã là so sánh hơn của good, không dùng more better.",
+        "So sánh kép the + comparative."
+      ],
+      "hint": "Xác định dạng so sánh và loại từ.",
+      "theory": "Tính từ ngắn: -er/-est; từ dài: more/most. Good/well → better → best; bad → worse → worst. So sánh kép: the + comparative, the + comparative.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-6-0",
+      "subject": "eng104",
+      "unit": "7",
+      "category": "Các thì",
+      "text": "I ___ her yesterday.",
+      "options": [
+        "have met",
+        "am meeting",
+        "met",
+        "meet"
+      ],
+      "answer": 2,
+      "explanation": "Yesterday chỉ quá khứ đã kết thúc.",
+      "optionExplanations": [
+        "Hiện tại hoàn thành không đi với mốc quá khứ đã kết thúc yesterday trong câu này.",
+        "Am meeting diễn tả hiện tại/đã sắp xếp, không phù hợp yesterday.",
+        "Yesterday chỉ quá khứ đã kết thúc.",
+        "Yesterday là mốc quá khứ đã kết thúc, không dùng hiện tại meet."
+      ],
+      "hint": "Tìm mốc thời gian và thứ tự hành động.",
+      "theory": "Hiện tại đơn: V(s/es); hiện tại tiếp diễn: am/is/are + V-ing; quá khứ đơn: V2; hoàn thành: have/has/had + V3; tương lai hoàn thành: will have + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-6-1",
+      "subject": "eng104",
+      "unit": "7",
+      "category": "Các thì",
+      "text": "She ___ here since 2020.",
+      "options": [
+        "is live",
+        "has lived",
+        "lives yesterday",
+        "lived tomorrow"
+      ],
+      "answer": 1,
+      "explanation": "Since + mốc quá khứ thường dùng hiện tại hoàn thành.",
+      "optionExplanations": [
+        "Is live không phải cấu trúc thì phù hợp; hiện tại tiếp diễn phải có V-ing.",
+        "Since + mốc quá khứ thường dùng hiện tại hoàn thành.",
+        "Lives yesterday vừa sai mốc thời gian vừa không diễn tả kéo dài từ 2020 tới nay.",
+        "Lived tomorrow không phù hợp với since 2020 và sai kết hợp thì với tomorrow."
+      ],
+      "hint": "Tìm mốc thời gian và thứ tự hành động.",
+      "theory": "Hiện tại đơn: V(s/es); hiện tại tiếp diễn: am/is/are + V-ing; quá khứ đơn: V2; hoàn thành: have/has/had + V3; tương lai hoàn thành: will have + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-6-2",
+      "subject": "eng104",
+      "unit": "7",
+      "category": "Các thì",
+      "text": "By the time we arrived, the film ___.",
+      "options": [
+        "had started",
+        "has started",
+        "starts",
+        "will start"
+      ],
+      "answer": 0,
+      "explanation": "Hành động xảy ra trước một mốc quá khứ dùng had + V3.",
+      "optionExplanations": [
+        "Hành động xảy ra trước một mốc quá khứ dùng had + V3.",
+        "Mốc we arrived ở quá khứ; hành động bắt đầu phim trước đó cần quá khứ hoàn thành.",
+        "Starts là hiện tại đơn, không diễn tả hành động xảy ra trước lúc đã đến.",
+        "Will start là tương lai, không phù hợp thứ tự hai hành động quá khứ ở câu này."
+      ],
+      "hint": "Tìm mốc thời gian và thứ tự hành động.",
+      "theory": "Hiện tại đơn: V(s/es); hiện tại tiếp diễn: am/is/are + V-ing; quá khứ đơn: V2; hoàn thành: have/has/had + V3; tương lai hoàn thành: will have + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-6-3",
+      "subject": "eng104",
+      "unit": "7",
+      "category": "Các thì",
+      "text": "Look at those clouds! It ___.",
+      "options": [
+        "rained",
+        "has rained yesterday",
+        "rain",
+        "is going to rain"
+      ],
+      "answer": 3,
+      "explanation": "Dự đoán dựa trên dấu hiệu hiện tại dùng be going to.",
+      "optionExplanations": [
+        "Rained là quá khứ, còn dấu hiệu those clouds đang được quan sát ở hiện tại.",
+        "Has rained không dùng với yesterday; cả cụm cũng không phù hợp dự đoán sắp mưa.",
+        "Rain riêng lẻ không hòa hợp với it và không thể hiện dự đoán.",
+        "Dự đoán dựa trên dấu hiệu hiện tại dùng be going to."
+      ],
+      "hint": "Tìm mốc thời gian và thứ tự hành động.",
+      "theory": "Hiện tại đơn: V(s/es); hiện tại tiếp diễn: am/is/are + V-ing; quá khứ đơn: V2; hoàn thành: have/has/had + V3; tương lai hoàn thành: will have + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-6-4",
+      "subject": "eng104",
+      "unit": "7",
+      "category": "Các thì",
+      "text": "At this time tomorrow, we ___ in class.",
+      "options": [
+        "have sat yesterday",
+        "sit yesterday",
+        "will be sitting",
+        "sat"
+      ],
+      "answer": 2,
+      "explanation": "Tương lai tiếp diễn diễn tả hành động đang xảy ra tại mốc tương lai.",
+      "optionExplanations": [
+        "Have sat yesterday sai kết hợp mốc thời gian và không diễn tả tương lai tiếp diễn.",
+        "Sit yesterday không phù hợp mốc tương lai và không có trợ động từ cần thiết.",
+        "Tương lai tiếp diễn diễn tả hành động đang xảy ra tại mốc tương lai.",
+        "Sat là quá khứ, không phù hợp at this time tomorrow."
+      ],
+      "hint": "Tìm mốc thời gian và thứ tự hành động.",
+      "theory": "Hiện tại đơn: V(s/es); hiện tại tiếp diễn: am/is/are + V-ing; quá khứ đơn: V2; hoàn thành: have/has/had + V3; tương lai hoàn thành: will have + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-6-5",
+      "subject": "eng104",
+      "unit": "7",
+      "category": "Các thì",
+      "text": "By next June, I ___ the course.",
+      "options": [
+        "have complete",
+        "will have completed",
+        "completed yesterday",
+        "am complete"
+      ],
+      "answer": 1,
+      "explanation": "Tương lai hoàn thành: will have + V3.",
+      "optionExplanations": [
+        "Have complete sai vì sau have phải là V3 completed; câu này cần will have completed.",
+        "Tương lai hoàn thành: will have + V3.",
+        "Completed yesterday chỉ quá khứ, không diễn tả hoàn tất trước next June.",
+        "Am complete không phải cấu trúc tương lai hoàn thành của động từ complete."
+      ],
+      "hint": "Tìm mốc thời gian và thứ tự hành động.",
+      "theory": "Hiện tại đơn: V(s/es); hiện tại tiếp diễn: am/is/are + V-ing; quá khứ đơn: V2; hoàn thành: have/has/had + V3; tương lai hoàn thành: will have + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-6-6",
+      "subject": "eng104",
+      "unit": "7",
+      "category": "Các thì",
+      "text": "The sun ___ in the east.",
+      "options": [
+        "rises",
+        "rise",
+        "is rise",
+        "rising"
+      ],
+      "answer": 0,
+      "explanation": "Sự thật hiển nhiên dùng hiện tại đơn.",
+      "optionExplanations": [
+        "Sự thật hiển nhiên dùng hiện tại đơn.",
+        "The sun là chủ ngữ số ít, hiện tại đơn cần rises.",
+        "Is rise không đúng cấu trúc; hiện tại đơn dùng rises.",
+        "Rising đứng một mình không tạo thành động từ hữu hạn cho câu; sự thật hiển nhiên dùng rises."
+      ],
+      "hint": "Tìm mốc thời gian và thứ tự hành động.",
+      "theory": "Hiện tại đơn: V(s/es); hiện tại tiếp diễn: am/is/are + V-ing; quá khứ đơn: V2; hoàn thành: have/has/had + V3; tương lai hoàn thành: will have + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-7-0",
+      "subject": "eng104",
+      "unit": "8",
+      "category": "Dạng động từ",
+      "text": "They avoided ___ alone.",
+      "options": [
+        "walked",
+        "walking",
+        "to walk",
+        "walk"
+      ],
+      "answer": 1,
+      "explanation": "Avoid + V-ing.",
+      "optionExplanations": [
+        "Walked là quá khứ/phân từ, không phù hợp sau avoided ở đây.",
+        "Avoid + V-ing.",
+        "Sau avoid dùng V-ing, không dùng to walk.",
+        "Walk là nguyên mẫu, không phù hợp mẫu avoid + V-ing."
+      ],
+      "hint": "Nhận diện động từ hoặc giới từ đứng trước chỗ trống.",
+      "theory": "Avoid, enjoy, mind, finish + V-ing; decide, hope, want + to V. Advise + O + to V. Sau giới từ dùng V-ing. Bị động: be + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-7-1",
+      "subject": "eng104",
+      "unit": "8",
+      "category": "Dạng động từ",
+      "text": "She decided ___ abroad.",
+      "options": [
+        "to study",
+        "studying",
+        "study",
+        "studied"
+      ],
+      "answer": 0,
+      "explanation": "Decide + to V.",
+      "optionExplanations": [
+        "Decide + to V.",
+        "Decide trong mẫu này theo sau bởi to V, không phải V-ing.",
+        "Sau decided cần to study, không dùng nguyên mẫu study trực tiếp.",
+        "Studied là quá khứ/phân từ, không phù hợp mẫu decide + to V."
+      ],
+      "hint": "Nhận diện động từ hoặc giới từ đứng trước chỗ trống.",
+      "theory": "Avoid, enjoy, mind, finish + V-ing; decide, hope, want + to V. Advise + O + to V. Sau giới từ dùng V-ing. Bị động: be + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-7-2",
+      "subject": "eng104",
+      "unit": "8",
+      "category": "Dạng động từ",
+      "text": "He advised me ___ the bill.",
+      "options": [
+        "paying",
+        "paid",
+        "pays",
+        "to pay"
+      ],
+      "answer": 3,
+      "explanation": "Advise + O + to V.",
+      "optionExplanations": [
+        "Câu có tân ngữ me, cấu trúc là advise + O + to V, không phải advising me paying.",
+        "Paid không phù hợp mẫu advised me to pay.",
+        "Pays là động từ chia ngôi, không đứng sau tân ngữ trong cấu trúc này.",
+        "Advise + O + to V."
+      ],
+      "hint": "Nhận diện động từ hoặc giới từ đứng trước chỗ trống.",
+      "theory": "Avoid, enjoy, mind, finish + V-ing; decide, hope, want + to V. Advise + O + to V. Sau giới từ dùng V-ing. Bị động: be + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-7-3",
+      "subject": "eng104",
+      "unit": "8",
+      "category": "Dạng động từ",
+      "text": "It is no use ___ the door.",
+      "options": [
+        "push",
+        "pushed",
+        "pushing",
+        "to pushing"
+      ],
+      "answer": 2,
+      "explanation": "It is no use + V-ing.",
+      "optionExplanations": [
+        "Push là nguyên mẫu, không theo mẫu It is no use + V-ing.",
+        "Pushed là quá khứ/phân từ, không phù hợp sau no use.",
+        "It is no use + V-ing.",
+        "It is no use theo sau trực tiếp bằng V-ing, không thêm to."
+      ],
+      "hint": "Nhận diện động từ hoặc giới từ đứng trước chỗ trống.",
+      "theory": "Avoid, enjoy, mind, finish + V-ing; decide, hope, want + to V. Advise + O + to V. Sau giới từ dùng V-ing. Bị động: be + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-7-4",
+      "subject": "eng104",
+      "unit": "8",
+      "category": "Dạng động từ",
+      "text": "The letters were ___ yesterday.",
+      "options": [
+        "sends",
+        "sent",
+        "send",
+        "sending"
+      ],
+      "answer": 1,
+      "explanation": "Bị động quá khứ: were + V3.",
+      "optionExplanations": [
+        "Sends là hiện tại ngôi thứ ba, không đứng sau were.",
+        "Bị động quá khứ: were + V3.",
+        "Sau were trong câu bị động cần V3 sent, không phải nguyên mẫu send.",
+        "Were sending là chủ động tiếp diễn; letters là thứ được gửi nên cần were sent."
+      ],
+      "hint": "Nhận diện động từ hoặc giới từ đứng trước chỗ trống.",
+      "theory": "Avoid, enjoy, mind, finish + V-ing; decide, hope, want + to V. Advise + O + to V. Sau giới từ dùng V-ing. Bị động: be + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-7-5",
+      "subject": "eng104",
+      "unit": "8",
+      "category": "Dạng động từ",
+      "text": "How about ___ a party?",
+      "options": [
+        "throwing",
+        "to throw",
+        "throw",
+        "threw"
+      ],
+      "answer": 0,
+      "explanation": "How about + V-ing.",
+      "optionExplanations": [
+        "How about + V-ing.",
+        "How about theo sau bởi V-ing, không phải to V.",
+        "Throw là nguyên mẫu, không phù hợp sau giới từ about.",
+        "Threw là quá khứ, không phù hợp mẫu How about + V-ing."
+      ],
+      "hint": "Nhận diện động từ hoặc giới từ đứng trước chỗ trống.",
+      "theory": "Avoid, enjoy, mind, finish + V-ing; decide, hope, want + to V. Advise + O + to V. Sau giới từ dùng V-ing. Bị động: be + V3.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-8-0",
+      "subject": "eng104",
+      "unit": "9",
+      "category": "Cụm động từ",
+      "text": "She decided to ___ the job offer.",
+      "options": [
+        "turn down",
+        "hang up",
+        "throw out",
+        "fall for"
+      ],
+      "answer": 0,
+      "explanation": "Turn down nghĩa là từ chối.",
+      "optionExplanations": [
+        "Turn down nghĩa là từ chối.",
+        "Hang up nghĩa là cúp máy, không phải từ chối lời mời làm việc.",
+        "Throw out nghĩa là vứt bỏ, không phải cụm tự nhiên chỉ từ chối job offer ở câu này.",
+        "Fall for nghĩa là mắc lừa hoặc phải lòng, không diễn tả từ chối đề nghị."
+      ],
+      "hint": "Dựa vào nghĩa của cả cụm trong ngữ cảnh.",
+      "theory": "Phrasal verbs kết hợp động từ và tiểu từ. Hang up: cúp máy; let down: làm thất vọng; throw out: vứt bỏ; fall for: mắc lừa; turn down: từ chối; find out: tìm ra.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-8-1",
+      "subject": "eng104",
+      "unit": "9",
+      "category": "Cụm động từ",
+      "text": "Please ___ for scams online.",
+      "options": [
+        "give back",
+        "lay out",
+        "end up",
+        "watch out"
+      ],
+      "answer": 3,
+      "explanation": "Watch out for nghĩa là cảnh giác.",
+      "optionExplanations": [
+        "Give back nghĩa là trả lại, không tạo cụm chỉ cảnh giác với scams.",
+        "Lay out nghĩa là bày ra/trình bày, không phù hợp cụm ... for scams.",
+        "End up nghĩa là cuối cùng rơi vào tình trạng nào đó; cần watch out for để nói cảnh giác.",
+        "Watch out for nghĩa là cảnh giác."
+      ],
+      "hint": "Dựa vào nghĩa của cả cụm trong ngữ cảnh.",
+      "theory": "Phrasal verbs kết hợp động từ và tiểu từ. Hang up: cúp máy; let down: làm thất vọng; throw out: vứt bỏ; fall for: mắc lừa; turn down: từ chối; find out: tìm ra.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-8-2",
+      "subject": "eng104",
+      "unit": "9",
+      "category": "Cụm động từ",
+      "text": "He did not want to ___ his friends.",
+      "options": [
+        "find out",
+        "throw out",
+        "let down",
+        "hang up"
+      ],
+      "answer": 2,
+      "explanation": "Let down nghĩa là làm thất vọng.",
+      "optionExplanations": [
+        "Find out nghĩa là tìm hiểu/phát hiện, không diễn tả làm bạn bè thất vọng.",
+        "Throw out nghĩa là vứt bỏ/đuổi ra, khác nghĩa let down cần trong câu này.",
+        "Let down nghĩa là làm thất vọng.",
+        "Hang up nghĩa là cúp máy, không phải làm bạn bè thất vọng."
+      ],
+      "hint": "Dựa vào nghĩa của cả cụm trong ngữ cảnh.",
+      "theory": "Phrasal verbs kết hợp động từ và tiểu từ. Hang up: cúp máy; let down: làm thất vọng; throw out: vứt bỏ; fall for: mắc lừa; turn down: từ chối; find out: tìm ra.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-8-3",
+      "subject": "eng104",
+      "unit": "9",
+      "category": "Cụm động từ",
+      "text": "I need to ___ who called.",
+      "options": [
+        "hang up",
+        "find out",
+        "give back",
+        "turn down"
+      ],
+      "answer": 1,
+      "explanation": "Find out nghĩa là tìm hiểu, phát hiện.",
+      "optionExplanations": [
+        "Hang up nghĩa là cúp máy, không phù hợp với who called ở đây.",
+        "Find out nghĩa là tìm hiểu, phát hiện.",
+        "Give back nghĩa là trả lại, không diễn tả tìm hiểu ai đã gọi.",
+        "Turn down nghĩa là từ chối/giảm nhỏ, không chỉ tìm hiểu thông tin."
+      ],
+      "hint": "Dựa vào nghĩa của cả cụm trong ngữ cảnh.",
+      "theory": "Phrasal verbs kết hợp động từ và tiểu từ. Hang up: cúp máy; let down: làm thất vọng; throw out: vứt bỏ; fall for: mắc lừa; turn down: từ chối; find out: tìm ra.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-8-4",
+      "subject": "eng104",
+      "unit": "9",
+      "category": "Cụm động từ",
+      "text": "Do not ___ that fake offer.",
+      "options": [
+        "fall for",
+        "give back",
+        "hang up",
+        "throw out"
+      ],
+      "answer": 0,
+      "explanation": "Fall for nghĩa là mắc lừa.",
+      "optionExplanations": [
+        "Fall for nghĩa là mắc lừa.",
+        "Give back nghĩa là trả lại, không diễn tả mắc lừa một lời đề nghị giả.",
+        "Hang up nghĩa là cúp máy; không dùng ... that fake offer với nghĩa mắc lừa.",
+        "Throw out nghĩa là vứt bỏ; câu khuyên đừng mắc lừa nên cần fall for."
+      ],
+      "hint": "Dựa vào nghĩa của cả cụm trong ngữ cảnh.",
+      "theory": "Phrasal verbs kết hợp động từ và tiểu từ. Hang up: cúp máy; let down: làm thất vọng; throw out: vứt bỏ; fall for: mắc lừa; turn down: từ chối; find out: tìm ra.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-9-0",
+      "subject": "eng104",
+      "unit": "10",
+      "category": "Giới từ",
+      "text": "Who is responsible ___ this task?",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "for"
+      ],
+      "answer": 3,
+      "explanation": "Responsible for là cụm cố định.",
+      "optionExplanations": [
+        "Responsible kết hợp cố định với for, không phải in trong câu này.",
+        "Responsible không đi với on để diễn tả chịu trách nhiệm cho công việc.",
+        "At không phải giới từ của cụm responsible for.",
+        "Responsible for là cụm cố định."
+      ],
+      "hint": "Xét mốc thời gian hoặc cụm cố định.",
+      "theory": "At + giờ; on + ngày; in + tháng, năm, mùa. Since + mốc; for + khoảng thời gian; during + sự kiện. Responsible for, interested in, good at.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-9-1",
+      "subject": "eng104",
+      "unit": "10",
+      "category": "Giới từ",
+      "text": "We met ___ Monday.",
+      "options": [
+        "at",
+        "for",
+        "on",
+        "in"
+      ],
+      "answer": 2,
+      "explanation": "On dùng với ngày.",
+      "optionExplanations": [
+        "At thường dùng với giờ/mốc cụ thể, không dùng với Monday riêng lẻ.",
+        "For diễn tả khoảng thời gian, không dùng để nói gặp vào thứ Hai.",
+        "On dùng với ngày.",
+        "Trước tên ngày Monday dùng on, không dùng in."
+      ],
+      "hint": "Xét mốc thời gian hoặc cụm cố định.",
+      "theory": "At + giờ; on + ngày; in + tháng, năm, mùa. Since + mốc; for + khoảng thời gian; during + sự kiện. Responsible for, interested in, good at.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-9-2",
+      "subject": "eng104",
+      "unit": "10",
+      "category": "Giới từ",
+      "text": "I have not seen her ___ last month.",
+      "options": [
+        "at",
+        "since",
+        "for",
+        "during"
+      ],
+      "answer": 1,
+      "explanation": "Since đi với mốc thời gian.",
+      "optionExplanations": [
+        "At không diễn tả từ một mốc quá khứ kéo dài đến hiện tại.",
+        "Since đi với mốc thời gian.",
+        "Last month là mốc thời gian; for cần khoảng thời gian như a month.",
+        "During nói trong một sự kiện/khoảng thời gian; câu phủ định hoàn thành từ mốc last month cần since."
+      ],
+      "hint": "Xét mốc thời gian hoặc cụm cố định.",
+      "theory": "At + giờ; on + ngày; in + tháng, năm, mùa. Since + mốc; for + khoảng thời gian; during + sự kiện. Responsible for, interested in, good at.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-9-3",
+      "subject": "eng104",
+      "unit": "10",
+      "category": "Giới từ",
+      "text": "It rained heavily ___ the match.",
+      "options": [
+        "during",
+        "since",
+        "at",
+        "on"
+      ],
+      "answer": 0,
+      "explanation": "During + sự kiện.",
+      "optionExplanations": [
+        "During + sự kiện.",
+        "Since chỉ mốc bắt đầu, không diễn tả mưa trong suốt/trong lúc trận đấu.",
+        "At không diễn tả đang trong trận đấu tự nhiên như during the match ở câu này.",
+        "On không dùng trước the match để diễn tả trong lúc trận đấu."
+      ],
+      "hint": "Xét mốc thời gian hoặc cụm cố định.",
+      "theory": "At + giờ; on + ngày; in + tháng, năm, mùa. Since + mốc; for + khoảng thời gian; during + sự kiện. Responsible for, interested in, good at.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-9-4",
+      "subject": "eng104",
+      "unit": "10",
+      "category": "Giới từ",
+      "text": "He is interested ___ music.",
+      "options": [
+        "on",
+        "at",
+        "for",
+        "in"
+      ],
+      "answer": 3,
+      "explanation": "Interested in là cụm cố định.",
+      "optionExplanations": [
+        "Cụm cố định là interested in, không phải interested on.",
+        "At không phải giới từ dùng sau interested trong nghĩa thích âm nhạc.",
+        "For không tạo cụm interested in music cần trong câu này.",
+        "Interested in là cụm cố định."
+      ],
+      "hint": "Xét mốc thời gian hoặc cụm cố định.",
+      "theory": "At + giờ; on + ngày; in + tháng, năm, mùa. Since + mốc; for + khoảng thời gian; during + sự kiện. Responsible for, interested in, good at.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-10-0",
+      "subject": "eng104",
+      "unit": "11",
+      "category": "Liên từ",
+      "text": "___ it was raining, we went out.",
+      "options": [
+        "Therefore",
+        "Despite of",
+        "Although",
+        "Because of"
+      ],
+      "answer": 2,
+      "explanation": "Although nối mệnh đề nhượng bộ.",
+      "optionExplanations": [
+        "Therefore biểu thị kết quả, không mở mệnh đề nhượng bộ theo cấu trúc câu này.",
+        "Không dùng despite of; despite cũng không theo sau trực tiếp bằng mệnh đề it was raining.",
+        "Although nối mệnh đề nhượng bộ.",
+        "Because of cần danh từ/V-ing, không theo sau trực tiếp bằng mệnh đề it was raining."
+      ],
+      "hint": "Xác định quan hệ ý nghĩa và cấu trúc sau chỗ trống.",
+      "theory": "Although + mệnh đề chỉ nhượng bộ; because + mệnh đề chỉ nguyên nhân; because of + danh từ/V-ing. Both...and; either...or; neither...nor; not only...but also.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-10-1",
+      "subject": "eng104",
+      "unit": "11",
+      "category": "Liên từ",
+      "text": "We stayed home ___ the storm.",
+      "options": [
+        "so that",
+        "because of",
+        "because",
+        "although"
+      ],
+      "answer": 1,
+      "explanation": "Because of + cụm danh từ.",
+      "optionExplanations": [
+        "So that cần mệnh đề mục đích/kết quả, không đứng trước the storm riêng lẻ.",
+        "Because of + cụm danh từ.",
+        "Because cần mệnh đề đầy đủ; the storm chỉ là cụm danh từ.",
+        "Although cần mệnh đề và diễn tả nhượng bộ, không phải nguyên nhân the storm."
+      ],
+      "hint": "Xác định quan hệ ý nghĩa và cấu trúc sau chỗ trống.",
+      "theory": "Although + mệnh đề chỉ nhượng bộ; because + mệnh đề chỉ nguyên nhân; because of + danh từ/V-ing. Both...and; either...or; neither...nor; not only...but also.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-10-2",
+      "subject": "eng104",
+      "unit": "11",
+      "category": "Liên từ",
+      "text": "Neither Tom ___ Mary came.",
+      "options": [
+        "nor",
+        "or",
+        "and",
+        "but"
+      ],
+      "answer": 0,
+      "explanation": "Neither đi với nor.",
+      "optionExplanations": [
+        "Neither đi với nor.",
+        "Neither đi cặp với nor, không phải or.",
+        "And đi với both trong cặp both...and; neither cần nor.",
+        "But không hoàn thành cặp neither...nor."
+      ],
+      "hint": "Xác định quan hệ ý nghĩa và cấu trúc sau chỗ trống.",
+      "theory": "Although + mệnh đề chỉ nhượng bộ; because + mệnh đề chỉ nguyên nhân; because of + danh từ/V-ing. Both...and; either...or; neither...nor; not only...but also.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-10-3",
+      "subject": "eng104",
+      "unit": "11",
+      "category": "Liên từ",
+      "text": "You can choose either tea ___ coffee.",
+      "options": [
+        "nor",
+        "and",
+        "but",
+        "or"
+      ],
+      "answer": 3,
+      "explanation": "Either đi với or.",
+      "optionExplanations": [
+        "Either đi cặp với or; nor đi với neither.",
+        "And không hoàn thành cặp lựa chọn either...or.",
+        "But không tạo cặp either...or để đưa ra hai lựa chọn.",
+        "Either đi với or."
+      ],
+      "hint": "Xác định quan hệ ý nghĩa và cấu trúc sau chỗ trống.",
+      "theory": "Although + mệnh đề chỉ nhượng bộ; because + mệnh đề chỉ nguyên nhân; because of + danh từ/V-ing. Both...and; either...or; neither...nor; not only...but also.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-10-4",
+      "subject": "eng104",
+      "unit": "11",
+      "category": "Liên từ",
+      "text": "She was tired; ___, she continued working.",
+      "options": [
+        "although",
+        "since",
+        "however",
+        "because"
+      ],
+      "answer": 2,
+      "explanation": "However là trạng từ liên kết chỉ tương phản.",
+      "optionExplanations": [
+        "Although là liên từ phụ thuộc; không đặt riêng giữa dấu chấm phẩy và dấu phẩy như however.",
+        "Since diễn tả thời gian/nguyên nhân, không biểu thị tương phản giữa mệt và vẫn làm việc.",
+        "However là trạng từ liên kết chỉ tương phản.",
+        "Because diễn tả nguyên nhân, không tạo trạng từ liên kết tương phản sau dấu chấm phẩy như câu này."
+      ],
+      "hint": "Xác định quan hệ ý nghĩa và cấu trúc sau chỗ trống.",
+      "theory": "Although + mệnh đề chỉ nhượng bộ; because + mệnh đề chỉ nguyên nhân; because of + danh từ/V-ing. Both...and; either...or; neither...nor; not only...but also.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-11-0",
+      "subject": "eng104",
+      "unit": "12",
+      "category": "Mệnh đề quan hệ",
+      "text": "The woman ___ lives next door is a doctor.",
+      "options": [
+        "where",
+        "who",
+        "whom",
+        "whose"
+      ],
+      "answer": 1,
+      "explanation": "Who làm chủ ngữ chỉ người.",
+      "optionExplanations": [
+        "Where chỉ nơi chốn, không thay cho người làm chủ ngữ trong câu này.",
+        "Who làm chủ ngữ chỉ người.",
+        "Whom dùng làm tân ngữ, còn chỗ trống đang làm chủ ngữ của lives.",
+        "Whose chỉ sở hữu và cần danh từ theo sau, không đứng trực tiếp trước lives."
+      ],
+      "hint": "Xác định danh từ đứng trước và vai trò trong mệnh đề.",
+      "theory": "Who chỉ người làm chủ ngữ; whom chỉ người làm tân ngữ; whose chỉ sở hữu; which chỉ vật; where chỉ nơi chốn; when chỉ thời gian; why chỉ lý do.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-11-1",
+      "subject": "eng104",
+      "unit": "12",
+      "category": "Mệnh đề quan hệ",
+      "text": "This is the house ___ I grew up.",
+      "options": [
+        "where",
+        "who",
+        "whose",
+        "when"
+      ],
+      "answer": 0,
+      "explanation": "Where chỉ nơi chốn.",
+      "optionExplanations": [
+        "Where chỉ nơi chốn.",
+        "Who dùng cho người, không thay trạng ngữ nơi chốn của house.",
+        "Whose cần danh từ theo sau để chỉ sở hữu, không trực tiếp đứng trước I grew up.",
+        "When chỉ thời gian, còn house là nơi chốn."
+      ],
+      "hint": "Xác định danh từ đứng trước và vai trò trong mệnh đề.",
+      "theory": "Who chỉ người làm chủ ngữ; whom chỉ người làm tân ngữ; whose chỉ sở hữu; which chỉ vật; where chỉ nơi chốn; when chỉ thời gian; why chỉ lý do.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-11-2",
+      "subject": "eng104",
+      "unit": "12",
+      "category": "Mệnh đề quan hệ",
+      "text": "Mary, ___ brother is a doctor, is here.",
+      "options": [
+        "who",
+        "whom",
+        "which",
+        "whose"
+      ],
+      "answer": 3,
+      "explanation": "Whose chỉ sở hữu.",
+      "optionExplanations": [
+        "Who không biểu thị quan hệ sở hữu giữa Mary và brother.",
+        "Whom là tân ngữ, không bổ nghĩa sở hữu cho brother.",
+        "Which dùng cho vật và không chỉ sở hữu trong cụm ... brother này.",
+        "Whose chỉ sở hữu."
+      ],
+      "hint": "Xác định danh từ đứng trước và vai trò trong mệnh đề.",
+      "theory": "Who chỉ người làm chủ ngữ; whom chỉ người làm tân ngữ; whose chỉ sở hữu; which chỉ vật; where chỉ nơi chốn; when chỉ thời gian; why chỉ lý do.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-11-3",
+      "subject": "eng104",
+      "unit": "12",
+      "category": "Mệnh đề quan hệ",
+      "text": "Tell me the reason ___ you are late.",
+      "options": [
+        "where",
+        "whose",
+        "why",
+        "who"
+      ],
+      "answer": 2,
+      "explanation": "Why thay cho for which sau reason.",
+      "optionExplanations": [
+        "Where chỉ nơi chốn, không diễn tả lý do đến muộn.",
+        "Whose cần danh từ theo sau và chỉ sở hữu, không phù hợp sau reason ở đây.",
+        "Why thay cho for which sau reason.",
+        "Who chỉ người, còn danh từ trước là reason chỉ lý do."
+      ],
+      "hint": "Xác định danh từ đứng trước và vai trò trong mệnh đề.",
+      "theory": "Who chỉ người làm chủ ngữ; whom chỉ người làm tân ngữ; whose chỉ sở hữu; which chỉ vật; where chỉ nơi chốn; when chỉ thời gian; why chỉ lý do.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-11-4",
+      "subject": "eng104",
+      "unit": "12",
+      "category": "Mệnh đề quan hệ",
+      "text": "The man for ___ you work is kind.",
+      "options": [
+        "which",
+        "whom",
+        "who",
+        "that"
+      ],
+      "answer": 1,
+      "explanation": "Sau giới từ dùng whom khi chỉ người.",
+      "optionExplanations": [
+        "Which dùng cho vật, còn the man chỉ người.",
+        "Sau giới từ dùng whom khi chỉ người.",
+        "Sau giới từ for ở cấu trúc quan hệ trang trọng dùng whom, không dùng who.",
+        "That không đứng sau giới từ được đưa lên trước trong mệnh đề quan hệ này."
+      ],
+      "hint": "Xác định danh từ đứng trước và vai trò trong mệnh đề.",
+      "theory": "Who chỉ người làm chủ ngữ; whom chỉ người làm tân ngữ; whose chỉ sở hữu; which chỉ vật; where chỉ nơi chốn; when chỉ thời gian; why chỉ lý do.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-12-0",
+      "subject": "eng104",
+      "unit": "13",
+      "category": "Cấu trúc câu",
+      "text": "She is not old ___ to drive.",
+      "options": [
+        "enough",
+        "too",
+        "so",
+        "such"
+      ],
+      "answer": 0,
+      "explanation": "Enough đứng sau tính từ.",
+      "optionExplanations": [
+        "Enough đứng sau tính từ.",
+        "Too đứng trước tính từ, không đứng sau old trong cấu trúc này.",
+        "So cần cấu trúc so + adj + that, không dùng old so to drive.",
+        "Such đi với cụm danh từ, không dùng sau old trong mẫu đủ tuổi."
+      ],
+      "hint": "Xét vị trí tính từ, danh từ và động từ.",
+      "theory": "Too + adj + to V; adj + enough + to V; so + adj/adv + that; such + (a/an) + adj + noun + that.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-12-1",
+      "subject": "eng104",
+      "unit": "13",
+      "category": "Cấu trúc câu",
+      "text": "The coffee is ___ hot to drink.",
+      "options": [
+        "enough",
+        "such",
+        "very much",
+        "too"
+      ],
+      "answer": 3,
+      "explanation": "Too + adj + to V.",
+      "optionExplanations": [
+        "Enough thường đứng sau tính từ: hot enough, không phải enough hot.",
+        "Such cần cụm danh từ, không dùng trực tiếp trước hot to drink.",
+        "Very much không dùng trực tiếp để bổ nghĩa hot trong cấu trúc này.",
+        "Too + adj + to V."
+      ],
+      "hint": "Xét vị trí tính từ, danh từ và động từ.",
+      "theory": "Too + adj + to V; adj + enough + to V; so + adj/adv + that; such + (a/an) + adj + noun + that.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-12-2",
+      "subject": "eng104",
+      "unit": "13",
+      "category": "Cấu trúc câu",
+      "text": "They are ___ nice that we love them.",
+      "options": [
+        "enough",
+        "too",
+        "so",
+        "such"
+      ],
+      "answer": 2,
+      "explanation": "So + adj + that.",
+      "optionExplanations": [
+        "Enough theo sau tính từ và dùng to V, không phải enough nice that.",
+        "Too dùng với to V, không phù hợp mẫu ... nice that we love them.",
+        "So + adj + that.",
+        "Such cần cụm danh từ như such nice people; chỗ trống chỉ có tính từ nice."
+      ],
+      "hint": "Xét vị trí tính từ, danh từ và động từ.",
+      "theory": "Too + adj + to V; adj + enough + to V; so + adj/adv + that; such + (a/an) + adj + noun + that.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-12-3",
+      "subject": "eng104",
+      "unit": "13",
+      "category": "Cấu trúc câu",
+      "text": "It was ___ a good film that I watched it twice.",
+      "options": [
+        "enough",
+        "such",
+        "so",
+        "too"
+      ],
+      "answer": 1,
+      "explanation": "Such + a + adj + noun + that.",
+      "optionExplanations": [
+        "Enough không đứng trước a good film trong cấu trúc mức độ dẫn đến kết quả này.",
+        "Such + a + adj + noun + that.",
+        "Trước a good film dùng such; so thường đi trực tiếp với tính từ/trạng từ.",
+        "Too + adj + to V không phù hợp mẫu a good film that."
+      ],
+      "hint": "Xét vị trí tính từ, danh từ và động từ.",
+      "theory": "Too + adj + to V; adj + enough + to V; so + adj/adv + that; such + (a/an) + adj + noun + that.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-13-0",
+      "subject": "eng104",
+      "unit": "14",
+      "category": "Tìm lỗi sai",
+      "text": "Chọn phần sai: Each student / have / a book / today.",
+      "options": [
+        "Each student",
+        "a book",
+        "today",
+        "have"
+      ],
+      "answer": 3,
+      "explanation": "Each student số ít nên dùng has.",
+      "optionExplanations": [
+        "Each student là cụm chủ ngữ số ít đúng; lỗi nằm ở have cần đổi thành has.",
+        "A book là cụm danh từ số ít đúng; lỗi hòa hợp nằm ở have.",
+        "Today là trạng ngữ thời gian phù hợp; không phải phần gây lỗi hòa hợp.",
+        "Each student số ít nên dùng has."
+      ],
+      "hint": "Tìm thành phần không phù hợp với quy tắc.",
+      "theory": "Kiểm tra hòa hợp chủ vị, dạng từ, danh từ không đếm được, đại từ và cấu trúc song song.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-13-1",
+      "subject": "eng104",
+      "unit": "14",
+      "category": "Tìm lỗi sai",
+      "text": "Chọn phần sai: She / gave / me / an advice.",
+      "options": [
+        "gave",
+        "me",
+        "an advice",
+        "She"
+      ],
+      "answer": 2,
+      "explanation": "Advice không đếm được; dùng some advice.",
+      "optionExplanations": [
+        "Gave là quá khứ của give, phù hợp cấu trúc gave me; không phải lỗi cần chọn.",
+        "Me là đại từ tân ngữ đúng sau gave; lỗi là dùng an với advice.",
+        "Advice không đếm được; dùng some advice.",
+        "She là đại từ chủ ngữ đúng; lỗi nằm ở an advice."
+      ],
+      "hint": "Tìm thành phần không phù hợp với quy tắc.",
+      "theory": "Kiểm tra hòa hợp chủ vị, dạng từ, danh từ không đếm được, đại từ và cấu trúc song song.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-13-2",
+      "subject": "eng104",
+      "unit": "14",
+      "category": "Tìm lỗi sai",
+      "text": "Chọn phần sai: He / speaks / English / fluent.",
+      "options": [
+        "English",
+        "fluent",
+        "He",
+        "speaks"
+      ],
+      "answer": 1,
+      "explanation": "Cần trạng từ fluently bổ nghĩa speaks.",
+      "optionExplanations": [
+        "English là tân ngữ đúng của speaks; cần sửa fluent thành trạng từ.",
+        "Cần trạng từ fluently bổ nghĩa speaks.",
+        "He là chủ ngữ ngôi thứ ba số ít đúng; lỗi nằm ở fluent cần fluently.",
+        "Speaks hòa hợp với He ở hiện tại đơn, không phải lỗi."
+      ],
+      "hint": "Tìm thành phần không phù hợp với quy tắc.",
+      "theory": "Kiểm tra hòa hợp chủ vị, dạng từ, danh từ không đếm được, đại từ và cấu trúc song song.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    },
+    {
+      "id": "eng104-13-3",
+      "subject": "eng104",
+      "unit": "14",
+      "category": "Tìm lỗi sai",
+      "text": "Chọn phần sai: The books / on the desk / is / mine.",
+      "options": [
+        "is",
+        "The books",
+        "on the desk",
+        "mine"
+      ],
+      "answer": 0,
+      "explanation": "Books số nhiều nên dùng are.",
+      "optionExplanations": [
+        "Books số nhiều nên dùng are.",
+        "The books là chủ ngữ số nhiều hợp lệ; động từ is phải đổi thành are.",
+        "On the desk là cụm giới từ chỉ vị trí hợp lệ, không quyết định số của chủ ngữ.",
+        "Mine là đại từ sở hữu độc lập phù hợp; lỗi nằm ở động từ is."
+      ],
+      "hint": "Tìm thành phần không phù hợp với quy tắc.",
+      "theory": "Kiểm tra hòa hợp chủ vị, dạng từ, danh từ không đếm được, đại từ và cấu trúc song song.",
+      "translation": "",
+      "audio": "",
+      "context": ""
+    }
+  ]
+}

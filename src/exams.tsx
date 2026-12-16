@@ -12,7 +12,7 @@ export function Exams() {
   const { state, update } = useStore();
   const [params, setParams] = useSearchParams();
   const [subject, setSubject] = useState(params.get('subject') || 'hsk1');
-  const [unit, setUnit] = useState('all');
+  const [unit, setUnit] = useState(params.get('unit') || 'all');
   const [count, setCount] = useState(10);
   const [minutes, setMinutes] = useState(10);
   const [random, setRandom] = useState(true);

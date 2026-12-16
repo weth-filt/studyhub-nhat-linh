@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { Bookmark, Volume2, Check, X, RotateCcw, Shuffle, Layers, Gamepad2 } from 'lucide-react';
+import {
+  Bookmark,
+  Volume2,
+  Check,
+  X,
+  RotateCcw,
+  Shuffle,
+  Layers,
+  Gamepad2,
+  Lightbulb,
+} from 'lucide-react';
 import { questions, subjectById, subjects, vocabulary } from './data';
 import type { Question } from './data';
 import { useStore } from './store';
@@ -25,14 +35,21 @@ export function QuestionView({
   selected,
   onSelect,
   reveal = false,
+  showHints = false,
 }: {
   q: Question;
   selected?: number;
   onSelect: (n: number) => void;
   reveal?: boolean;
+  showHints?: boolean;
 }) {
   const { state, update } = useStore();
   const [message, setMessage] = useState('');
+  const [hintOpen, setHintOpen] = useState(false);
+  useEffect(() => {
+    setHintOpen(false);
+    setMessage('');
+  }, [q.id]);
   const bookmarked = state.bookmarks.includes(q.id);
   return (
     <div className="question-panel panel">
@@ -75,6 +92,23 @@ export function QuestionView({
           <p>{q.context}</p>
         </details>
       )}
+      {showHints && q.hint && (
+        <div className="question-hint">
+          <button
+            className="btn secondary"
+            aria-expanded={hintOpen}
+            onClick={() => setHintOpen((v) => !v)}
+          >
+            <Lightbulb size={17} />
+            {hintOpen ? 'Ẩn gợi ý' : 'Xem gợi ý'}
+          </button>
+          {hintOpen && (
+            <p className="hint-content" role="note">
+              {q.hint}
+            </p>
+          )}
+        </div>
+      )}
       <div className="options">
         {q.options.map((o, n) => (
           <button
@@ -105,6 +139,28 @@ export function QuestionView({
           </strong>
           <p>{q.explanation || 'Nguồn gốc không cung cấp lời giải bổ sung cho câu này.'}</p>
         </div>
+      )}
+      {reveal && q.optionExplanations && (
+        <section className="option-explanations" aria-label="Giải thích từng đáp án">
+          <h3>Hiểu từng lựa chọn</h3>
+          <ul>
+            {q.options.map((option, n) => (
+              <li key={n} className={n === q.answer ? 'is-correct' : ''}>
+                <strong>
+                  {String.fromCharCode(65 + n)}. {option}
+                  {n === q.answer ? ' · Đáp án đúng' : n === selected ? ' · Bạn đã chọn' : ''}
+                </strong>
+                <p>{q.optionExplanations?.[n]}</p>
+              </li>
+            ))}
+          </ul>
+          {q.theory && (
+            <div className="grammar-recap">
+              <strong>Quy tắc cần nhớ</strong>
+              <p>{q.theory}</p>
+            </div>
+          )}
+        </section>
       )}
       {message && <p role="status">{message}</p>}
     </div>
@@ -175,8 +231,8 @@ export function Review({ mode = 'review' }: { mode?: 'review' | 'mistakes' | 'bo
         return p;
       });
   };
-  const check = () => {
-    if (selected === undefined || !q || revealed) return;
+  const check = (answer = selected) => {
+    if (answer === undefined || !q || revealed) return;
     setRevealed(true);
     update((s) => {
       const old = s.records[q.id] || {
@@ -187,7 +243,7 @@ export function Review({ mode = 'review' }: { mode?: 'review' | 'mistakes' | 'bo
         answer: 0,
         subject: subjectId,
       };
-      const correct = selected === q.answer;
+      const correct = answer === q.answer;
       return {
         ...s,
         records: {
@@ -198,7 +254,7 @@ export function Review({ mode = 'review' }: { mode?: 'review' | 'mistakes' | 'bo
             correct: old.correct + Number(correct),
             wrong: old.wrong + Number(!correct),
             last: Date.now(),
-            answer: selected,
+            answer,
           },
         },
         last: { subject: subjectId, unit: q.unit, question: q.id },
@@ -266,7 +322,21 @@ export function Review({ mode = 'review' }: { mode?: 'review' | 'mistakes' | 'bo
               <span>{s.units.find((u) => u.id === q.unit)?.title}</span>
             </div>
             <Progress value={((index + 1) / list.length) * 100} />
-            <QuestionView q={q} selected={selected} onSelect={setSelected} reveal={revealed} />
+            {s.reviewFeedback === 'immediate' && !revealed && (
+              <p className="review-instruction">
+                Chọn một đáp án để xem kết quả và giải thích từng lựa chọn.
+              </p>
+            )}
+            <QuestionView
+              q={q}
+              selected={selected}
+              onSelect={(answer) => {
+                setSelected(answer);
+                if (s.reviewFeedback === 'immediate') check(answer);
+              }}
+              reveal={revealed}
+              showHints
+            />
             {mode === 'mistakes' && (
               <p className="muted">
                 Đã sai {state.records[q.id]?.wrong || 0} lần · Đúng{' '}
@@ -277,11 +347,11 @@ export function Review({ mode = 'review' }: { mode?: 'review' | 'mistakes' | 'bo
               <button className="btn secondary" disabled={index === 0} onClick={() => move(-1)}>
                 Câu trước
               </button>
-              {!revealed ? (
-                <button className="btn" disabled={selected === undefined} onClick={check}>
+              {!revealed && s.reviewFeedback !== 'immediate' ? (
+                <button className="btn" disabled={selected === undefined} onClick={() => check()}>
                   Kiểm tra đáp án
                 </button>
-              ) : (
+              ) : revealed ? (
                 <button
                   className="btn secondary"
                   onClick={() => {
@@ -291,7 +361,7 @@ export function Review({ mode = 'review' }: { mode?: 'review' | 'mistakes' | 'bo
                 >
                   Luyện lại câu này
                 </button>
-              )}
+              ) : null}
               <button className="btn" disabled={index === list.length - 1} onClick={() => move(1)}>
                 Câu tiếp theo
               </button>

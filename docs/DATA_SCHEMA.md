@@ -4,7 +4,11 @@ Question: `id, subject, unit, category, text, options:string[], answer:number, e
 
 Vocabulary: `id, unit, front, back, pinyin, example, translation`. ID chứa môn, bài và vị trí gốc, giữ ổn định khi cập nhật.
 
-317 câu: 237 câu HSK (bài 1–15, PDF và đề thi thử), 80 câu Reflect (8 Unit). 344 mục từ HSK (có thể trùng từ giữa các bài vì giữ ngữ cảnh gốc). Các bộ matching/fill bank của đề gốc ánh xạ key chữ cái sang index theo bank, giữ nguyên lời giải. Toàn bộ grammar, dialogues, writing và chuyên đề giữ trong JSON để tra cứu. Bài tự luận chưa chấm tự động.
+389 câu: 237 câu HSK (bài 1–15, PDF và đề thi thử), 80 câu Reflect (8 Unit), 72 câu ENG 104 (14 chuyên đề). 344 mục từ HSK (có thể trùng từ giữa các bài vì giữ ngữ cảnh gốc). Các bộ matching/fill bank của đề gốc ánh xạ key chữ cái sang index theo bank, giữ nguyên lời giải. Toàn bộ grammar, dialogues, writing và chuyên đề giữ trong JSON để tra cứu. Bài tự luận chưa chấm tự động.
+
+ENG 104 tách trong `src/data/eng104.json`, nguồn lưu tại `sources/eng104.html`. `scripts/import-eng104.mjs` dùng AST chỉ chấp nhận literal chuỗi/mảng, không eval hay chạy script HTML. ID `eng104-{topicIndex}-{questionIndex}` bám vị trí nguồn, unit 1-based. Thứ tự lựa chọn được xoay cố định để đáp án nguồn không luôn xuất hiện ở A; index đáp án và giải thích đi cùng lựa chọn. Import giữ nguyên câu đúng, có test đối chiếu toàn bộ 72 câu với literal nguồn.
+
+Question có thêm trường tùy chọn `hint`, `theory`, `optionExplanations:string[]`. Gợi ý/lý thuyết/câu giải thích đúng lấy từ HTML; giải thích các phương án sai được bổ sung và quản lý riêng. Chỉ Review bật `showHints`; Exam không bật, mọi giải thích chỉ render khi `reveal=true`. Không thay schema lưu tiến độ version 1.
 
 Import: `node scripts/import-sources.mjs`, sau đó `npm.cmd run validate`. Script chỉ chạy trên bản nguồn đã kiểm tra, không chạy JS người dùng tải lên. Không thay đổi source websites. Snapshot gốc nằm trong sources.
 

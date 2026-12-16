@@ -12,6 +12,10 @@ React 19 + TypeScript strict + Vite, React Router HashRouter, Lucide, Motion, Zo
 - `src/core.ts`: lấy mẫu Fisher–Yates, chấm điểm, timer, validation storage.
 - `src/store.tsx`: Context, persistence và import/export.
 - `src/data/index.ts`: subject registry; `content.json`: dữ liệu chuẩn hóa cùng bản gốc bài khóa.
+- `src/data/eng104.json`: 14 chuyên đề và 72 câu ENG 104, nhập từ HTML bằng AST; nối vào registry và ngân hàng chung. `eng104-explanations.json` chứa chú giải bổ sung cho phương án sai.
+- `src/features/eng104/TopicContent.tsx` và `styles.css`: lý thuyết, ví dụ, gợi ý, liên kết luyện/thi theo chuyên đề và cover xanh lá; dùng AppShell và tokens hiện tại.
+
+Metadata môn chứa lessonCount, coverTag/coverLabel/coverCaption, reviewFeedback. ENG 104 dùng phản hồi ngay khi chọn trong Review; hai môn cũ vẫn dùng nút kiểm tra. QuestionView có showHints mặc định false; Exam không bật gợi ý và không render explanation trước khi nộp. Engine chấm điểm và storage được tái sử dụng, không có iframe hay ứng dụng HTML thứ hai.
 
 Mọi lượt review/thi cập nhật cùng records, lịch sử sai không bị xóa sau khi đúng. Kết quả thi ghi theo ID duy nhất để tránh nộp trùng. Trạng thái thi lưu thứ tự câu, đáp án, flags, index và deadline; không lấy mẫu lại khi reload. Điểm bỏ trống tính riêng. Số liệu dashboard bắt đầu từ 0, không có dữ liệu hoạt động giả.
 

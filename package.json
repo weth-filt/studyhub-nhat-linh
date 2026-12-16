@@ -10,6 +10,7 @@
     "lint": "eslint src",
     "test": "vitest run",
     "validate": "node scripts/validate.mjs",
+    "import:eng104": "node scripts/import-eng104.mjs",
     "test:e2e": "playwright test",
     "preview": "vite preview --host 127.0.0.1"
   },

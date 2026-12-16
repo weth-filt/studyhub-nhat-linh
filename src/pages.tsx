@@ -23,6 +23,7 @@ import { config } from './config';
 import { useStore } from './store';
 import { progress, score } from './core';
 import { Dialog, Empty, Heading, Progress } from './ui';
+import { Eng104TopicContent, eng104Notice } from './features/eng104/TopicContent';
 const quick = [
   ['Đề cương', BookOpen, 'review'],
   ['Kiểm tra nhanh', ClipboardCheck, 'exam'],
@@ -281,17 +282,11 @@ export function SubjectCard({ id }: { id: string }) {
   return (
     <article className={`subject-card ${s.color}`}>
       <Link to={`/subjects/${id}`} className="subject-cover" aria-label={`Mở môn ${s.name}`}>
-        <span className="cover-tag">
-          {id === 'hsk1' ? '语言学习 · LANGUAGE' : 'READ. WRITE. REFLECT.'}
-        </span>
+        <span className="cover-tag">{s.coverTag}</span>
         <span className="cover-type">{s.symbol}</span>
         <span className="cover-orbit" />
-        <span className="cover-label">
-          {id === 'hsk1' ? 'HÀNH TRÌNH HÁN NGỮ' : 'A WORLD OF WORDS'}
-        </span>
-        <span className="cover-small">
-          {id === 'hsk1' ? '汉语教程 · 第一册' : 'Reflect / Level 1'}
-        </span>
+        <span className="cover-label">{s.coverLabel}</span>
+        <span className="cover-small">{s.coverCaption}</span>
       </Link>
       <div className="subject-body">
         <div className="subject-title">
@@ -302,7 +297,7 @@ export function SubjectCard({ id }: { id: string }) {
         <div className="subject-meta">
           <span>
             <BookOpen size={14} />
-            {id === 'hsk1' ? 15 : 8} bài học
+            {s.lessonCount} {id === 'eng104' ? 'chuyên đề' : 'bài học'}
           </span>
           <span>
             <ClipboardCheck size={14} />
@@ -387,11 +382,11 @@ export function SubjectWorkspace() {
   const [knowledge, setKnowledge] = useState<typeof import('./data/content.json') | null>(null);
   const [loadError, setLoadError] = useState(false);
   useEffect(() => {
-    if (tab === 'content')
+    if (tab === 'content' && subjectId !== 'eng104')
       import('./data/content.json')
         .then((m) => setKnowledge(m.default))
         .catch(() => setLoadError(true));
-  }, [tab]);
+  }, [tab, subjectId]);
   const [query, setQuery] = useState('');
   if (!s) return <Empty title="Không tìm thấy môn học" />;
   return (
@@ -416,12 +411,18 @@ export function SubjectWorkspace() {
           className={tab === 'content' ? 'active' : ''}
           onClick={() => setParams({ tab: 'content' })}
         >
-          Kiến thức & bài khóa
+          {s.id === 'eng104' ? 'Lý thuyết & cấu trúc' : 'Kiến thức & bài khóa'}
         </button>
         <Link to={`/materials?subject=${s.id}`}>Tài liệu</Link>
       </div>
       <div className="toolbar">
-        <h2>{tab === 'content' ? 'Kiến thức nền tảng' : 'Lộ trình ôn tập'}</h2>
+        <h2>
+          {tab === 'content'
+            ? s.id === 'eng104'
+              ? 'Lý thuyết & cấu trúc'
+              : 'Kiến thức nền tảng'
+            : 'Lộ trình ôn tập'}
+        </h2>
         <input
           aria-label="Tìm bài học"
           placeholder="Tìm bài học…"
@@ -442,7 +443,9 @@ export function SubjectWorkspace() {
                   <strong>{u.title}</strong>
                   <span>{u.subtitle}</span>
                 </summary>
-                {knowledge ? (
+                {s.id === 'eng104' ? (
+                  <Eng104TopicContent id={u.id} />
+                ) : knowledge ? (
                   <Knowledge
                     value={
                       s.id === 'hsk1'
@@ -480,6 +483,7 @@ export function SubjectWorkspace() {
             );
           })}
       </div>
+      {s.id === 'eng104' && <p className="info-note">{eng104Notice}</p>}
     </>
   );
 }

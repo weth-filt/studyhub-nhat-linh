@@ -200,7 +200,9 @@ function SearchPalette({ close }: { close: () => void }) {
       to: `/subjects/hsk1/flashcards?card=${v.id}`,
     })),
   ]
-    .filter((i) => i.title.toLocaleLowerCase('vi').includes(term.toLocaleLowerCase('vi')))
+    .filter((i) =>
+      `${i.title} ${i.detail}`.toLocaleLowerCase('vi').includes(term.toLocaleLowerCase('vi')),
+    )
     .slice(0, 30);
   const open = (to: string) => {
     navigate(to);

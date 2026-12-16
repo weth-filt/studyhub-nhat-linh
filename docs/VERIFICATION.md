@@ -1,5 +1,18 @@
 # Kết quả kiểm tra
 
+## Bổ sung môn ENG 104
+
+- Đã nhập 14 chuyên đề, 72 câu từ `sources/eng104.html`. Đối chiếu bằng AST toàn bộ nội dung câu, tập lựa chọn, đáp án và lời giải gốc; SHA256 nguồn lưu trong `src/data/eng104.json`.
+- Tổng ngân hàng: 389 câu và 344 mục từ; validate, lint, typecheck đạt. Unit test 12/12 đạt, bao gồm kiểm tra source fidelity và giữ nguyên tiến độ/môn cũ.
+- Playwright lượt đầy đủ: 31/33 đạt; 2 lỗi đến từ bộ test (getByLabel exact với select và so sánh innerText/textContent). Đã sửa selector/so sánh và chạy lại toàn bộ ENG 104: 11/11 đạt. Tổng 33 kịch bản riêng biệt đã chạy qua; 22 kịch bản cũ đạt ở lượt đầy đủ.
+- ENG 104 đã kiểm tra: khám phá môn, 14 chuyên đề lý thuyết, gợi ý bật/tắt, giải thích ngay và đủ 4 phương án, chuyển câu reset gợi ý, sổ câu sai/lưu tiến độ, mở bài thi theo chuyên đề, không lộ gợi ý/lời giải khi thi, giữ đáp án xáo trộn sau reload, xem lời giải sau nộp.
+- Screenshot thư viện môn, lý thuyết, đề cương (gợi ý và giải thích), thiết lập thi: 360/390/768/1440px ở light/dark, không tràn ngang và không pageerror. Đã xem ảnh lý thuyết desktop light và đề cương mobile dark. Ảnh đại diện tại `docs/screenshots/eng104-theory.png`, `eng104-review-mobile.png`.
+- Build thành công. CSS 36.91 kB (gzip 8.46 kB), main JS 1,190.36 kB (gzip 244.94 kB); chunk học liệu cũ không đổi. Cảnh báo chunk lớn và annotation Zod vẫn là giới hạn đã biết.
+
+Phạm vi dữ liệu: file nguồn là học liệu tự biên soạn, không phải đề thi chính thức. Giải thích phương án sai được bổ sung trong `eng104-explanations.json`, không thay câu/đáp án gốc. Không có cơ chế di chuyển tiến độ từ trang HTML độc lập sang website mới; tiến độ StudyHub hiện tại được giữ nguyên.
+
+## Các kiểm tra nền tảng trước đó
+
 Đã chạy thực tế trên Windows, Node 22.19.0:
 
 - `npm.cmd run validate`: 317 câu hỏi và 344 mục từ hợp lệ, không trùng ID; index đáp án hợp lệ.
