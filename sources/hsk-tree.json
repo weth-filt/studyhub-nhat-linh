@@ -1,0 +1,163 @@
+{
+  "sha": "49996f0a5b05d9cf4e4d8379466b45c38411e8ff",
+  "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/trees/49996f0a5b05d9cf4e4d8379466b45c38411e8ff",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08e7dfceeb3e29ad10ddd3a53ddefabbd1a8c60b",
+      "size": 40,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/08e7dfceeb3e29ad10ddd3a53ddefabbd1a8c60b"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "336017cb10c90f3c3a399956348d0fc199a70b07",
+      "size": 1303,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/336017cb10c90f3c3a399956348d0fc199a70b07"
+    },
+    {
+      "path": "dist",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b2854b1f6f8de9c3e20a52d85569cf72376c72e8",
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/trees/b2854b1f6f8de9c3e20a52d85569cf72376c72e8"
+    },
+    {
+      "path": "dist/HSK1-DeCuong-OnThi.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6babbadc34f30b80e49c46fc023393f18799318b",
+      "size": 369414,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/6babbadc34f30b80e49c46fc023393f18799318b"
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48d04f763225bc4991d0b1b77e07a95060c89b7d",
+      "size": 3967,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/48d04f763225bc4991d0b1b77e07a95060c89b7d"
+    },
+    {
+      "path": "js",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d544140e43338e5d72df8f68519e50011cbf22c0",
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/trees/d544140e43338e5d72df8f68519e50011cbf22c0"
+    },
+    {
+      "path": "js/app.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b074bf3b95ef2b98c76cdbdedbe8bef99b12bc9d",
+      "size": 98968,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/b074bf3b95ef2b98c76cdbdedbe8bef99b12bc9d"
+    },
+    {
+      "path": "js/data-lessons-1-6.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aef8fa78fcf9ddd8ccf4d6d4c3796de76d7740f5",
+      "size": 81759,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/aef8fa78fcf9ddd8ccf4d6d4c3796de76d7740f5"
+    },
+    {
+      "path": "js/data-lessons-12-15.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a2312b7c24a887c5afb0037a69f70d0bbb74a20",
+      "size": 51439,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/2a2312b7c24a887c5afb0037a69f70d0bbb74a20"
+    },
+    {
+      "path": "js/data-lessons-7-11.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23871db9f65ba19c968fa28c266d786f175e3938",
+      "size": 68940,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/23871db9f65ba19c968fa28c266d786f175e3938"
+    },
+    {
+      "path": "js/data-mock-exam.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78cf063226a35cd888b0ccee7a04c08e15b50aea",
+      "size": 14308,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/78cf063226a35cd888b0ccee7a04c08e15b50aea"
+    },
+    {
+      "path": "js/data-pdf-special.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d43e24e0a7a83f0520ca75c12f774b585739cb76",
+      "size": 11387,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/d43e24e0a7a83f0520ca75c12f774b585739cb76"
+    },
+    {
+      "path": "js/speech.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e7885cda9c44da00106a1b18160d8085a0963e5",
+      "size": 6541,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/6e7885cda9c44da00106a1b18160d8085a0963e5"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "38055be02641d1d6182190b2f1e3d2328cbb7257",
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/trees/38055be02641d1d6182190b2f1e3d2328cbb7257"
+    },
+    {
+      "path": "scripts/bundle.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a6f966c6d6f2cbe7bd23581604b6072dca69316",
+      "size": 1172,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/3a6f966c6d6f2cbe7bd23581604b6072dca69316"
+    },
+    {
+      "path": "scripts/test_ui_logic.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce90a8e05f7f00d002eb149bb3f4ac12b6440775",
+      "size": 8962,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/ce90a8e05f7f00d002eb149bb3f4ac12b6440775"
+    },
+    {
+      "path": "scripts/verify_data.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aab8ee7d3554c59a6864eae5584393ba155ac853",
+      "size": 4057,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/aab8ee7d3554c59a6864eae5584393ba155ac853"
+    },
+    {
+      "path": "styles",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2783d3f946a89b1d20483abd39bae41413aec445",
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/trees/2783d3f946a89b1d20483abd39bae41413aec445"
+    },
+    {
+      "path": "styles/main.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "113f3a1250c5cd60c9b9899eb8206e11f651b894",
+      "size": 28995,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/113f3a1250c5cd60c9b9899eb8206e11f651b894"
+    },
+    {
+      "path": "styles/tokens.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb52191e498f890e9a71910cf5ebfffddead227b",
+      "size": 3337,
+      "url": "https://api.github.com/repos/weth-filt/hsk1-de-cuong-cuoi-ky/git/blobs/cb52191e498f890e9a71910cf5ebfffddead227b"
+    }
+  ],
+  "truncated": false
+}

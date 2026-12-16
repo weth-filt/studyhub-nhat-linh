@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Ôn Tập Trắc Nghiệm - Reflect: Reading &amp; Writing 1</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --primary-light: #fef3c7;
+      --navy: #0f172a;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header - Normal Mobile Web Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .ng-badge {
+      width: 22px;
+      height: 30px;
+      border: 3.5px solid #facc15;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-nav:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 14px calc(88px + env(safe-area-inset-bottom));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Quick Action Buttons */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn-action {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-action:active {
+      transform: scale(0.98);
+    }
+
+    .btn-mock {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-mock small {
+      font-weight: 400;
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .btn-wrong {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-wrong small {
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Mode Selector */
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+      width: 100%;
+    }
+
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Unit List */
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 16px 0 10px;
+    }
+
+    .unit-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .unit-item:active {
+      background: #f8fafc;
+      transform: scale(0.99);
+    }
+
+    .unit-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .unit-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .unit-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .unit-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .unit-badge.done {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    /* Quiz View */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-back {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .timer-pill {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .q-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .q-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .q-pill {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .q-pill.current {
+      border: 2px solid var(--navy);
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .q-pill.answered {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+
+    .q-pill.correct {
+      background: var(--green-bg);
+      border-color: #86efac;
+      color: var(--green);
+    }
+
+    .q-pill.wrong {
+      background: var(--red-bg);
+      border-color: #fca5a5;
+      color: var(--red);
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0 0 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 52px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .opt-btn:active {
+      transform: scale(0.99);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: #fffbeb;
+    }
+
+    .opt-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+
+    .exp-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--navy);
+    }
+
+    /* Sticky Bottom Bar for Mobile */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .bottom-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--navy);
+      max-width: 110px;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-primary.submit {
+      background: var(--primary);
+    }
+
+    .btn-primary:disabled, .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Result Summary */
+    .score-circle {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      border: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 6px auto 14px;
+    }
+
+    .score-big {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 12px;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Modal / Drawer for Share */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .btn-close {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .step-list {
+      padding-left: 18px;
+      margin: 10px 0 16px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .step-list li {
+      margin-bottom: 8px;
+    }
+
+    .link-pill {
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 13.5px;
+      color: #0369a1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand" onclick="goHome()">
+      <div class="ng-badge"></div>
+      <div class="brand-text">
+        <div class="brand-title">Reflect: Reading &amp; Writing 1</div>
+        <div class="brand-sub">Gary Pathare • Ôn tập 8 Units</div>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-nav" onclick="openShareModal()">Chia sẻ</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Tiến độ ôn tập của bạn</strong>
+          <span id="overall-pct" style="font-weight:700; color:var(--primary-dark);">0%</span>
+        </div>
+        <div class="progress-wrap">
+          <div id="overall-bar" class="progress-fill" style="width:0%"></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="stat-answered">0/80</div>
+            <div class="stat-label">Đã làm</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-correct" style="color:var(--green);">0</div>
+            <div class="stat-label">Làm đúng</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-wrong" style="color:var(--red);">0</div>
+            <div class="stat-label">Câu hay sai</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="mode-bar">
+          <div class="segmented" role="tablist">
+            <button id="mode-practice" class="seg-btn active" onclick="setMode('practice')">Chế độ Ôn tập</button>
+            <button id="mode-test" class="seg-btn" onclick="setMode('test')">Chế độ Kiểm tra</button>
+          </div>
+        </div>
+        <div id="mode-hint" style="font-size:13.5px; color:var(--text-muted);">
+          Chọn đáp án là hiện ngay kết quả và giải thích tiếng Việt.
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-shuffle" />
+          <span>Xáo trộn thứ tự câu hỏi &amp; đáp án A/B/C/D</span>
+        </label>
+      </div>
+
+      <div class="quick-actions">
+        <button class="btn-action btn-mock" onclick="startMockTest()">
+          <span>Thi thử tổng hợp</span>
+          <small>25 câu ngẫu nhiên • 20 phút</small>
+        </button>
+        <button class="btn-action btn-wrong" onclick="startWrongReview()">
+          <span>Ôn câu hay sai (<span id="wrong-count-btn">0</span>)</span>
+          <small>Luyện lại các câu đã chọn nhầm</small>
+        </button>
+      </div>
+
+      <div class="section-title">Danh sách 8 Unit trong sách</div>
+      <div id="unit-list"></div>
+
+      <div style="text-align:center; margin-top:18px;">
+        <button onclick="resetProgress()" style="background:none; border:none; color:#64748b; font-size:13px; text-decoration:underline; cursor:pointer;">
+          Đặt lại toàn bộ tiến độ lưu trên máy
+        </button>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-top">
+        <button class="btn-back" onclick="goHome()">← Danh sách</button>
+        <div id="quiz-title-label" style="font-weight:700; font-size:14.5px; text-align:center; flex:1;">Unit 1</div>
+        <div id="timer-box" class="timer-pill hidden">20:00</div>
+      </div>
+
+      <div id="q-pills" class="q-pills"></div>
+
+      <div class="card" id="question-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span id="q-cat" class="cat-tag" style="margin:0;">Vocabulary</span>
+          <span id="q-counter" style="font-size:13px; font-weight:700; color:var(--text-muted);">Câu 1/10</span>
+        </div>
+        <p id="q-text" class="q-text"></p>
+        <div id="options-list" class="options-list"></div>
+        <div id="exp-box" class="exp-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="view-result" class="hidden">
+      <div class="card" style="text-align:center;">
+        <h2 id="res-heading" style="margin:4px 0 8px; font-size:20px;">Hoàn thành bài làm!</h2>
+        <div class="score-circle">
+          <div class="score-big" id="res-score">8/10</div>
+          <div class="score-sub" id="res-pct">80%</div>
+        </div>
+        <p id="res-msg" style="color:var(--text-muted); font-size:14.5px; margin-bottom:16px;"></p>
+        <div style="display:flex; gap:10px;">
+          <button class="btn-secondary" style="max-width:none;" onclick="goHome()">Về trang chủ</button>
+          <button class="btn-primary" onclick="retryCurrent()">Làm lại bài này</button>
+        </div>
+      </div>
+
+      <div class="section-title">Xem lại chi tiết đáp án</div>
+      <div id="review-list"></div>
+    </section>
+  </main>
+
+  <!-- STICKY BOTTOM NAV FOR QUIZ -->
+  <div id="bottom-bar" class="bottom-bar hidden">
+    <div class="bottom-inner">
+      <button id="btn-prev" class="btn-secondary" onclick="prevQ()">← Trước</button>
+      <button id="btn-next" class="btn-primary" onclick="nextQ()">Câu tiếp →</button>
+    </div>
+  </div>
+
+  <!-- SHARE MODAL -->
+  <div id="share-modal" class="modal-backdrop" onclick="closeShareModal(event)">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Chia sẻ trang web cho bạn bè</h3>
+        <button class="btn-close" onclick="closeShareModal()">×</button>
+      </div>
+      <p style="font-size:14px; color:var(--text-muted); margin-top:0;">
+        Trang web này là 1 file HTML độc lập, chạy mượt trên mọi điện thoại (iPhone/Android) ngay cả khi không có mạng.
+      </p>
+
+      <div id="native-share-wrap" style="margin-bottom:14px;">
+        <button class="btn-primary" style="width:100%; background:var(--primary);" onclick="triggerNativeShare()">
+          Gửi trực tiếp qua Zalo / Messenger / AirDrop
+        </button>
+      </div>
+
+      <strong style="font-size:14.5px;">Cách tạo link web công khai (30 giây trên điện thoại):</strong>
+      <ol class="step-list">
+        <li>Tải file <b>index.html</b> về điện thoại của bạn.</li>
+        <li>Mở trình duyệt vào trang <span class="link-pill">tiiny.host</span> hoặc <span class="link-pill">app.netlify.com/drop</span>.</li>
+        <li>Chọn file HTML vừa tải lên → Nhận ngay link <span class="link-pill">https://...</span> để gửi cho cả lớp ở mọi mạng khác nhau!</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    const QUIZ_DATA = [{"unit": 1, "title": "Unit 1: This Is Me", "subtitle": "Giới thiệu bản thân • Simple Present (be / have) • Cấu trúc câu cơ bản", "questions": [{"cat": "Vocabulary", "q": "My sister is very _______. She always talks to new people easily at parties.", "opts": ["friendly", "quiet", "nervous", "serious"], "ans": 0, "exp": "'Friendly' (thân thiện) phù hợp với ngữ cảnh dễ dàng bắt chuyện với người lạ. 'Quiet' (ít nói), 'nervous' (lo lắng), 'serious' (nghiêm túc) không hợp nghĩa."}, {"cat": "Vocabulary", "q": "In my free time, my favorite _______ is taking photos of nature.", "opts": ["job", "hobby", "major", "country"], "ans": 1, "exp": "'Hobby' nghĩa là sở thích lúc rảnh rỗi. 'Job' là nghề nghiệp, 'major' là chuyên ngành học."}, {"cat": "Vocabulary", "q": "Lan wants to be a doctor, so she studies medicine at _______.", "opts": ["office", "company", "university", "market"], "ans": 2, "exp": "Sinh viên học ngành y ('studies medicine') thì học tại trường đại học ('university')."}, {"cat": "Vocabulary", "q": "Many young people _______ to big cities to find better jobs.", "opts": ["move", "meet", "make", "mind"], "ans": 0, "exp": "'Move to + địa điểm' nghĩa là chuyển đến sinh sống ở một nơi khác."}, {"cat": "Grammar", "q": "Minh and Tuan _______ from Da Nang, but they live in Ho Chi Minh City now.", "opts": ["is", "am", "are", "be"], "ans": 2, "exp": "Chủ ngữ số nhiều 'Minh and Tuan' đi với động từ 'to be' ở thì hiện tại đơn là 'are'."}, {"cat": "Grammar", "q": "My brother _______ two part-time jobs at a coffee shop and a bookstore.", "opts": ["have", "has", "is", "are"], "ans": 1, "exp": "Chủ ngữ ngôi thứ 3 số ít ('My brother') đi với động từ 'has' ở thì hiện tại đơn."}, {"cat": "Grammar", "q": "_______ your parents engineers? — No, they aren't. They are teachers.", "opts": ["Is", "Do", "Are", "Does"], "ans": 2, "exp": "Câu hỏi với danh từ ('engineers') và chủ ngữ số nhiều ('your parents') dùng 'Are' đầu câu."}, {"cat": "Reading & Writing", "q": "Which sentence has correct capitalization and punctuation?", "opts": ["my name is nam and i live in hanoi.", "My name is Nam, and I live in Hanoi.", "My Name is nam and I live in Hanoi", "My name is Nam and i live in hanoi."], "ans": 1, "exp": "Quy tắc viết câu trong Unit 1: Viết hoa chữ cái đầu câu, tên riêng ('Nam', 'Hanoi'), đại từ 'I' và kết thúc bằng dấu chấm."}, {"cat": "Reading & Writing", "q": "When you preview a reading text before reading it carefully, what should you look at first?", "opts": ["Every single word in the last paragraph", "The title, headings, and photos", "Only the grammar structures", "The dictionary definitions of all words"], "ans": 1, "exp": "Kỹ năng đọc (Previewing): Xem tiêu đề (title), đề mục (headings) và hình ảnh (photos) giúp đoán trước nội dung chính của bài đọc."}, {"cat": "Reading & Writing", "q": "Which is a complete sentence with both a subject and a verb?", "opts": ["In a small town near the sea.", "My favorite class on Monday.", "She speaks English and Japanese.", "Very hardworking and creative."], "ans": 2, "exp": "'She speaks English and Japanese.' có đủ chủ ngữ ('She') và động từ chính ('speaks'). Các câu còn lại thiếu chủ ngữ hoặc động từ."}]}, {"unit": 2, "title": "Unit 2: What Is Home?", "subtitle": "Nhà ở & Khu phố • There is / There are • Giới từ chỉ nơi chốn • Đoạn văn miêu tả", "questions": [{"cat": "Vocabulary", "q": "Our _______ is very peaceful. There are many trees, parks, and friendly neighbors.", "opts": ["neighborhood", "furniture", "kitchen", "building"], "ans": 0, "exp": "'Neighborhood' nghĩa là khu phố/khu dân cư xung quanh nơi bạn sống."}, {"cat": "Vocabulary", "q": "This apartment is very _______. Five people can live here comfortably.", "opts": ["tiny", "crowded", "spacious", "noisy"], "ans": 2, "exp": "'Spacious' (rộng rãi) phù hợp với việc 5 người ở thoải mái. 'Tiny' (nhỏ xíu), 'crowded' (đông đúc/chật chội)."}, {"cat": "Vocabulary", "q": "It is _______ to live near a bus stop because I can go to school easily.", "opts": ["difficult", "convenient", "expensive", "traditional"], "ans": 1, "exp": "'Convenient' nghĩa là thuận tiện, tiện lợi."}, {"cat": "Vocabulary", "q": "In many cold countries, houses have thick walls to keep the _______ inside.", "opts": ["heat", "noise", "light", "wind"], "ans": 0, "exp": "Tường dày giúp giữ hơi ấm ('heat') bên trong ngôi nhà vào mùa lạnh."}, {"cat": "Grammar", "q": "_______ a big balcony and two bedrooms in my new apartment.", "opts": ["There are", "There is", "They are", "It has"], "ans": 1, "exp": "Khi liệt kê nhiều danh từ, 'There is / There are' hòa hợp với danh từ đứng ngay sau nó ('a big balcony' là số ít -> dùng 'There is')."}, {"cat": "Grammar", "q": "_______ any supermarkets near your house?", "opts": ["Is there", "Are there", "There are", "Do there"], "ans": 1, "exp": "Câu hỏi với danh từ đếm được số nhiều ('supermarkets') dùng 'Are there...?'"}, {"cat": "Grammar", "q": "The coffee table is _______ the sofa and the TV.", "opts": ["under", "between", "in", "on"], "ans": 1, "exp": "'Between A and B' nghĩa là ở giữa hai vật A và B."}, {"cat": "Reading & Writing", "q": "What is the main purpose of a topic sentence in a paragraph?", "opts": ["To give the final opinion at the end", "To state the main idea of the paragraph", "To list random vocabulary words", "To ask a question to the teacher"], "ans": 1, "exp": "Câu chủ đề (Topic sentence) thường đứng đầu đoạn văn và nêu lên ý chính (main idea) của cả đoạn."}, {"cat": "Reading & Writing", "q": "Which sentence is the best topic sentence for a paragraph about a favorite room?", "opts": ["There is a blue lamp on my desk.", "My bedroom is my favorite place to relax at home.", "I bought a new chair yesterday.", "The walls are painted light green."], "ans": 1, "exp": "'My bedroom is my favorite place to relax at home.' bao quát được chủ đề và ý tưởng chính (controlling idea) của cả đoạn, còn các câu khác chỉ là chi tiết bổ trợ."}, {"cat": "Reading & Writing", "q": "Which adjective best helps a reader visualize a room clearly?", "opts": ["good", "nice", "bright and sunny", "okay"], "ans": 2, "exp": "Trong bài viết miêu tả (Descriptive writing), dùng tính từ cụ thể giàu hình ảnh như 'bright and sunny' tốt hơn các từ chung chung như 'good' hay 'nice'."}]}, {"unit": 3, "title": "Unit 3: Tracking Life", "subtitle": "Thói quen & Công nghệ theo dõi • Simple Present • Trạng từ tần suất", "questions": [{"cat": "Vocabulary", "q": "I wear a smartwatch to _______ how many steps I walk every day.", "opts": ["track", "ignore", "forget", "spend"], "ans": 0, "exp": "'Track' nghĩa là theo dõi, ghi lại dữ liệu (số bước chân, giấc ngủ, nhịp tim...)."}, {"cat": "Vocabulary", "q": "Getting eight hours of sleep every night is a healthy _______.", "opts": ["habit", "device", "screen", "result"], "ans": 0, "exp": "'Habit' nghĩa là thói quen lặp đi lặp lại hằng ngày."}, {"cat": "Vocabulary", "q": "My fitness app shows useful _______ about my heart rate and calories.", "opts": ["data", "dreams", "excuses", "places"], "ans": 0, "exp": "'Data' nghĩa là dữ liệu, thông tin thống kê."}, {"cat": "Vocabulary", "q": "If you want to _______ your English, you should practice reading every day.", "opts": ["reduce", "improve", "waste", "avoid"], "ans": 1, "exp": "'Improve' nghĩa là cải thiện, nâng cao."}, {"cat": "Grammar", "q": "She _______ checks her phone right after waking up. She does it every single morning.", "opts": ["never", "rarely", "always", "hardly ever"], "ans": 2, "exp": "'Every single morning' (mỗi sáng) tương ứng với tần suất 100% -> dùng 'always' (luôn luôn)."}, {"cat": "Grammar", "q": "Which sentence has the correct word order?", "opts": ["He goes usually to bed at 11 p.m.", "He usually goes to bed at 11 p.m.", "Usually he go to bed at 11 p.m.", "He goes to bed at 11 p.m. usually."], "ans": 1, "exp": "Trạng từ chỉ tần suất ('usually') đứng trước động từ thường ('goes') và sau động từ 'to be'."}, {"cat": "Grammar", "q": "My roommate _______ drink coffee in the evening because it keeps him awake.", "opts": ["don't", "isn't", "doesn't", "aren't"], "ans": 2, "exp": "Phủ định ở thì hiện tại đơn với chủ ngữ số ít ('My roommate') dùng 'doesn't + V(nguyên mẫu)'."}, {"cat": "Reading & Writing", "q": "What is the role of supporting sentences in a paragraph?", "opts": ["They introduce a completely new topic.", "They give examples, facts, and details to explain the topic sentence.", "They repeat the title word for word.", "They are always questions."], "ans": 1, "exp": "Các câu bổ trợ (Supporting sentences) cung cấp ví dụ, số liệu, lý do và chi tiết để làm rõ cho câu chủ đề."}, {"cat": "Reading & Writing", "q": "When scanning a text for specific numbers or percentages, how should you read?", "opts": ["Read slowly and translate every sentence", "Move your eyes quickly to look for digits and '%' signs", "Read only the first sentence of the article", "Close the book and guess the numbers"], "ans": 1, "exp": "Kỹ năng đọc lướt tìm thông tin cụ thể (Scanning): Đưa mắt thật nhanh để tìm con số, tên riêng hoặc ký hiệu đặc biệt mà không cần đọc từng chữ."}, {"cat": "Reading & Writing", "q": "Which time expression is best used for a regular routine?", "opts": ["yesterday", "last night", "on weekdays", "two years ago"], "ans": 2, "exp": "'On weekdays' (vào các ngày trong tuần) diễn tả lịch trình lặp lại ở hiện tại đơn. Các cụm còn lại dùng cho quá khứ."}]}, {"unit": 4, "title": "Unit 4: Food Matters", "subtitle": "Ẩm thực & Sức khỏe • Danh từ đếm được/không đếm được • Quantifiers • Viết đoạn nêu quan điểm", "questions": [{"cat": "Vocabulary", "q": "Fresh vegetables, fish, and olive oil are key _______ in a Mediterranean diet.", "opts": ["ingredients", "containers", "restaurants", "menus"], "ans": 0, "exp": "'Ingredients' nghĩa là nguyên liệu, thành phần tạo nên món ăn."}, {"cat": "Vocabulary", "q": "Eating too much fast food can _______ health problems like heart disease.", "opts": ["cause", "prevent", "solve", "share"], "ans": 0, "exp": "'Cause' nghĩa là gây ra (vấn đề sức khỏe)."}, {"cat": "Vocabulary", "q": "Pho is a _______ Vietnamese dish that people have eaten for generations.", "opts": ["modern", "traditional", "frozen", "chemical"], "ans": 1, "exp": "'Traditional' nghĩa là truyền thống, lâu đời qua nhiều thế hệ."}, {"cat": "Vocabulary", "q": "A balanced _______ includes protein, carbohydrates, healthy fats, and vitamins.", "opts": ["diet", "flavor", "recipe", "snack"], "ans": 0, "exp": "'A balanced diet' là chế độ ăn uống cân bằng dinh dưỡng."}, {"cat": "Grammar", "q": "How _______ water do you drink every day?", "opts": ["many", "much", "a few", "some"], "ans": 1, "exp": "'Water' là danh từ không đếm được, nên câu hỏi số lượng dùng 'How much'."}, {"cat": "Grammar", "q": "We need to buy _______ apples and _______ milk at the grocery store.", "opts": ["much / many", "some / some", "any / a", "a / many"], "ans": 1, "exp": "Trong câu khẳng định, 'some' dùng được cho cả danh từ đếm được số nhiều ('apples') và danh từ không đếm được ('milk')."}, {"cat": "Grammar", "q": "There isn't _______ sugar left in the jar, so we can't make a cake.", "opts": ["some", "many", "any", "a few"], "ans": 2, "exp": "Trong câu phủ định ('isn't') với danh từ không đếm được ('sugar'), ta dùng 'any'."}, {"cat": "Reading & Writing", "q": "Which phrase is commonly used to introduce an opinion in writing?", "opts": ["In my opinion,", "Once upon a time,", "On the left side,", "First of all, turn right"], "ans": 0, "exp": "'In my opinion,' (Theo quan điểm của tôi,) là cụm từ chuẩn mực để mở đầu câu nêu ý kiến trong đoạn văn nghị luận/quan điểm."}, {"cat": "Reading & Writing", "q": "Combine these two ideas logically: 'I cook at home. It is healthier and cheaper.'", "opts": ["I cook at home because it is healthier and cheaper.", "I cook at home, so it is healthier and cheaper.", "Because I cook at home, it is healthier and cheaper.", "I cook at home, but it is healthier and cheaper."], "ans": 0, "exp": "'Because' dùng để nối mệnh đề chỉ nguyên nhân/lý do ('it is healthier and cheaper') với kết quả/hành động ('I cook at home')."}, {"cat": "Reading & Writing", "q": "In a reading passage, a 'fact' is different from an 'opinion' because a fact _______.", "opts": ["uses words like 'I think' or 'best'", "can be proved true with evidence or data", "is always about food", "cannot be checked"], "ans": 1, "exp": "Sự thật (Fact) là thông tin có thể kiểm chứng bằng số liệu/bằng chứng, khác với ý kiến cá nhân (Opinion)."}]}, {"unit": 5, "title": "Unit 5: More Than a Game", "subtitle": "Thể thao & Tinh thần đồng đội • Simple Past • Từ nối trình tự thời gian", "questions": [{"cat": "Vocabulary", "q": "In basketball, good _______ is essential because one player cannot win alone.", "opts": ["teamwork", "equipment", "audience", "uniform"], "ans": 0, "exp": "'Teamwork' nghĩa là tinh thần làm việc nhóm/phối hợp đồng đội."}, {"cat": "Vocabulary", "q": "Our school team _______ hard for six months before the national championship.", "opts": ["trained", "relaxed", "quit", "watched"], "ans": 0, "exp": "'Train' (luyện tập, rèn luyện thể lực/kỹ năng) phù hợp với việc chuẩn bị cho giải vô địch."}, {"cat": "Vocabulary", "q": "Even when they were losing, the players didn't _______ and finally won the match.", "opts": ["give up", "warm up", "wake up", "show up"], "ans": 0, "exp": "'Give up' nghĩa là bỏ cuộc."}, {"cat": "Vocabulary", "q": "More than 50,000 _______ watched the final football match in the stadium.", "opts": ["spectators", "coaches", "referees", "athletes"], "ans": 0, "exp": "'Spectators' nghĩa là khán giả đến xem trực tiếp tại sân vận động."}, {"cat": "Grammar", "q": "Yesterday, our team _______ the final game 3–1.", "opts": ["win", "wins", "won", "winning"], "ans": 2, "exp": "'Yesterday' là dấu hiệu thì quá khứ đơn; quá khứ của động từ bất quy tắc 'win' là 'won'."}, {"cat": "Grammar", "q": "Where _______ you last Sunday afternoon? I called you, but there was no answer.", "opts": ["was", "were", "did", "are"], "ans": 1, "exp": "Quá khứ của 'to be' đi với chủ ngữ 'you' là 'were'."}, {"cat": "Grammar", "q": "He _______ play in the match last week because he hurt his ankle.", "opts": ["wasn't", "didn't", "doesn't", "weren't"], "ans": 1, "exp": "Phủ định của động từ thường ('play') ở thì quá khứ đơn dùng 'didn't + V(nguyên mẫu)'."}, {"cat": "Reading & Writing", "q": "Which set of transition words is best for telling events in chronological (time) order?", "opts": ["First, Next, Then, Finally", "However, On the other hand, In contrast", "For example, Such as, Like", "Because, Since, Due to"], "ans": 0, "exp": "'First, Next, Then, Finally' là các từ nối chỉ trình tự thời gian (time-order words) dùng trong đoạn văn kể chuyện (narrative paragraph)."}, {"cat": "Reading & Writing", "q": "What is the main idea of the unit title 'More Than a Game'?", "opts": ["Sports are only for professional athletes.", "Sports teach important life skills like confidence, leadership, and cooperation.", "Video games are better than outdoor sports.", "Winning is the only thing that matters."], "ans": 1, "exp": "Thông điệp cốt lõi của Unit 5: Thể thao không chỉ là trò chơi thắng thua mà còn rèn luyện kỹ năng sống, sự tự tin và tinh thần đồng đội."}, {"cat": "Reading & Writing", "q": "When identifying the sequence of events in a story, what should you pay attention to?", "opts": ["Dates, years, and time-order words", "Only the author's name", "The page numbers", "Adjectives of color"], "ans": 0, "exp": "Các mốc thời gian (dates, years) và từ nối trình tự (before, after, then, finally) giúp xác định đúng thứ tự diễn biến sự việc."}]}, {"unit": 6, "title": "Unit 6: Everyday Art", "subtitle": "Nghệ thuật đời sống • So sánh hơn • Trật tự tính từ • Đoạn văn miêu tả nghệ thuật", "questions": [{"cat": "Vocabulary", "q": "The city council asked local artists to paint a huge _______ on the gray wall.", "opts": ["mural", "sculpture", "novel", "concert"], "ans": 0, "exp": "'Mural' nghĩa là bức tranh tường cỡ lớn vẽ trực tiếp lên tường ở nơi công cộng."}, {"cat": "Vocabulary", "q": "Public art makes _______ spaces like subway stations and parks more interesting.", "opts": ["ordinary", "private", "secret", "invisible"], "ans": 0, "exp": "'Ordinary' nghĩa là bình thường, đời thường (biến những không gian bình thường trở nên sinh động)."}, {"cat": "Vocabulary", "q": "The artist used recycled plastic bottles to _______ a giant fish on the beach.", "opts": ["create", "destroy", "hide", "borrow"], "ans": 0, "exp": "'Create' nghĩa là sáng tạo, tạo ra một tác phẩm nghệ thuật."}, {"cat": "Vocabulary", "q": "Bright colors like yellow and orange often _______ people's mood and make them smile.", "opts": ["brighten", "darken", "damage", "ignore"], "ans": 0, "exp": "'Brighten' nghĩa là làm bừng sáng, cải thiện tâm trạng."}, {"cat": "Grammar", "q": "The new street painting is much _______ than the old one.", "opts": ["colorful", "more colorful", "most colorful", "colorfully"], "ans": 1, "exp": "So sánh hơn với tính từ dài ('colorful') và có 'than' -> dùng 'more + adj'."}, {"cat": "Grammar", "q": "This modern museum is _______ than the history museum downtown.", "opts": ["big", "bigger", "more big", "biggest"], "ans": 1, "exp": "'Big' là tính từ ngắn 1 âm tiết kết thúc bằng phụ âm - nguyên âm - phụ âm -> gấp đôi 'g' thành 'bigger'."}, {"cat": "Grammar", "q": "The metal sculpture shines _______ a mirror in the sunlight.", "opts": ["like", "as", "than", "more"], "ans": 0, "exp": "'Like + danh từ' ('like a mirror') dùng để so sánh sự tương đồng (giống như một tấm gương)."}, {"cat": "Reading & Writing", "q": "When writing a descriptive paragraph about an artwork, what should you include?", "opts": ["Sensory details such as colors, shapes, size, and materials", "Only the price of the ticket", "A list of bus routes to the museum", "Mathematical formulas"], "ans": 0, "exp": "Đoạn văn miêu tả (Descriptive paragraph) cần các chi tiết giác quan (màu sắc, hình khối, kích thước, chất liệu) để người đọc hình dung tác phẩm."}, {"cat": "Reading & Writing", "q": "What does 'making inferences' while reading mean?", "opts": ["Copying sentences directly from the text", "Using clues in the text plus your own knowledge to understand unstated ideas", "Reading the text out loud", "Looking up every word in a dictionary"], "ans": 1, "exp": "Suy luận (Making inferences): Kết hợp manh mối trong bài đọc với kiến thức nền để hiểu những ý tác giả không nói trực tiếp."}, {"cat": "Reading & Writing", "q": "Which sentence shows the writer's personal reaction to a piece of art?", "opts": ["The statue is 4 meters tall and made of steel.", "It stands in front of the central library.", "Whenever I walk past it, I feel inspired and hopeful.", "An Italian artist designed it in 2018."], "ans": 2, "exp": "'Whenever I walk past it, I feel inspired and hopeful.' thể hiện cảm xúc và cảm nhận cá nhân của người viết."}]}, {"unit": 7, "title": "Unit 7: Fear Less", "subtitle": "Nỗi sợ & Lòng dũng cảm • Modals (can / could / should) • Viết đoạn Giải pháp", "questions": [{"cat": "Vocabulary", "q": "Many people have a _______ of public speaking, so their hands shake on stage.", "opts": ["fear", "hobby", "talent", "habit"], "ans": 0, "exp": "'A fear of + V-ing/N' nghĩa là nỗi sợ hãi điều gì đó (sợ nói trước đám đông)."}, {"cat": "Vocabulary", "q": "It takes a lot of _______ to face your fears and try something dangerous.", "opts": ["courage", "stress", "luck", "boredom"], "ans": 0, "exp": "'Courage' nghĩa là lòng dũng cảm, sự can đảm."}, {"cat": "Vocabulary", "q": "Taking deep breaths is a simple way to _______ your anxiety before an exam.", "opts": ["reduce", "increase", "double", "create"], "ans": 0, "exp": "'Reduce' nghĩa là làm giảm bớt (sự lo âu)."}, {"cat": "Vocabulary", "q": "With practice, you can _______ your fear of heights step by step.", "opts": ["overcome", "follow", "protect", "repeat"], "ans": 0, "exp": "'Overcome' nghĩa là vượt qua, chiến thắng (nỗi sợ hãi, khó khăn)."}, {"cat": "Grammar", "q": "If you are afraid of flying, you _______ try listening to calm music on the plane.", "opts": ["should", "shouldn't", "couldn't", "mustn't"], "ans": 0, "exp": "'Should + V(nguyên mẫu)' dùng để đưa ra lời khuyên hữu ích."}, {"cat": "Grammar", "q": "You _______ avoid your problems forever; it is better to deal with them.", "opts": ["should", "shouldn't", "can", "could"], "ans": 1, "exp": "'Shouldn't' (không nên) phù hợp với lời khuyên không nên trốn tránh vấn đề mãi mãi."}, {"cat": "Grammar", "q": "Two years ago, Linh _______ swim at all, but now she swims every weekend.", "opts": ["can't", "couldn't", "shouldn't", "can"], "ans": 1, "exp": "'Two years ago' chỉ khả năng trong quá khứ -> dùng 'couldn't' (đã không thể)."}, {"cat": "Reading & Writing", "q": "In a problem-solution paragraph, what comes right after describing the problem?", "opts": ["One or more practical solutions and how they work", "A completely unrelated story", "Only the dictionary definition of 'problem'", "A list of random adjectives"], "ans": 0, "exp": "Cấu trúc đoạn văn Vấn đề – Giải pháp (Problem-Solution): Nêu vấn đề -> Đề xuất các giải pháp khả thi và giải thích tác dụng -> Câu kết."}, {"cat": "Reading & Writing", "q": "Which transition phrase is used to introduce a solution?", "opts": ["One helpful way to solve this problem is to...", "On the other hand,", "For instance, in 1995,", "In contrast to the first movie,"], "ans": 0, "exp": "'One helpful way to solve this problem is to...' là mẫu câu chuẩn để dẫn dắt vào giải pháp."}, {"cat": "Reading & Writing", "q": "Why do writers often give examples after suggesting a solution?", "opts": ["To make the paragraph longer without meaning", "To show clearly how the reader can apply the advice in real life", "To confuse the reader", "To change the main idea"], "ans": 1, "exp": "Ví dụ cụ thể giúp lời khuyên trở nên thuyết phục và dễ áp dụng trong thực tế hơn."}]}, {"unit": 8, "title": "Unit 8: Stories We Tell", "subtitle": "Nghệ thuật kể chuyện • Past Continuous vs. Past Simple • Câu kết đoạn văn", "questions": [{"cat": "Vocabulary", "q": "The main _______ in the story is a young girl who travels across the ocean.", "opts": ["character", "setting", "ending", "lesson"], "ans": 0, "exp": "'Character' nghĩa là nhân vật trong truyện hoặc phim."}, {"cat": "Vocabulary", "q": "The _______ of the movie is a small mountain village in the 19th century.", "opts": ["setting", "author", "moral", "audience"], "ans": 0, "exp": "'Setting' nghĩa là bối cảnh (không gian và thời gian) nơi câu chuyện diễn ra."}, {"cat": "Vocabulary", "q": "Many traditional folk tales have a _______ that teaches children to be honest and kind.", "opts": ["message", "mistake", "ticket", "camera"], "ans": 0, "exp": "'Message' (thông điệp/bài học ý nghĩa) truyền tải qua câu chuyện."}, {"cat": "Vocabulary", "q": "A good storyteller knows how to keep the _______ interested from start to finish.", "opts": ["audience", "character", "setting", "chapter"], "ans": 0, "exp": "'Audience' nghĩa là khán giả / người nghe / độc giả."}, {"cat": "Grammar", "q": "I _______ a book in my room when the lights suddenly went out.", "opts": ["read", "was reading", "am reading", "reads"], "ans": 1, "exp": "Hành động đang diễn ra trong quá khứ ('was reading') thì có hành động khác xen vào ('went out')."}, {"cat": "Grammar", "q": "_______ they were walking through the forest, they found an old wooden box.", "opts": ["While", "During", "Because", "So"], "ans": 0, "exp": "'While + S + was/were + V-ing' diễn tả hành động đang diễn ra song song hoặc làm nền trong quá khứ."}, {"cat": "Grammar", "q": "What _______ you doing at 8 o'clock last night?", "opts": ["was", "were", "did", "are"], "ans": 1, "exp": "Thì quá khứ tiếp diễn tại một thời điểm xác định ('at 8 o'clock last night') với chủ ngữ 'you' dùng 'were'."}, {"cat": "Reading & Writing", "q": "What is the purpose of a concluding sentence at the end of a paragraph?", "opts": ["To start a brand-new unrelated topic", "To restate the main idea in different words or give a final thought", "To list the bibliography", "To introduce the characters for the first time"], "ans": 1, "exp": "Câu kết (Concluding sentence) tóm lược lại ý chính bằng cách diễn đạt khác hoặc đưa ra suy nghĩ đúc kết cuối cùng."}, {"cat": "Reading & Writing", "q": "Which transition word is commonly used to begin a concluding sentence?", "opts": ["In conclusion,", "For example,", "First of all,", "Meanwhile,"], "ans": 0, "exp": "'In conclusion,' (Tóm lại,) là cụm từ phổ biến mở đầu câu kết đoạn văn."}, {"cat": "Reading & Writing", "q": "Why do people across all cultures continue to tell stories?", "opts": ["Only because there is no internet", "To entertain, share culture, and pass down lessons from generation to generation", "To memorize grammar rules", "Because stories never change"], "ans": 1, "exp": "Ý chính của Unit 8: Kể chuyện giúp giải trí, kết nối con người, lưu giữ văn hóa và truyền lại bài học cuộc sống qua các thế hệ."}]}];
+
+    const STORAGE_KEY = 'reflect_rw1_progress_v1';
+    let state = {
+      mode: 'practice', // 'practice' | 'test'
+      shuffle: false,
+      progress: {}, // key: "u1_q0" -> { selected, correct }
+      wrongIds: []  // ["u1_q0", ...]
+    };
+
+    let currentSession = null;
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) {
+          state.progress = saved.progress || {};
+          state.wrongIds = Array.isArray(saved.wrongIds) ? saved.wrongIds : [];
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          progress: state.progress,
+          wrongIds: state.wrongIds
+        }));
+      } catch (e) {}
+    }
+
+    function setMode(m) {
+      state.mode = m;
+      document.getElementById('mode-practice').classList.toggle('active', m === 'practice');
+      document.getElementById('mode-test').classList.toggle('active', m === 'test');
+      document.getElementById('mode-hint').textContent = m === 'practice'
+        ? 'Chọn đáp án là hiện ngay kết quả và giải thích tiếng Việt.'
+        : 'Làm hết tất cả câu hỏi rồi bấm Nộp bài để chấm điểm tổng.';
+    }
+
+    function renderHome() {
+      const totalQ = 80;
+      const entries = Object.values(state.progress);
+      const answeredCount = entries.length;
+      const correctCount = entries.filter(x => x.correct).length;
+      const pct = Math.round((answeredCount / totalQ) * 100);
+
+      document.getElementById('overall-pct').textContent = pct + '%';
+      document.getElementById('overall-bar').style.width = pct + '%';
+      document.getElementById('stat-answered').textContent = answeredCount + '/' + totalQ;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = state.wrongIds.length;
+      document.getElementById('wrong-count-btn').textContent = state.wrongIds.length;
+
+      const listEl = document.getElementById('unit-list');
+      listEl.innerHTML = '';
+      QUIZ_DATA.forEach((u) => {
+        let uCorrect = 0;
+        let uAnswered = 0;
+        u.questions.forEach((_, idx) => {
+          const rec = state.progress[`u${u.unit}_q${idx}`];
+          if (rec) {
+            uAnswered++;
+            if (rec.correct) uCorrect++;
+          }
+        });
+
+        const div = document.createElement('div');
+        div.className = 'unit-item';
+        div.onclick = () => startUnit(u.unit);
+        div.innerHTML = `
+          <div class="unit-info">
+            <div class="unit-name">${u.title}</div>
+            <div class="unit-desc">${u.subtitle}</div>
+          </div>
+          <div class="unit-badge ${uAnswered === 10 ? 'done' : ''}">
+            ${uAnswered > 0 ? `${uCorrect}/10 đúng` : '10 câu'}
+          </div>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionItem(unitObj, qIdx, doShuffle) {
+      const raw = unitObj.questions[qIdx];
+      const id = `u${unitObj.unit}_q${qIdx}`;
+      let opts = raw.opts.map((text, idx) => ({ text, isCorrect: idx === raw.ans }));
+      if (doShuffle) {
+        opts = shuffleArray(opts);
+      }
+      return {
+        id,
+        unit: unitObj.unit,
+        cat: raw.cat,
+        q: raw.q,
+        opts,
+        exp: raw.exp,
+        userChoice: null
+      };
+    }
+
+    function startUnit(unitNum) {
+      const unitObj = QUIZ_DATA.find(u => u.unit === unitNum);
+      if (!unitObj) return;
+      const doShuffle = document.getElementById('chk-shuffle').checked;
+      let items = unitObj.questions.map((_, idx) => buildQuestionItem(unitObj, idx, doShuffle));
+      if (doShuffle) items = shuffleArray(items);
+
+      launchSession({
+        type: 'unit',
+        unitNum,
+        title: unitObj.title,
+        mode: state.mode,
+        items,
+        secondsLeft: 0
+      });
+    }
+
+    function startMockTest() {
+      const doShuffle = document.getElementById('chk-shuffle').checked;
+      let pool = [];
+      QUIZ_DATA.forEach(u => {
+        u.questions.forEach((_, idx) => {
+          pool.push(buildQuestionItem(u, idx, doShuffle));
+        });
+      });
+      pool = shuffleArray(pool).slice(0, 25);
+
+      launchSession({
+        type: 'mock',
+        title: 'Thi thử tổng hợp (25 câu)',
+        mode: 'test',
+        items: pool,
+        secondsLeft: 20 * 60
+      });
+    }
+
+    function startWrongReview() {
+      if (state.wrongIds.length === 0) {
+        alert('Bạn chưa có câu nào làm sai. Hãy luyện tập các Unit trước nhé!');
+        return;
+      }
+      const items = [];
+      state.wrongIds.forEach(id => {
+        const m = id.match(/^u(\d+)_q(\d+)$/);
+        if (m) {
+          const uObj = QUIZ_DATA.find(u => u.unit === Number(m[1]));
+          if (uObj && uObj.questions[Number(m[2])]) {
+            items.push(buildQuestionItem(uObj, Number(m[2]), false));
+          }
+        }
+      });
+      if (items.length === 0) return;
+
+      launchSession({
+        type: 'wrong',
+        title: `Ôn câu hay sai (${items.length} câu)`,
+        mode: 'practice',
+        items,
+        secondsLeft: 0
+      });
+    }
+
+    function launchSession(session) {
+      stopTimer();
+      currentSession = {
+        ...session,
+        index: 0,
+        submitted: false
+      };
+
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('view-result').classList.add('hidden');
+      document.getElementById('view-quiz').classList.remove('hidden');
+      document.getElementById('bottom-bar').classList.remove('hidden');
+
+      document.getElementById('quiz-title-label').textContent = currentSession.title;
+
+      const timerBox = document.getElementById('timer-box');
+      if (currentSession.secondsLeft > 0) {
+        timerBox.classList.remove('hidden');
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          currentSession.secondsLeft--;
+          updateTimerUI();
+          if (currentSession.secondsLeft <= 0) {
+            stopTimer();
+            submitSession();
+          }
+        }, 1000);
+      } else {
+        timerBox.classList.add('hidden');
+      }
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const s = Math.max(0, currentSession.secondsLeft);
+      const mins = String(Math.floor(s / 60)).padStart(2, '0');
+      const secs = String(s % 60).padStart(2, '0');
+      document.getElementById('timer-box').textContent = `${mins}:${secs}`;
+    }
+
+    function renderQuestion() {
+      const s = currentSession;
+      const item = s.items[s.index];
+
+      // Pills
+      const pillsEl = document.getElementById('q-pills');
+      pillsEl.innerHTML = '';
+      s.items.forEach((qItem, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'q-pill';
+        btn.textContent = i + 1;
+        if (i === s.index) btn.classList.add('current');
+        else if (qItem.userChoice !== null) {
+          if (s.mode === 'practice' || s.submitted) {
+            const isOk = qItem.opts[qItem.userChoice].isCorrect;
+            btn.classList.add(isOk ? 'correct' : 'wrong');
+          } else {
+            btn.classList.add('answered');
+          }
+        }
+        btn.onclick = () => {
+          s.index = i;
+          renderQuestion();
+        };
+        pillsEl.appendChild(btn);
+      });
+
+      // Scroll active pill into view
+      const activePill = pillsEl.children[s.index];
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      document.getElementById('q-cat').textContent = `Unit ${item.unit} • ${item.cat}`;
+      document.getElementById('q-counter').textContent = `Câu ${s.index + 1}/${s.items.length}`;
+      document.getElementById('q-text').textContent = item.q;
+
+      const optList = document.getElementById('options-list');
+      optList.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const reveal = (s.mode === 'practice' && item.userChoice !== null) || s.submitted;
+
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+
+        if (reveal) {
+          if (opt.isCorrect) btn.classList.add('correct');
+          else if (item.userChoice === idx) btn.classList.add('wrong');
+        } else if (item.userChoice === idx) {
+          btn.classList.add('selected');
+        }
+
+        btn.innerHTML = `
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${opt.text}</span>
+        `;
+
+        btn.onclick = () => selectOption(idx);
+        optList.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('exp-box');
+      if (reveal) {
+        const isCorrect = item.userChoice !== null && item.opts[item.userChoice].isCorrect;
+        expBox.classList.remove('hidden');
+        expBox.style.borderLeftColor = isCorrect ? 'var(--green)' : 'var(--red)';
+        expBox.innerHTML = `
+          <strong>${isCorrect ? '✓ Chính xác!' : '✗ Chưa chính xác'}</strong>
+          <div>${item.exp}</div>
+        `;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Bottom buttons
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      prevBtn.disabled = s.index === 0;
+
+      const isLast = s.index === s.items.length - 1;
+      if (isLast) {
+        nextBtn.textContent = s.mode === 'test' ? 'Nộp bài' : 'Xem kết quả';
+        nextBtn.classList.add('submit');
+      } else {
+        nextBtn.textContent = 'Câu tiếp →';
+        nextBtn.classList.remove('submit');
+      }
+    }
+
+    function selectOption(idx) {
+      const s = currentSession;
+      if (s.submitted) return;
+      const item = s.items[s.index];
+      if (s.mode === 'practice' && item.userChoice !== null) return;
+
+      item.userChoice = idx;
+      const isCorrect = item.opts[idx].isCorrect;
+
+      // Record progress
+      state.progress[item.id] = { selected: idx, correct: isCorrect };
+      if (!isCorrect) {
+        if (!state.wrongIds.includes(item.id)) state.wrongIds.push(item.id);
+      } else {
+        state.wrongIds = state.wrongIds.filter(x => x !== item.id);
+      }
+      saveState();
+      renderQuestion();
+    }
+
+    function prevQ() {
+      if (currentSession && currentSession.index > 0) {
+        currentSession.index--;
+        renderQuestion();
+      }
+    }
+
+    function nextQ() {
+      const s = currentSession;
+      if (!s) return;
+      if (s.index < s.items.length - 1) {
+        s.index++;
+        renderQuestion();
+      } else {
+        submitSession();
+      }
+    }
+
+    function submitSession() {
+      const s = currentSession;
+      if (!s) return;
+      if (s.mode === 'test' && !s.submitted) {
+        const unanswered = s.items.filter(x => x.userChoice === null).length;
+        if (unanswered > 0 && s.secondsLeft > 0) {
+          const ok = confirm(`Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn có chắc muốn nộp bài không?`);
+          if (!ok) return;
+        }
+      }
+      stopTimer();
+      s.submitted = true;
+
+      let correct = 0;
+      s.items.forEach(item => {
+        if (item.userChoice !== null && item.opts[item.userChoice].isCorrect) {
+          correct++;
+        }
+      });
+
+      const total = s.items.length;
+      const pct = Math.round((correct / total) * 100);
+
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('bottom-bar').classList.add('hidden');
+      document.getElementById('view-result').classList.remove('hidden');
+
+      document.getElementById('res-score').textContent = `${correct}/${total}`;
+      document.getElementById('res-pct').textContent = `${pct}%`;
+      document.getElementById('res-msg').textContent =
+        pct >= 80 ? 'Xuất sắc! Bạn nắm rất vững kiến thức phần này.' :
+        pct >= 50 ? 'Khá tốt! Hãy xem lại các câu sai bên dưới để đạt điểm tối đa nhé.' :
+        'Cần ôn thêm một chút! Đọc kỹ giải thích từng câu bên dưới nhé.';
+
+      const revEl = document.getElementById('review-list');
+      revEl.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      s.items.forEach((item, idx) => {
+        const correctIdx = item.opts.findIndex(o => o.isCorrect);
+        const userOk = item.userChoice === correctIdx;
+        const userText = item.userChoice !== null
+          ? `${letters[item.userChoice]}. ${item.opts[item.userChoice].text}`
+          : 'Chưa chọn';
+        const rightText = `${letters[correctIdx]}. ${item.opts[correctIdx].text}`;
+
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.style.borderLeft = `4px solid ${userOk ? 'var(--green)' : 'var(--red)'}`;
+        div.innerHTML = `
+          <div style="font-size:12.5px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">
+            Câu ${idx + 1} • Unit ${item.unit} (${item.cat})
+          </div>
+          <div style="font-weight:600; margin-bottom:8px;">${item.q}</div>
+          <div style="font-size:14px; color:${userOk ? 'var(--green)' : 'var(--red)'}; margin-bottom:4px;">
+            Bạn chọn: <b>${userText}</b>
+          </div>
+          ${!userOk ? `<div style="font-size:14px; color:var(--green); margin-bottom:6px;">Đáp án đúng: <b>${rightText}</b></div>` : ''}
+          <div style="font-size:13.5px; color:#334155; background:#f8fafc; padding:10px; border-radius:8px; margin-top:6px;">
+            ${item.exp}
+          </div>
+        `;
+        revEl.appendChild(div);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retryCurrent() {
+      if (!currentSession) return;
+      if (currentSession.type === 'unit') startUnit(currentSession.unitNum);
+      else if (currentSession.type === 'mock') startMockTest();
+      else startWrongReview();
+    }
+
+    function goHome() {
+      stopTimer();
+      currentSession = null;
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-result').classList.add('hidden');
+      document.getElementById('bottom-bar').classList.add('hidden');
+      document.getElementById('view-home').classList.remove('hidden');
+      renderHome();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetProgress() {
+      if (confirm('Bạn có chắc muốn xóa toàn bộ lịch sử làm bài trên thiết bị này không?')) {
+        state.progress = {};
+        state.wrongIds = [];
+        saveState();
+        renderHome();
+      }
+    }
+
+    function openShareModal() {
+      document.getElementById('share-modal').classList.add('open');
+    }
+
+    function closeShareModal(e) {
+      if (!e || e.target.id === 'share-modal') {
+        document.getElementById('share-modal').classList.remove('open');
+      }
+    }
+
+    async function triggerNativeShare() {
+      const shareData = {
+        title: 'Ôn Tập Reflect: Reading & Writing 1',
+        text: 'Bộ 80 câu trắc nghiệm ôn tập toàn bộ 8 Unit sách Reflect: Reading & Writing 1 (có giải thích tiếng Việt).'
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (err) {}
+      } else {
+        alert('Hãy gửi trực tiếp file index.html qua Zalo/Messenger hoặc tải lên tiiny.host để lấy link chia sẻ nhé!');
+      }
+    }
+
+    loadState();
+    renderHome();
+  </script>
+</body>
+</html>

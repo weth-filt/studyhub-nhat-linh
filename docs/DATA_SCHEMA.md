@@ -1,0 +1,13 @@
+# Schema và nguồn dữ liệu
+
+Question: `id, subject, unit, category, text, options:string[], answer:number, explanation, translation, audio, context`. Answer là index gốc, 0-based. Không suy diễn đáp án. Câu không có lời giải gốc hiển thị thông báo thay vì tạo lời giải mới.
+
+Vocabulary: `id, unit, front, back, pinyin, example, translation`. ID chứa môn, bài và vị trí gốc, giữ ổn định khi cập nhật.
+
+317 câu: 237 câu HSK (bài 1–15, PDF và đề thi thử), 80 câu Reflect (8 Unit). 344 mục từ HSK (có thể trùng từ giữa các bài vì giữ ngữ cảnh gốc). Các bộ matching/fill bank của đề gốc ánh xạ key chữ cái sang index theo bank, giữ nguyên lời giải. Toàn bộ grammar, dialogues, writing và chuyên đề giữ trong JSON để tra cứu. Bài tự luận chưa chấm tự động.
+
+Import: `node scripts/import-sources.mjs`, sau đó `npm.cmd run validate`. Script chỉ chạy trên bản nguồn đã kiểm tra, không chạy JS người dùng tải lên. Không thay đổi source websites. Snapshot gốc nằm trong sources.
+
+Storage key `studyhub.state`, schema `version:1`: records (attempts/correct/wrong/last/answer/subject), bookmarks, known, results, active exam, last, plans, notes, examDate, goal. Key theme riêng `studyhub.theme`. Nhập JSON kiểm tra schema Zod trước thay dữ liệu. Bản sai schema không ghi đè dữ liệu hiện tại. Khi không đọc được bản lưu, không tự ghi đè bản cũ. Có thông báo quota hoặc trình duyệt chặn storage.
+
+Chưa có migration từ tiến độ hai website cũ vì chúng dùng schema và ID riêng. Không tự gán dữ liệu học cũ sang ID mới khi chưa có map kiểm chứng. Version tương lai cần migration rõ ràng, hiện version ngoài 1 bị từ chối.

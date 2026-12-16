@@ -1,0 +1,49 @@
+# StudyHub — Không gian học tập của Nhật Linh
+
+Ứng dụng React + TypeScript strict + Vite, giao diện tiếng Việt, top navigation, sáng/tối và lưu học tập trên trình duyệt. Dashboard chào **Xin chào Huỳnh Ngọc Nhật Linh!**
+
+## Chạy trên Windows
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+Mở http://127.0.0.1:5173. Dùng `npm.cmd` nếu PowerShell chặn npm.ps1. Đổi thương hiệu và tên tại `src/config.ts`.
+
+## Kiểm tra
+
+```powershell
+npm.cmd run validate
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run test
+npm.cmd run build
+npx.cmd playwright install chromium
+npm.cmd run test:e2e
+```
+
+## Chức năng
+
+- Dashboard cá nhân, mục tiêu ngày, tiếp tục bài gần nhất, hoạt động và tiến độ thực.
+- Môn học, danh sách bài, kiến thức gốc (ngữ pháp, hội thoại, luyện viết).
+- Ôn tập 317 câu hỏi: lọc bài, tìm kiếm, xáo trộn, phản hồi đáp án, lời giải nếu nguồn có; sổ sai và bookmark độc lập.
+- Kiểm tra theo môn/bài, preset, giới hạn số câu, ưu tiên câu sai, đồng hồ theo deadline, khôi phục khi reload, tự nộp hết giờ, kết quả và làm lại cùng đề.
+- 344 thẻ từ vựng HSK: lật, phát âm TTS, đã thuộc/cần ôn, lọc bài và thẻ chưa thuộc.
+- Ghép cặp Hán–Việt và thử thách 10 câu dùng ngân hàng có thật.
+- Tìm kiếm Ctrl/Cmd+K theo trang, môn, bài, câu hỏi và từ vựng.
+- Lịch học, hoàn thành kế hoạch, Pomodoro, ghi chú tự lưu, đếm ngược ngày thi.
+- Thống kê, thư viện nguồn gốc, xuất/nhập JSON có Zod validation.
+- Responsive, semantic HTML, focus-visible, native dialog, hỗ trợ giảm chuyển động.
+
+## Dữ liệu nguồn
+
+`sources/` giữ dữ liệu gốc công khai từ hai repository của người dùng; `scripts/import-sources.mjs` chuyển về `src/data/content.json` với ID ổn định, không đổi đáp án. Xem `docs/DATA_SCHEMA.md`.
+
+Nguồn HSK: https://github.com/weth-filt/hsk1-de-cuong-cuoi-ky (snapshot tree `49996f0a5b05d9cf4e4d8379466b45c38411e8ff`). Nguồn tiếng Anh: https://github.com/weth-filt/on-tap-trac-nghiem (`index.html`, blob `cbbb98fe27047f06b1ceaf22ffe071568c347ef3`).
+
+Chỉ chấm tự động câu trắc nghiệm có đáp án gốc rõ ràng. Bài tự luận và sắp xếp từ được giữ trong phần kiến thức để tự ôn, chưa có chấm tự luận. Chưa có PDF nhị phân gốc để tải; nội dung chuyên đề có trong môn HSK. Không iframe, không chỉnh website cũ. Phát âm dùng giọng trình duyệt, không phải bản thu gốc.
+
+Dữ liệu học tập thuộc trình duyệt và origin hiện tại; xuất bản sao tại Cài đặt để chuyển thiết bị. Chưa có đăng nhập, server hay đồng bộ. Pomodoro không giữ phiên khi tải lại. Font Google có fallback hệ thống khi offline. Không push hay deploy tự động từ phiên làm việc này.
+
+Hướng dẫn kiến trúc, dữ liệu, thêm môn và deploy nằm trong `docs/`.
