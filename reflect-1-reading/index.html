@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5ef">
+<meta name="description" content="Đề cương Reflect Reading & Writing 1. Trắc nghiệm từ vựng Anh–Việt và Việt–Anh, cùng tuyển tập bài đọc.">
+<title>Reflect 1 · Đề cương Reading</title>
+<style>
+:root{--paper:#f6f5ef;--white:#fffefa;--ink:#172822;--muted:#50625a;--green:#16372c;--border:#d9e0d7;--sage:#e8efe5;--gold:#dce99e;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--sans)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:transparent}
+a{color:var(--green);text-underline-offset:.18em}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible,label:has(input:focus-visible),[tabindex="-1"]:focus-visible{outline:3px solid #45834f;outline-offset:3px}
+button:disabled{cursor:default;opacity:.48}
+h1,h2,h3,p{margin:0}
+.top{background:var(--white);border-bottom:1px solid var(--border)}
+.top-inner{min-height:76px;max-width:1392px;padding:12px 40px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;gap:12px;align-items:center}
+.brand-mark{width:42px;height:42px;border-radius:11px;background:var(--green);color:var(--gold);font:700 1.6rem/42px var(--serif);text-align:center}
+.brand strong,.brand span{display:block;line-height:1.28}
+.brand strong{font-size:1.12rem}
+.brand .brand-mark{line-height:42px}
+.brand small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+.global-progress{display:flex;align-items:center;gap:10px;color:var(--green);font-size:.86rem;font-weight:650}
+.hero{min-height:249px;position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:var(--green);color:#fafbef;display:flex;align-items:center;padding:34px 38px}
+.hero-copy{position:relative;z-index:1;max-width:min(650px,73%)}
+h1{font:500 clamp(2.32rem,4.7vw,4.15rem)/1.04 var(--serif);letter-spacing:-.047em;margin:12px 0 13px;text-wrap:balance}
+.hero-description{color:#d9e4d8;font-size:1rem;max-width:420px}
+.hero-art{position:absolute;right:0;top:0;bottom:0;width:38%;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 73% 71%,#41664b 0,transparent 67%)}
+.hero-art::before,.hero-art::after{content:"";position:absolute;border:1px solid #a9c29a65;border-radius:50%;width:222px;height:222px;right:-23px;top:13px}
+.hero-art::after{width:278px;height:278px;right:-51px;top:-15px}
+.paper-art{position:absolute;z-index:1;top:46%;right:16%;width:125px;height:153px;border:1px solid #ecf3c4;border-radius:4px 12px 12px 4px;background:repeating-linear-gradient(0deg,transparent 0 14px,#36483126 14px 15px) 26px 25px / 72px 94px no-repeat,#dbe7a9;box-shadow:12px 13px 29px #08291b75;transform:translateY(-44%) rotate(15deg)}
+.paper-art::before{content:"";position:absolute;z-index:-1;left:-24px;top:7px;width:100%;height:100%;border:1px solid #b6c9a8;border-radius:5px 12px 12px 5px;transform:rotate(-27deg);background:repeating-linear-gradient(0deg,transparent 0 14px,#40554235 14px 15px) 20px 24px / 70px 94px no-repeat,#9fbc98}
+.paper-art::after{content:"";position:absolute;border-left:1px solid #5f715d9e;left:9px;height:100%;top:0}
+.tabs{margin:25px 0 22px;display:flex;gap:6px;border-bottom:1px solid var(--border)}
+.tab{font-weight:650;color:var(--muted);padding:11px 16px 13px;margin-bottom:-1px;border-bottom:3px solid transparent;min-height:48px}
+.tab:hover{background:#eef1e8}
+.tab[aria-selected="true"]{color:var(--green);border-color:var(--green)}
+.panel{border:1px solid var(--border);background:var(--white);border-radius:17px;overflow:hidden}
+.panel-pad{padding:25px 27px}
+.panel-heading{display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
+h2{font:500 clamp(1.58rem,3vw,2.2rem)/1.15 var(--serif);letter-spacing:-.025em}
+.muted{color:var(--muted)}
+.under-heading{font-size:.88rem;margin-top:7px}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin-top:22px}
+.field{display:grid;gap:5px;font-size:.83rem;font-weight:650}
+.field input,.field select{min-height:42px;background:var(--white);border:1px solid #bfcdc1;border-radius:8px;padding:7px 11px;font-weight:450;font-size:.9rem;max-width:100%}
+.field select{appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,var(--green) 50%) right 15px center / 5px 5px no-repeat,linear-gradient(135deg,var(--green) 50%,transparent 50%) right 10px center / 5px 5px no-repeat,var(--white)}
+input[type="radio"]{accent-color:var(--green);width:17px;height:17px;flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--white);color:var(--green);font-size:.9rem;font-weight:670;text-align:center}
+.btn:hover:not(:disabled){background:var(--sage)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fffef4}
+.btn.primary:hover:not(:disabled){background:#285042}
+.btn[aria-pressed="true"]{background:var(--sage);border-color:#aabd9f}
+.pill{display:inline-block;width:max-content;padding:4px 9px;background:var(--sage);border-radius:99px;font-size:.76rem;color:#365341;font-weight:670}
+.small{font-size:.83rem}
+.flow{display:grid;gap:18px}
+.reading{padding:26px 38px}
+.reading .text{font:1.145rem/1.72 var(--serif);max-width:72ch;margin-top:18px}
+.text p+p{margin-top:13px}
+.reading-meta{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.reading-meta .pill{width:auto}
+form{background:var(--white)}
+.questions{display:grid;gap:17px;margin-top:20px}
+.question{margin:0;min-width:0;padding:8px 14px 14px;border:1px solid var(--border);border-radius:11px}
+.question legend{padding:0 7px;max-width:100%;font-weight:700;line-height:1.4}
+.question .pill{margin:4px 0 8px}
+.choices{display:grid;gap:6px}
+.choice{display:flex;gap:9px;align-items:flex-start;border:1px solid #e3e7de;border-radius:8px;padding:8px 10px;font-size:.93rem;cursor:pointer}
+.choice input{margin:3px 0}
+.choice:has(:checked),.choice:hover{background:#f2f5ed}
+.choice.correct{background:#e7f4e4;border-color:#a2c29d}
+.choice.incorrect{background:#faece7;border-color:#d7a99b}
+.choice small{margin-left:auto;line-height:1.5;font-weight:700;white-space:nowrap}
+.explain{padding-top:10px;font-size:.87rem;color:#334d3b}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.score{font-weight:740;color:var(--green)}
+.notice{margin-top:8px;font-size:.83rem;color:var(--muted)}
+.sources{font-size:.83rem;color:var(--muted);margin-top:21px;padding:0 1px}
+.sources summary{width:max-content;cursor:pointer;font-weight:650}
+.sources p{margin-top:5px;max-width:68ch}
+@media(prefers-reduced-motion:no-preference){button,.tab,.choice{transition:background-color .16s ease,border-color .16s ease}}
+.layout{max-width:980px;padding:28px 26px 50px;margin:auto}
+.top-inner{max-width:980px;padding-inline:26px}
+.hero{min-height:200px}
+.hero h1{margin-top:0}
+.controls{margin-top:15px}
+.field select{max-width:100%}
+.vocab-play{min-height:325px}
+.play-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:var(--muted);font-size:.88rem}
+.play-meta progress{width:95px;height:8px;accent-color:var(--green)}
+.quiz-term{margin:5px 0 16px}
+.vocab-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.vocab-option{justify-content:flex-start;min-height:48px;text-align:left;overflow-wrap:anywhere;font-weight:550}
+.vocab-option[aria-pressed="true"]{border-color:#597361;background:#e6efe4}
+.vocab-option:disabled{opacity:1}
+.vocab-option.correct,.choice.correct{background:#e7f4e4;border-color:#8aa985;color:#244429}
+.vocab-option.incorrect,.choice.incorrect{background:#faece7;border-color:#ca9b8b;color:#6c3627}
+.vocab-option .choice-letter{width:1.6em;flex-shrink:0;font-weight:750}
+.feedback{padding:10px 12px;margin-top:13px;border-radius:8px;background:#eff3e9;color:#294c36;font-size:.93rem}
+.feedback.missed{background:#fbf0ea;color:#6c3627}
+.answer-review{margin:13px 0 0;padding-left:20px}
+.answer-review li+li{margin-top:7px}
+.reading{scroll-margin-top:16px}
+.reading .text{max-width:72ch}
+.read-questions{border-top:1px solid var(--border);margin-top:20px;padding-top:13px}
+.read-questions summary{width:fit-content;cursor:pointer;font-size:.93rem;font-weight:700;color:var(--green)}
+.read-questions form{padding-top:2px}
+.read-questions .questions{margin-top:16px}
+.reading-meta{margin-top:10px}
+.read-status{margin-top:7px}
+@media(max-width:760px){.top-inner{padding-inline:16px}.layout{padding:16px 16px 38px}.hero{min-height:165px;padding:24px 21px}.vocab-play{min-height:0}}
+@media(max-width:520px){.vocab-options{grid-template-columns:1fr}.tab{padding-inline:11px}.field select{width:100%}.controls .field{flex:1 1 100%}.global-progress{font-size:.75rem}.play-meta{flex-wrap:wrap}.play-meta progress{width:72px}}
+
+
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">R</span><div><strong>Reflect 1</strong><small>Đề cương Reading</small></div></div>
+  <div class="global-progress" id="coverage"></div>
+</div></header>
+<div class="layout">
+  <main>
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>Ôn tập Reading</h1>
+        <p class="hero-description">Trắc nghiệm từ vựng hai chiều và luyện đọc hiểu theo giáo trình Reflect 1.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="paper-art"></div></div>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Nội dung ôn tập">
+      <button type="button" class="tab" role="tab" id="tab-vocab" aria-controls="panel-vocab" aria-selected="true">Trắc nghiệm từ vựng</button>
+      <button type="button" class="tab" role="tab" id="tab-reading" aria-controls="panel-reading" aria-selected="false" tabindex="-1">Luyện đọc</button>
+    </div>
+    <section id="panel-vocab" role="tabpanel" aria-labelledby="tab-vocab" class="flow">
+      <section class="panel panel-pad">
+        <h2>Chọn cách ôn từ</h2>
+        <form id="vocab-setup" class="controls">
+          <label class="field">Chiều câu hỏi<select id="vocab-direction">
+            <option value="mixed">Xen kẽ hai chiều</option>
+            <option value="en">Anh → Việt</option>
+            <option value="vi">Việt → Anh</option>
+          </select></label>
+          <label class="field">Phạm vi<select id="vocab-scope"><option value="all">Tất cả từ vựng</option></select></label>
+          <label class="field">Số câu<select id="vocab-count">
+            <option value="10">10 câu</option>
+            <option value="20">20 câu</option>
+            <option value="all">Toàn bộ từ trong phạm vi</option>
+          </select></label>
+          <button class="btn primary" type="submit">Tạo lượt mới</button>
+        </form>
+      </section>
+      <section class="panel panel-pad vocab-play" id="vocab-play" aria-label="Câu hỏi trắc nghiệm"></section>
+    </section>
+    <section id="panel-reading" role="tabpanel" aria-labelledby="tab-reading" class="flow" hidden>
+      <section class="panel panel-pad">
+        <h2>Tuyển tập bài đọc</h2>
+        <p class="under-heading muted">8 bài đọc luyện tập ở mức A2–B1. Mỗi bài có 5 câu hỏi đọc hiểu.</p>
+        <form id="reading-jump" class="controls">
+          <label class="field">Chọn bài đọc<select id="reading-picker"></select></label>
+          <button type="submit" class="btn">Đến bài</button>
+        </form>
+      </section>
+      <div id="reading-list" class="flow"></div>
+    </section>
+    <details class="sources">
+      <summary>Nguồn học liệu</summary>
+      <p>Danh sách từ đối chiếu theo cột Reading trong <a href="https://www.scribd.com/document/623855371/reflect-rw1-unit-vocab-lists-0" target="_blank" rel="noopener noreferrer">Vocabulary Lists của Reflect 1</a>. Nghĩa tiếng Việt được biên soạn cho trang này.</p>
+      <p>Chủ đề theo <a href="https://www.eltngl.com/assets/downloads/reflect_pro0000009162/reflectrw_ss.pdf" target="_blank" rel="noopener noreferrer">khung nội dung National Geographic Learning</a>. Các bài đọc trong tuyển tập được soạn để luyện tập.</p>
+    </details>
+    <noscript><p>Hãy bật JavaScript để làm trắc nghiệm và chấm câu hỏi đọc hiểu.</p></noscript>
+  </main>
+</div>
+<script>
+
+
+const vocabulary = [
+[
+"1|be close to|cụm động từ|thân thiết với",
+"1|draw|động từ|vẽ",
+"1|family|danh từ|gia đình",
+"1|life|danh từ|cuộc sống",
+"1|member|danh từ|thành viên",
+"1|neighbor|danh từ|hàng xóm",
+"1|part of|cụm danh từ|một phần của",
+"1|partner|danh từ|bạn đời, người đồng hành",
+"1|relationship|danh từ|mối quan hệ",
+"1|think about|cụm động từ|nghĩ về, cân nhắc",
+"2|be like|cụm động từ|giống với",
+"2|choose|động từ|chọn",
+"2|clever|tính từ|thông minh, nhanh trí",
+"2|feel|động từ|cảm thấy",
+"2|important|tính từ|quan trọng",
+"2|need|động từ|cần",
+"2|only|trạng từ|chỉ, duy nhất",
+"2|same|tính từ|giống nhau, cùng một",
+"2|special|tính từ|đặc biệt",
+"2|together|trạng từ|cùng nhau"
+],
+[
+"1|bright|tính từ|sáng, có nhiều ánh sáng",
+"1|build|động từ|xây dựng",
+"1|cool|tính từ|mát mẻ",
+"1|floor|danh từ|tầng của tòa nhà",
+"1|inside|trạng từ|ở bên trong",
+"1|outside|trạng từ|ở bên ngoài",
+"1|river|danh từ|sông",
+"1|stairs|danh từ|cầu thang",
+"1|unusual|tính từ|khác thường",
+"1|wide|tính từ|rộng",
+"2|electricity|danh từ|điện",
+"2|gas|danh từ|khí đốt",
+"2|hope|động từ|hy vọng",
+"2|light|danh từ|ánh sáng",
+"2|machine|danh từ|máy móc",
+"2|problem|danh từ|vấn đề, khó khăn",
+"2|regular|tính từ|bình thường, thông thường",
+"2|show|động từ|cho xem, chỉ cho",
+"2|traditional|tính từ|truyền thống",
+"2|without|giới từ|không có"
+],
+[
+"1|breakfast|danh từ|bữa sáng",
+"1|early|trạng từ|sớm",
+"1|evening|danh từ|buổi tối",
+"1|exercise|động từ|tập thể dục",
+"1|get up|cụm động từ|ra khỏi giường",
+"1|immediately|trạng từ|ngay lập tức",
+"1|meal|danh từ|bữa ăn",
+"1|take a bath|cụm động từ|tắm bồn",
+"1|take a shower|cụm động từ|tắm vòi sen",
+"1|wake up|cụm động từ|tỉnh giấc",
+"2|better|trạng từ|tốt hơn",
+"2|control|động từ|kiểm soát",
+"2|mean|động từ|có nghĩa là, đồng nghĩa với",
+"2|nowadays|trạng từ|ngày nay",
+"2|put away|cụm động từ|cất đi",
+"2|ready|tính từ|sẵn sàng",
+"2|relaxed|tính từ|thư giãn, thoải mái",
+"2|study|danh từ|nghiên cứu",
+"2|successful|tính từ|thành công",
+"2|worse|tính từ|tệ hơn"
+],
+[
+"1|available|tính từ|có sẵn, có thể tìm được",
+"1|cook|động từ|nấu ăn",
+"1|dish|danh từ|món ăn",
+"1|enjoy|động từ|thích, thưởng thức",
+"1|famous|tính từ|nổi tiếng",
+"1|favorite|tính từ|yêu thích nhất",
+"1|fry|động từ|chiên, rán",
+"1|ingredient|danh từ|nguyên liệu",
+"1|national|tính từ|thuộc về quốc gia",
+"1|popular|tính từ|phổ biến, được ưa chuộng",
+"2|cheap|tính từ|rẻ",
+"2|come from|cụm động từ|đến từ, có nguồn gốc từ",
+"2|exactly|trạng từ|chính xác",
+"2|grow up|cụm động từ|lớn lên",
+"2|keep|động từ|giữ, cất",
+"2|be located in|cụm động từ|nằm ở",
+"2|recent|tính từ|gần đây",
+"2|send|động từ|gửi",
+"2|street|danh từ|đường phố"
+],
+[
+"1|athlete|danh từ|vận động viên",
+"1|benefit|danh từ|lợi ích",
+"1|career|danh từ|sự nghiệp",
+"1|energy|danh từ|năng lượng, sức lực",
+"1|fit|tính từ|khỏe mạnh, có thể lực tốt",
+"1|hate|động từ|ghét",
+"1|improve|động từ|cải thiện, tiến bộ",
+"1|individual|tính từ|thuộc về cá nhân",
+"1|reason|danh từ|lý do",
+"1|such as|cụm từ|chẳng hạn như",
+"2|adult|danh từ|người trưởng thành",
+"2|allow|động từ|cho phép",
+"2|danger|danh từ|mối nguy hiểm",
+"2|except for|cụm từ|ngoại trừ",
+"2|exciting|tính từ|gây hào hứng, thú vị",
+"2|fair|tính từ|công bằng",
+"2|fan|danh từ|người hâm mộ",
+"2|rule|danh từ|quy tắc, luật lệ",
+"2|safe|tính từ|an toàn",
+"2|simple|tính từ|đơn giản"
+],
+[
+"1|add|động từ|thêm vào",
+"1|advertisement|danh từ|quảng cáo",
+"1|clear|tính từ|rõ ràng",
+"1|die|động từ|chết, biến mất hoặc chấm dứt",
+"1|digital|tính từ|kỹ thuật số",
+"1|entertainment|danh từ|sự giải trí, hoạt động giải trí",
+"1|grow|động từ|tăng trưởng, phát triển",
+"1|later|trạng từ|sau đó, về sau",
+"1|trend|danh từ|xu hướng",
+"1|what else|cụm từ|còn gì nữa",
+"2|choice|danh từ|sự lựa chọn",
+"2|finish|động từ|kết thúc, hoàn thành",
+"2|follow|động từ|tuân theo, đi theo",
+"2|lose|động từ|thua, mất",
+"2|nobody|đại từ|không ai",
+"2|smart|tính từ|thông minh",
+"2|true|tính từ|đúng, có thật",
+"2|way|danh từ|hướng, cách",
+"2|win|động từ|thắng",
+"2|wrong|tính từ|sai"
+],
+[
+"1|already|trạng từ|đã, rồi",
+"1|by yourself|cụm từ|tự mình, một mình",
+"1|calm|tính từ|bình tĩnh",
+"1|communication|danh từ|sự giao tiếp, khả năng giao tiếp",
+"1|lead|động từ|dẫn dắt, lãnh đạo",
+"1|manager|danh từ|người quản lý",
+"1|necessary|tính từ|cần thiết",
+"1|program|danh từ|chương trình máy tính",
+"1|remember|động từ|nhớ",
+"1|the past|cụm danh từ|quá khứ",
+"2|become|động từ|trở thành",
+"2|course|danh từ|khóa học",
+"2|dream|danh từ|ước mơ",
+"2|driver|danh từ|tài xế",
+"2|fail|động từ|thất bại, trượt",
+"2|hard|trạng từ|với nhiều nỗ lực, chăm chỉ",
+"2|heavy|tính từ|nặng",
+"2|lift|động từ|nâng lên",
+"2|pass|động từ|vượt qua, thi đỗ",
+"2|wait for|cụm động từ|chờ đợi"
+],
+[
+"1|brain|danh từ|não bộ",
+"1|event|danh từ|sự kiện",
+"1|forget|động từ|quên",
+"1|moment|danh từ|khoảnh khắc",
+"1|normal|tính từ|bình thường",
+"1|offer|động từ|đề nghị, trao cho",
+"1|opposite|tính từ|đối lập, trái ngược",
+"1|surprise|danh từ|điều bất ngờ",
+"1|terrible|tính từ|tồi tệ, kinh khủng",
+"1|vacation|danh từ|kỳ nghỉ",
+"2|attend|động từ|tham dự, đi học",
+"2|decide|động từ|quyết định",
+"2|fall in love|cụm động từ|phải lòng, yêu ai đó",
+"2|library|danh từ|thư viện",
+"2|protect from|cụm động từ|bảo vệ khỏi",
+"2|proud of|cụm tính từ|tự hào về",
+"2|research|danh từ|sự nghiên cứu",
+"2|space|danh từ|không gian vũ trụ",
+"2|strange|tính từ|kỳ lạ",
+"2|wild|tính từ|hoang dã"
+]
+].map(words => words.map(line => line.split("|")));
+
+
+const units = [
+{
+  name: "Social Life", vi: "Các mối quan hệ", skill: "Xem trước văn bản",
+  source: ["Relationship circles", "What is a friend?"],
+  title: "The Library Table",
+  paragraphs: [
+    "The public library near Maya’s apartment used to be an ordinary place for her. She borrowed books, said hello to the staff, and left. One Saturday, however, she noticed a sign on a table: “Bring something you need help with.” She brought a broken bicycle light. Omar, a neighbor she had only seen in the elevator, showed her how to repair it. The following week she helped him fill out an online form.",
+    "As more people joined the table, Maya began to think differently about friendship. Some members spoke to each other outside the library, but most did not. Even so, they learned who could lend a tool, explain a difficult letter, or listen after a bad day. These small exchanges mattered because people could ask for help before a problem became serious.",
+    "The library director considered turning the group into a formal class. Maya suggested keeping it informal so new visitors could join without making a commitment. The director agreed. A regular time and a shared table were already enough to bring people together."
+  ],
+  questions: [
+    ["Ý chính", "What is the passage mainly about?", ["How Maya learned to repair bicycles", "How a simple meeting place helped neighbors build relationships", "Why libraries should offer more formal classes", "Why most neighbors avoid helping strangers"], 1, "Cả ba đoạn đều nói về cách chiếc bàn giúp hàng xóm dần xây dựng mối quan hệ qua những lần giúp nhau."],
+    ["Chi tiết", "What did Maya do for Omar?", ["She lent him a bicycle.", "She showed him how to repair a light.", "She helped him complete a form online.", "She brought him a difficult letter."], 2, "Ở cuối đoạn 1, Maya giúp Omar điền biểu mẫu trực tuyến. Omar mới là người sửa đèn xe."],
+    ["Từ trong ngữ cảnh", "What does “informal” most nearly mean in paragraph 3?", ["Available every day", "Intended only for neighbors", "Led by a trained teacher", "Without a strict class structure"], 3, "Maya muốn người mới có thể tham gia dễ dàng, nên “informal” chỉ cách tổ chức ít nghi thức và quy định."],
+    ["Tham chiếu", "What does “these small exchanges” refer to?", ["Practical help and support shared at the table", "Conversations between library employees", "The forms people exchanged in the elevator", "Books traded by visitors after class"], 0, "Cụm này nhắc lại việc cho mượn đồ nghề, giải thích thư và lắng nghe nhau trong câu trước."],
+    ["Suy luận", "Why did Maya favor keeping the group as it was?", ["She wanted to stop people from asking for help.", "She thought a class would teach better repair skills.", "She valued the ease with which new people could join.", "She believed neighbors should only meet at the library."], 2, "Đoạn 3 cho biết khách mới có thể ghé tham gia mà không phải cam kết đăng ký hay đi đều."]
+  ]
+},
+{
+  name: "Unusual Homes", vi: "Những ngôi nhà khác thường", skill: "Đọc lướt",
+  source: ["Do people really live there?", "Life off the grid"],
+  title: "A House That Moves With the Water",
+  paragraphs: [
+    "Most homes along the river in An’s village are built on high ground. An’s home is different. It rests on a low wooden platform during the dry months. When the river rises, sealed containers beneath the platform lift the house. Two tall posts keep it from drifting downstream while letting it move up and down.",
+    "Visitors are often surprised to find that the inside looks like a regular home. There are stairs, lights, and even a small washing machine. However, electricity and clean water require planning. The family stores water before heavy rain, and the lights run on batteries when the main supply is switched off. The house can rise safely without electricity because the movement depends on the water and containers rather than on a motor.",
+    "The design costs more to build than some traditional homes in the village. It also needs regular checks after a flood. Even so, An’s family prefers it to moving inland. They work near the river, and living closer means they can reach their boats quickly."
+  ],
+  questions: [
+    ["Ý chính", "Which statement best summarizes the passage?", ["River villages usually build homes on low ground.", "An’s family wants to replace boats with machines.", "An’s floating home suits the family’s life despite extra costs and upkeep.", "A floating house saves enough electricity to pay for itself."], 2, "Bài trình bày cơ chế ngôi nhà, cách sinh hoạt và lý do gia đình chấp nhận chi phí để ở gần sông."],
+    ["Chi tiết", "What keeps the house from moving downstream?", ["Its stairs", "The batteries", "The riverbank itself", "Two tall posts"], 3, "Đoạn 1 cho biết hai cột giữ nhà khỏi trôi theo dòng nước nhưng vẫn cho phép nhà lên xuống."],
+    ["Từ trong ngữ cảnh", "What does “drifting” most nearly mean here?", ["Moving along with the water", "Sinking below the surface", "Turning off the power", "Staying in a fixed place"], 0, "“Downstream” và chức năng của hai cột cho thấy drifting là trôi theo dòng nước."],
+    ["Chi tiết", "What happens when the main electricity supply is cut off?", ["The platform stops rising.", "The lights can still work on batteries.", "The washing machine lifts the platform.", "The posts must be taken out."], 1, "Đoạn 2 nêu rõ đèn chạy bằng pin khi nguồn điện chính bị ngắt."],
+    ["Suy luận", "Why would relocating inland be inconvenient for the family?", ["Homes inland have more stairs.", "They could no longer store clean water.", "It would take longer to get to the boats they use for work.", "They would lose access to all sources of electricity."], 2, "Đoạn cuối cho biết gia đình làm việc gần sông. Chuyển sâu vào đất liền sẽ khiến việc ra thuyền mất thêm thời gian."]
+  ]
+},
+{
+  name: "What’s Your Routine?", vi: "Thói quen hằng ngày", skill: "Quét tìm thông tin",
+  source: ["Mornings around the world", "What successful people do"],
+  title: "A Morning Routine That Starts at Night",
+  paragraphs: [
+    "Minh used to read advice about successful people and try to copy their mornings. He set his alarm for five, planned to exercise, and promised himself he would cook breakfast. The plan lasted three days. Because he worked late at a café, getting up early meant sleeping less. Instead of feeling ready for class, he often forgot things and had to return home for them.",
+    "For his next experiment, Minh changed only his evening routine. Before going to sleep, he put away his phone, packed his school bag, and placed a bowl and some fruit on the table. He kept his old wake-up time. For two weeks, he wrote down when he left home and how many things he forgot. He rarely left later than planned and stopped forgetting his notebook.",
+    "Minh’s experiment did not prove that an evening routine works for everyone. But it helped him identify a problem he could control: he had been making too many small decisions right after waking up. Moving those decisions to the evening made his mornings calmer."
+  ],
+  questions: [
+    ["Chi tiết", "How long did Minh follow the early-morning plan?", ["One day", "Three days", "Two weeks", "A full month"], 1, "“The plan lasted three days” nằm ở đoạn 1. Hai tuần là thời gian theo dõi thử nghiệm sau."],
+    ["Chi tiết", "What did Minh record during his second experiment?", ["How long he worked at the café and how much he earned", "Which exercises he did and how much fruit he ate", "How early he woke up and when he used his phone", "What time he left and how many things he forgot"], 3, "Đoạn 2 nêu hai dữ liệu Minh ghi: giờ rời nhà và số đồ bị quên."],
+    ["Từ trong ngữ cảnh", "What does “put away” mean in paragraph 2?", ["Set aside or store", "Turn into an alarm", "Pay for in advance", "Find and pick up"], 0, "Anh cất điện thoại đi trước khi ngủ. “Put away” ở đây là cất sang một bên."],
+    ["Suy luận", "Why does the author say the experiment does not prove it works for everyone?", ["Minh often lost the data he collected.", "Minh changed his morning and evening habits at the same time.", "The result describes one person with a particular schedule.", "The earlier routine produced exactly the same result."], 2, "Bài chỉ mô tả trải nghiệm của Minh, người đi làm về muộn, nên kết quả chưa đủ để áp dụng cho mọi người."],
+    ["Ý chính", "What lesson is best supported by the passage?", ["Successful people all need to exercise before breakfast.", "A useful routine addresses the difficulties in your own schedule.", "The earlier you wake up, the calmer your morning will be.", "Recording your sleep is better than preparing the night before."], 1, "Minh tiến bộ khi đổi cách chuẩn bị cho phù hợp với lịch của mình."]
+  ]
+},
+{
+  name: "Food Is Life", vi: "Ẩm thực và đời sống", skill: "Đọc tìm ý chính",
+  source: ["Foods that people eat everywhere", "National dishes"],
+  title: "One Dish, Many Kitchens",
+  paragraphs: [
+    "At a weekend food market, three cooks sold bowls of noodle soup under the same name. Yet the bowls looked and tasted different. Lan used fish because it was cheap and available near the coast. Duc added mushrooms, a favorite ingredient in the mountain village where he grew up. The third cook used locally grown vegetables after finding that some customers did not eat fish.",
+    "A visitor asked which soup was the original. All three cooks had learned their recipes from relatives, but each family had changed the dish over time. When an ingredient became expensive or difficult to find, cooks replaced it. Families who moved to new places adapted their recipes again. Still, all three versions kept the same basic idea: noodles in a broth that cooks slowly and can be shared at a family meal.",
+    "The market organizers eventually added a short story to each menu. It explained where the cook came from and why certain ingredients were chosen. Customers could now learn about the history of the dish as well as enjoy the food."
+  ],
+  questions: [
+    ["Ý chính", "What is the main idea of paragraph 2?", ["Families usually hide recipes from other cooks.", "A dish can change with local conditions while keeping its core features.", "A market should sell only the oldest version of a dish.", "Slow cooking always makes ingredients cheaper."], 1, "Đoạn 2 vừa giải thích lý do các gia đình điều chỉnh nguyên liệu, vừa nêu điểm chung là mì trong nước dùng nấu chậm."],
+    ["Chi tiết", "Why did Lan use fish?", ["Her customers asked for it.", "She had to follow the market rules.", "It was affordable and easy to get near the coast.", "She had never eaten mushrooms."], 2, "Đoạn 1 nêu lý do trực tiếp: ở gần biển, cá rẻ và dễ tìm."],
+    ["Từ trong ngữ cảnh", "What does “adapted” most nearly mean in paragraph 2?", ["Sold", "Forgot", "Copied exactly", "Changed to fit new conditions"], 3, "Các gia đình thay đổi công thức khi chuyển nơi ở, nhằm phù hợp với nguyên liệu và điều kiện ở nơi mới."],
+    ["Tham chiếu", "What does “It” in the first two sentences of paragraph 3 refer to?", ["The story printed on each menu", "The food market", "The broth", "The third cook’s recipe"], 0, "“It explained…” nối trực tiếp với “a short story to each menu” trong câu trước."],
+    ["Suy luận", "Why did the organizers add the menu stories?", ["To make all three versions taste the same", "To explain the differences that customers might notice", "To persuade cooks to lower their prices", "To decide whose version was truly the original"], 1, "Các mẩu chuyện giải thích nguồn gốc và lý do chọn nguyên liệu, giúp khách hiểu vì sao cùng tên mà món lại khác nhau."]
+  ]
+},
+{
+  name: "Why We Need Sports", vi: "Vì sao chúng ta cần thể thao", skill: "Nhận diện lý do",
+  source: ["Why do young people play sports?", "Why do people enjoy watching sports?"],
+  title: "The League Where Everyone Plays",
+  paragraphs: [
+    "A sports club in a small town organized a weekly football league for teenagers. Experienced athletes joined quickly, but many beginners stayed away. In conversations with the coach, they said they worried about spending the entire game on the bench or making a mistake in front of fans. They enjoyed football but did not see a clear reason to join the league.",
+    "The organizers introduced a rule that gave every player at least fifteen minutes on the field. At first, some experienced players opposed the change. They thought it would hurt their chances of winning. Within two months, however, several beginners improved enough to play in difficult matches. The experienced players also benefited because they had more teammates to share the work during long games.",
+    "The organizers noticed that more parents came to watch after the rule changed. They did not know whether the increase was caused by the new rule or the warmer weather. What they could say was that the league now offered more teenagers a genuine chance to take part."
+  ],
+  questions: [
+    ["Lý do", "Why did many beginners originally stay away?", ["They thought the tickets were too expensive.", "They feared they would sit out or make mistakes in public.", "There were no matches for teenagers.", "Their parents were unable to drive them."], 1, "Đoạn 1 nêu hai nỗi lo: ngồi ngoài cả trận hoặc mắc lỗi trước khán giả."],
+    ["Chi tiết", "What did the new rule guarantee?", ["A victory for each team", "Free matches for parents", "At least fifteen minutes of play for each player", "Private training for all beginners"], 2, "Đoạn 2 cho biết mỗi cầu thủ được thi đấu ít nhất 15 phút."],
+    ["Lý do", "Why were some experienced players against the rule at first?", ["They thought the team would be less likely to win.", "They wanted to hold more games each week.", "They did not think enough parents would watch.", "They wanted longer breaks in the middle of matches."], 0, "“Hurt their chances of winning” cho thấy họ sợ cơ hội thắng giảm đi."],
+    ["Suy luận", "Which conclusion goes beyond the evidence in the passage?", ["Some beginners improved after receiving playing time.", "More parents came to watch after the rule changed.", "Some experienced players eventually benefited from the change.", "The rule was definitely the reason more parents came to watch."], 3, "Tác giả nói rõ nguyên nhân chưa được xác định. Thời tiết ấm hơn cũng có thể ảnh hưởng."],
+    ["Từ trong ngữ cảnh", "What does “genuine” most nearly mean in the last sentence?", ["Guaranteed to lead to a career", "Real and meaningful", "Hard to notice from the bench", "Available only in good weather"], 1, "Các cầu thủ thực sự có thời gian thi đấu, nên đây là cơ hội thực chất để tham gia."]
+  ]
+},
+{
+  name: "The Future of Fun", vi: "Tương lai của giải trí", skill: "Đọc tìm chi tiết",
+  source: ["Trends in entertainment", "The rules don’t change"],
+  title: "The Board Game That Went Back Offline",
+  paragraphs: [
+    "A group of game designers wanted to attract teenagers to a traditional board game. Their first digital version had animated pieces, online scores, and an advertisement between matches. It gained downloads quickly, but most users stopped playing after only a few days. Interviews suggested that they had found the game through an advertisement and had not invited friends to join them.",
+    "For a second version, the designers kept the original board and pieces. They added a free phone app that explained the rules in short videos and suggested challenges for people who were already playing together. The app did not move the pieces, keep a ranking, or choose the winner. Once the group knew what to do, they could put the phone away.",
+    "The second version was downloaded fewer times, partly because the designers spent less on advertising. But the shops that sold it reported more repeat visits for game nights. The designers began to ask whether a successful digital tool should be judged by how long it keeps people on a screen or by what it helps them do afterwards."
+  ],
+  questions: [
+    ["Chi tiết", "What did the first version have that the second app did not?", ["Animated pieces and online scores", "Short videos that explained the rules", "Challenges for groups at the table", "A traditional physical board"], 0, "Đoạn 1 mô tả quân cờ hoạt hình và điểm số trực tuyến. Phiên bản 2 dùng bàn cờ thật."],
+    ["Chi tiết", "When could people put the phone away in the second version?", ["Only after the app announced the winner", "After they learned what to do", "Before watching the instructions", "After an advertisement ended"], 1, "Cuối đoạn 2 cho biết người chơi có thể cất điện thoại khi đã hiểu cách chơi."],
+    ["Từ trong ngữ cảnh", "What does “repeat visits” mean in paragraph 3?", ["People watching an advertisement twice", "Players installing the same app again", "People returning to a shop for later game nights", "Designers going to a different shop each time"], 2, "Bối cảnh là các cửa hàng tổ chức đêm chơi, nên “repeat visits” chỉ việc khách quay lại."],
+    ["Suy luận", "Why might downloads be a weak measure of success here?", ["The original game had no rules.", "The second version made no use of a phone.", "The designers never measured downloads.", "A download does not show whether people keep playing together."], 3, "Bản đầu có nhiều lượt tải nhưng mất người chơi nhanh. Bản sau ít lượt tải hơn nhưng cửa hàng ghi nhận nhiều người quay lại."],
+    ["Ý chính", "What question does the passage raise?", ["Whether digital tools should encourage lasting offline participation", "Whether every board game should feature advertisements", "Whether young players understand written instructions", "Whether physical games should be stopped completely"], 0, "Câu cuối đặt câu hỏi liệu công cụ số nên được đánh giá qua thời gian trên màn hình hay hoạt động mà nó hỗ trợ sau đó."]
+  ]
+},
+{
+  name: "The Changing World of Work", vi: "Thế giới việc làm đổi thay", skill: "Xác định từ được đại từ thay thế",
+  source: ["Five questions for your future", "Female firefighters"],
+  title: "The Skills Behind a Rescue",
+  paragraphs: [
+    "When Lina applied for a volunteer rescue course, she expected the hardest test would be lifting heavy equipment. She practiced carrying a bag up the stairs and worked hard to improve her fitness. On the first day, however, the instructors asked her team to guide an imaginary driver out of a damaged car. The equipment was light, but the instructions were unclear. People gave different directions at the same time.",
+    "After the exercise, the instructor asked the team to try it again with one person in charge of giving instructions. Lina took the role. She spoke slowly, asked each teammate to repeat their task, and waited for a reply before moving to the next step. This added a few seconds to the beginning of the exercise but saved time overall because the team made fewer mistakes.",
+    "Lina still needed to pass the fitness test. The course helped her see that strength and clear communication solve different parts of the same problem. A person who can lift equipment may still need someone else to keep everyone working together."
+  ],
+  questions: [
+    ["Tham chiếu", "What does “it” in the first sentence of paragraph 2 refer to?", ["The team’s rescue exercise", "The bag Lina carried", "The fitness test", "The damaged car"], 0, "“Try it again” chỉ việc thực hiện lại bài mô phỏng cứu tài xế ở đoạn 1."],
+    ["Tham chiếu", "What does “This” in paragraph 2 refer to?", ["Preparing the car before the exercise", "Having multiple people speak at the same time", "The deliberate way Lina checked and gave instructions", "Using heavier equipment in the second attempt"], 2, "“This” gói cả chuỗi hành động Lina làm ngay trước đó: nói chậm, yêu cầu nhắc lại và chờ phản hồi."],
+    ["Chi tiết", "Why did the first attempt go poorly?", ["Lina had not brought her training bag.", "Teammates gave conflicting instructions.", "The driver was missing.", "The equipment was too heavy."], 1, "Đoạn 1 nói thiết bị nhẹ, nhưng nhiều người cùng đưa chỉ dẫn khác nhau."],
+    ["Suy luận", "Why did spending extra time at the beginning save time overall?", ["The team skipped the fitness test.", "Lina worked by herself.", "The instructor ended the exercise early.", "Clear instructions meant fewer errors to correct."], 3, "Đoạn 2 nói nhóm mắc ít lỗi hơn, nên vài giây trao đổi ban đầu đã giúp tiết kiệm thời gian."],
+    ["Ý chính", "Which statement best expresses the author’s point?", ["Rescues require different skills, including fitness and coordination.", "Rescuers should be trained to work alone.", "Fitness is unnecessary in rescue work.", "Training tests should be identical to real emergencies."], 0, "Đoạn cuối khẳng định thể lực và giao tiếp rõ ràng giúp giải quyết những phần khác nhau của cùng nhiệm vụ."]
+  ]
+},
+{
+  name: "Defining Moments", vi: "Khoảnh khắc bước ngoặt", skill: "Chú thích và theo dõi diễn biến",
+  source: ["The power of a moment", "Life-changing moments"],
+  title: "The Afternoon That Changed the Map",
+  paragraphs: [
+    "At fourteen, Sara attended a talk at the library because rain had canceled her football practice. The speaker showed two old maps of the same town. One marked factories and roads. The other marked playgrounds, quiet streets, and places where neighbors could meet. Sara had never considered that maps could tell different stories about the same place.",
+    "A month later she decided to draw a walking map for new students. Her first version showed the shortest route from school to the bus stop. Then a younger student pointed out that it crossed a busy street with no traffic lights. Sara walked the route again and asked other people what they noticed. She drew a second map with a slightly longer route that felt safer to people traveling on foot.",
+    "Years later, Sara remembered the library talk as a defining moment. But she said the talk alone had not changed her plans. What mattered was taking the idea outside the library, testing it, and listening to people who saw the route differently. The moment started a change that took time."
+  ],
+  questions: [
+    ["Trình tự", "Which happened first?", ["A student described a problem with the route.", "Sara drew a safer map.", "Sara saw two maps at the library.", "Sara asked other people to walk the route."], 2, "Sara xem hai bản đồ ở thư viện trước. Một tháng sau cô mới quyết định tự vẽ bản đồ."],
+    ["Chi tiết", "What problem did the younger student identify?", ["The shortest route crossed a busy street without traffic lights.", "The map did not show where the bus stop was.", "The longer route went through a closed factory.", "The second map had too many playgrounds on it."], 0, "Đoạn 2 nói tuyến ngắn nhất băng qua một con đường đông xe mà không có đèn giao thông."],
+    ["Từ trong ngữ cảnh", "What does “defining moment” mean here?", ["A normal moment that was quickly forgotten", "An unexpected change in the weather", "A moment when an event has to end", "An experience that helped shape Sara’s later direction"], 3, "Sau buổi nói chuyện, Sara thử áp dụng và phát triển ý tưởng mới. Đây là khoảnh khắc mở đầu cho thay đổi về sau."],
+    ["Suy luận", "What did Sara learn from making the second map?", ["The shortest route is always the easiest to follow.", "The best route can depend on what the people using it need.", "Students should draw maps without asking anyone.", "Every town should use the same walking map."], 1, "Tuyến dài hơn phù hợp với học sinh vì người đi bộ cảm thấy an toàn hơn."],
+    ["Ý chính", "What does the last paragraph suggest about important moments?", ["They are meaningful only when they change plans immediately.", "People usually recognize them as soon as they happen.", "An initial idea can matter because of what someone does with it later.", "They always happen at public events."], 2, "Sara giải thích rằng việc thử ý tưởng và lắng nghe phản hồi mới giúp khoảnh khắc ấy dẫn đến thay đổi lâu dài."]
+  ]
+}
+];
+
+
+const byId = id => document.getElementById(id);
+const views = ["vocab", "reading"];
+const words = vocabulary.flatMap((entries, unit) => entries.map(([part, en, pos, vi]) => ({unit, part, en, pos, vi})));
+const storageKey = "reflect-reading-one-progress-v1";
+let saved = {};
+try {
+  saved = JSON.parse(localStorage.getItem(storageKey) || "{}") || {};
+} catch {}
+const readingResults = new Map(Array.isArray(saved.results) ? saved.results : []);
+let round;
+const vocabPlay = byId("vocab-play");
+
+function saveReadingProgress() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({...saved, results: [...readingResults]}));
+  } catch {}
+}
+
+function selectView(active, focus = false) {
+  views.forEach(view => {
+    const tab = byId("tab-" + view);
+    const selected = view === active;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    byId("panel-" + view).hidden = !selected;
+    if (selected && focus) tab.focus();
+  });
+}
+
+function shuffle(items) {
+  const ordered = [...items];
+  for (let i = ordered.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ordered[i], ordered[j]] = [ordered[j], ordered[i]];
+  }
+  return ordered;
+}
+
+function aliases(text) {
+  return text.toLowerCase().split(",").map(part => part.trim());
+}
+
+function vocabularyQuestion(entry, direction, pool) {
+  const target = direction === "en" ? "vi" : "en";
+  const answer = entry[target];
+  const matches = new Set(aliases(answer));
+  const options = [answer];
+  const samePart = pool.filter(item => item.pos === entry.pos);
+  for (const item of [...shuffle(samePart), ...shuffle(pool), ...shuffle(words)]) {
+    const label = item[target];
+    const names = aliases(label);
+    if (item.en === entry.en || item.vi === entry.vi || names.some(name => matches.has(name))) continue;
+    options.push(label);
+    names.forEach(name => matches.add(name));
+    if (options.length === 4) break;
+  }
+  return {entry, direction, answer, options: shuffle(options)};
+}
+
+function startVocab(retry = [], moveFocus = true) {
+  const direction = byId("vocab-direction").value;
+  const scope = byId("vocab-scope").value;
+  const count = byId("vocab-count").value;
+  const pool = words.filter(entry => scope === "all" || entry.unit === Number(scope));
+  const selected = retry.length ? shuffle(retry) : shuffle(pool).slice(0, count === "all" ? pool.length : Number(count));
+  const first = Math.random() < 0.5 ? 0 : 1;
+  const questions = selected.map((entry, index) => {
+    const input = direction === "mixed" ? ((index + first) % 2 === 0 ? "en" : "vi") : direction;
+    return vocabularyQuestion(entry, input, retry.length ? words : pool);
+  });
+  round = {questions, index: 0, selected: null, correct: 0, missed: []};
+  drawVocab(moveFocus);
+}
+
+function drawVocab(moveFocus = false) {
+  const {questions, index, selected, correct, missed} = round;
+  if (index === questions.length) {
+    const mistakes = missed.map(entry => '<li><strong lang="en">' + entry.en + '</strong> · ' + entry.vi + '</li>').join("");
+    vocabPlay.innerHTML = '<h2 id="vocab-focus" tabindex="-1">Bạn làm đúng ' + correct + '/' + questions.length + ' câu</h2>' +
+      (mistakes ? '<h3 class="under-heading">Từ cần ôn lại</h3><ul class="answer-review">' + mistakes + '</ul>' :
+        '<p class="under-heading muted">Bạn đã chọn đúng tất cả đáp án trong lượt này.</p>') +
+      '<div class="actions"><button type="button" class="btn primary" data-vocab-action="restart">Tạo lượt mới</button>' +
+      (missed.length ? '<button type="button" class="btn" data-vocab-action="missed">Ôn lại câu sai</button>' : '') + '</div>';
+  } else {
+    const {entry, direction, answer, options} = questions[index];
+    const answered = selected !== null;
+    const isCorrect = answered && options[selected] === answer;
+    const buttons = options.map((option, i) => {
+      const state = answered && option === answer ? " correct" : (i === selected ? " incorrect" : "");
+      const optionLanguage = direction === "en" ? "vi" : "en";
+      return '<button type="button" class="btn vocab-option' + state + '" data-choice="' + i + '"' +
+        (answered ? ' disabled' : '') + '><span class="choice-letter" aria-hidden="true">' + "ABCD"[i] +
+        '.</span><span lang="' + optionLanguage + '">' + option + '</span></button>';
+    }).join("");
+    vocabPlay.innerHTML = '<div class="play-meta"><span>Câu ' + (index + 1) + '/' + questions.length + ' · ' +
+      (direction === "en" ? 'Anh → Việt' : 'Việt → Anh') + '</span><span>Đúng ' + correct + ' <progress value="' +
+      (index + Number(answered)) + '" max="' + questions.length + '" aria-label="Tiến độ lượt ôn"></progress></span></div>' +
+      '<p class="muted small">' + (direction === "en" ? 'Chọn nghĩa tiếng Việt' : 'Chọn từ hoặc cụm từ tiếng Anh') + '</p>' +
+      '<h2 class="quiz-term" id="vocab-focus" lang="' + direction + '" tabindex="-1">' + entry[direction] + '</h2>' +
+      '<div class="vocab-options" role="group" aria-label="Các đáp án">' + buttons + '</div>' +
+      (answered ? '<p class="feedback' + (isCorrect ? '' : ' missed') + '" id="vocab-feedback" tabindex="-1">' +
+        (isCorrect ? 'Đúng rồi.' : 'Đáp án đúng.') + ' <strong lang="en">' + entry.en + '</strong> · ' +
+        entry.vi + ' · Unit ' + (entry.unit + 1) + ', Reading ' + entry.part + '</p><div class="actions">' +
+        '<button type="button" class="btn primary" data-vocab-action="next">' +
+        (index + 1 === questions.length ? "Xem kết quả" : "Câu tiếp theo") + '</button></div>' : '');
+  }
+  if (moveFocus) byId("vocab-focus").focus();
+}
+
+function readQuestions(index) {
+  const unit = units[index];
+  const result = readingResults.get(index);
+  const markup = unit.questions.map(([skill, prompt, options, correct, explanation], questionIndex) => {
+    const choices = options.map((option, i) => {
+      const picked = result?.answers[questionIndex] === i;
+      const state = result && i === correct ? " correct" : (picked ? " incorrect" : "");
+      const label = result && i === correct ? "<small>Đáp án đúng</small>" : (picked ? "<small>Bạn chọn</small>" : "");
+      return '<label class="choice' + state + '"><input type="radio" name="q' + questionIndex + '" value="' + i + '"' +
+        (picked ? " checked" : "") + (result ? " disabled" : "") + '><span lang="en">' + option + '</span>' + label + '</label>';
+    }).join("");
+    return '<fieldset class="question"><legend lang="en">' + (questionIndex + 1) + '. ' + prompt + '</legend>' +
+      '<span class="pill">' + skill + '</span><div class="choices">' + choices + '</div>' +
+      (result ? '<p class="explain">' + explanation + '</p>' : '') + '</fieldset>';
+  }).join("");
+  return (result ? '<div class="actions" id="read-score-' + index + '" tabindex="-1"><p class="score">Kết quả ' +
+    result.score + '/' + unit.questions.length + ' câu đúng</p><button type="button" class="btn" data-retry>Làm lại</button></div>' : '') +
+    '<div class="questions">' + markup + '</div>' + (result ? '' :
+      '<div class="actions"><button type="submit" class="btn primary">Nộp bài</button><p class="notice" role="status"></p></div>');
+}
+
+function readingStatus(index) {
+  const result = readingResults.get(index);
+  return result ? 'Câu hỏi đọc hiểu · ' + result.score + '/' + units[index].questions.length + ' câu đúng' : 'Làm câu hỏi đọc hiểu';
+}
+
+function drawReadings() {
+  byId("reading-list").innerHTML = units.map((unit, index) => {
+    const length = unit.paragraphs.join(" ").trim().split(/\s+/).length;
+    return '<article class="panel reading" aria-labelledby="reading-title-' + index + '">' +
+      '<h2 id="reading-title-' + index + '" tabindex="-1" lang="en">' + unit.title + '</h2>' +
+      '<div class="reading-meta"><span class="pill">' + length + ' từ</span><span class="pill">' +
+        unit.skill + '</span></div>' +
+      '<div class="text" lang="en">' + unit.paragraphs.map(paragraph => '<p>' + paragraph + '</p>').join("") + '</div>' +
+      '<details class="read-questions"><summary id="read-status-' + index + '">' + readingStatus(index) +
+      '</summary><form data-index="' + index + '">' + readQuestions(index) + '</form></details></article>';
+  }).join("");
+}
+
+views.forEach((view, index) => {
+  const tab = byId("tab-" + view);
+  tab.addEventListener("click", () => selectView(view));
+  tab.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? 0 : event.key === "End" ? views.length - 1 : 1 - index;
+    selectView(views[next], true);
+  });
+});
+byId("vocab-setup").addEventListener("submit", event => {
+  event.preventDefault();
+  startVocab();
+});
+vocabPlay.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.choice !== undefined && round.selected === null) {
+    const question = round.questions[round.index];
+    round.selected = Number(button.dataset.choice);
+    if (question.options[round.selected] === question.answer) round.correct++;
+    else round.missed.push(question.entry);
+    drawVocab();
+    byId("vocab-feedback").focus();
+  }
+  if (button.dataset.vocabAction === "next") {
+    round.index++;
+    round.selected = null;
+    drawVocab(true);
+  }
+  if (button.dataset.vocabAction === "restart") startVocab();
+  if (button.dataset.vocabAction === "missed") startVocab(round.missed);
+});
+
+const readingList = byId("reading-list");
+byId("reading-jump").addEventListener("submit", event => {
+  event.preventDefault();
+  byId("reading-title-" + byId("reading-picker").value).focus();
+});
+readingList.addEventListener("submit", event => {
+  const form = event.target;
+  if (form.dataset.index === undefined) return;
+  event.preventDefault();
+  const index = Number(form.dataset.index);
+  if (readingResults.has(index)) return;
+  const questions = units[index].questions;
+  const answers = questions.map((_, i) => form.elements.namedItem("q" + i).value);
+  const missing = answers.indexOf("");
+  if (missing !== -1) {
+    form.querySelector(".notice").textContent = "Bạn chưa chọn đáp án cho câu " + (missing + 1) + ".";
+    form.elements.namedItem("q" + missing)[0].focus();
+    return;
+  }
+  const picks = answers.map(Number);
+  const score = questions.filter((question, i) => picks[i] === question[3]).length;
+  readingResults.set(index, {answers: picks, score});
+  saveReadingProgress();
+  form.innerHTML = readQuestions(index);
+  byId("read-status-" + index).textContent = readingStatus(index);
+  byId("read-score-" + index).focus();
+});
+readingList.addEventListener("click", event => {
+  const retry = event.target.closest("[data-retry]");
+  if (!retry) return;
+  const form = retry.closest("form");
+  const index = Number(form.dataset.index);
+  readingResults.delete(index);
+  saveReadingProgress();
+  form.innerHTML = readQuestions(index);
+  byId("read-status-" + index).textContent = readingStatus(index);
+  form.querySelector("input").focus();
+});
+readingList.addEventListener("change", event => {
+  if (event.target.type !== "radio") return;
+  event.target.closest("form").querySelector(".notice").textContent = "";
+});
+
+byId("coverage").textContent = words.length + " từ · " + units.length + " bài đọc";
+byId("vocab-scope").insertAdjacentHTML("beforeend", units.map((unit, i) =>
+  '<option value="' + i + '">Unit ' + (i + 1) + ' · ' + unit.name + '</option>').join(""));
+byId("reading-picker").innerHTML = units.map((unit, i) =>
+  '<option value="' + i + '">' + unit.title + '</option>').join("");
+startVocab([], false);
+drawReadings();
+</script>
+</body>
+</html>
